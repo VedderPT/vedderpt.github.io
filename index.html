@@ -331,6 +331,18 @@ label.opt input[type=radio]{position:absolute;width:1px;height:1px;opacity:0;mar
 .fbi img{display:block;width:100%;height:356px;object-fit:cover;object-position:top}
 .lbx{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.85);display:grid;place-items:center;cursor:zoom-out}
 .lbx img{max-height:92vh;max-width:94vw;border-radius:12px}
+.pill.tag-esg{position:absolute;top:12px;left:12px;z-index:2;background:#3a3340;color:#e6dff0;border-color:#5a5263}
+.esgnote{margin-top:12px;padding:10px 14px;border-radius:12px;background:#2a2014;border:1px solid #6b5326;color:#f1d9a8;font-size:14px}
+.okbox{text-align:center}.okbox .okic{width:56px;height:56px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#1f8a4c;color:#fff;font-size:30px}
+.okbox .ref{font:700 20px "Chakra Petch",sans-serif;color:var(--gold2)}
+.paylist{list-style:none;padding:0;margin:12px auto;display:inline-flex;flex-direction:column;gap:6px;text-align:left}
+.paylist li{padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.okbox .acts{justify-content:center}
+.tl{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:0}
+.tl li{position:relative;padding:0 0 18px 28px;color:var(--mute)}.tl li::before{content:'';position:absolute;left:6px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl li::after{content:'';position:absolute;left:11px;top:18px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::after{display:none}
+.tl li.on{color:var(--ink,#eee)}.tl li.on::before{background:var(--gold)}.tl li.on::after{background:var(--gold2)}
+.tl li span{display:block;font-size:13px}
 </style>
 </head>
 <body>
@@ -445,14 +457,25 @@ const FMT={vertical:['Vertical (tipo Game Boy)','Vertical (Game Boy style)'],hor
 const NIV={2:['PS1, N64*, NDS','PS1, N64*, NDS'],3:['PSP, Dreamcast, N64','PSP, Dreamcast, N64'],4:['3DS, PSP, Dreamcast','3DS, PSP, Dreamcast'],5:['PS2, GameCube, Wii','PS2, GameCube, Wii'],6:['Switch*, PS2, GameCube','Switch*, PS2, GameCube'],7:['PS2, GameCube, Switch*, PS3*','PS2, GameCube, Switch*, PS3*']};
 const spec=(c,k)=>{const r=(c.specs||[]).find(x=>x[0]===k);return r?(Array.isArray(r[2])?T(r[2][0],r[2][1]):r[2]):'—'};
 function accPage(){
-  const rows=[];[...C.linux,...C.android].forEach(c=>acsOk(c).forEach(a=>{if(c.tipo==='linux'&&a.id==='bolsa')return;rows.push({k:c.id+'|'+a.id,a,c})}));(C.avulsos||[]).filter(a=>a.stock!==0).forEach(a=>rows.push({k:'avulso|'+a.id,a,c:null}));
+  const rows=[];[...C.linux,...C.android].forEach(c=>acsOk(c).forEach(a=>{if(c.tipo==='linux'&&a.id==='bolsa')return;rows.push({k:c.id+'|'+a.id,a,c})}));(C.avulsos||[]).filter(a=>a.stock!==0&&accStk('avulso|'+a.id)!==null).forEach(a=>rows.push({k:'avulso|'+a.id,a,c:null}));
   const groups=[[T('Bolsas avulsas','Spare storage cases'),rows.filter(r=>!r.c)],[T('Bolsas de armazenamento','Storage cases'),rows.filter(r=>r.c&&r.a.id==='bolsa')],[T('Capas, grips e outros','Covers, grips and more'),rows.filter(r=>r.c&&r.a.id!=='bolsa')]];
   return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><div class="eyebrow">${T('Loja','Shop')}</div><h2>${T('Acessórios','Accessories')}</h2><p class="muted">${T('Podes comprar só o acessório, ou juntá-lo a uma consola no mesmo pedido. Os portes são calculados pelo peso total.','Buy the accessory on its own, or add it to a console in the same order. Shipping is based on total weight.')}</p>
-  ${groups.filter(g=>g[1].length).map(([t,L])=>`<h3 style="margin-top:26px">${t}</h3><div class="accg">${L.map(r=>{const cor=acCor(r.a,{});const im=r.a.cores&&r.a.cores.length?acImg(r.a,cor):r.a.img;return `<div class="acard" data-ak="${r.k}">${im?`<img src="${im}" alt="" data-aimg loading="lazy">`:`<i class="acx">🎒</i>`}<b>${esc(T(r.a.pt,r.a.en))}</b><span class="muted small">${r.c?esc(r.c.name):T('Consola já não à venda — até acabar o stock','Console no longer sold — while stocks last')}</span><span class="pp">${eur(r.a.p)} ${(()=>{const k=r.a.cores&&r.a.cores.length?(coresOk(r.a).find(k=>k.pt===cor)||{}):r.a;return pouco(k.stock,k.aviso)})()}</span>${r.a.cores&&r.a.cores.length?`<select data-acol>${coresOk(r.a).map(k=>`<option value="${esc(k.pt)}">${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}<button type="button" class="btn gold sm" data-aadd>${T('Adicionar ao pedido','Add to order')}</button></div>`}).join('')}</div>`).join('')}
+  ${groups.filter(g=>g[1].length).map(([t,L])=>`<h3 style="margin-top:26px">${t}</h3><div class="accg">${L.map(r=>{const cor=acCor(r.a,{},r.k);const im=r.a.cores&&r.a.cores.length?acImg(r.a,cor):r.a.img;return `<div class="acard" data-ak="${r.k}">${im?`<img src="${im}" alt="" data-aimg loading="lazy">`:`<i class="acx">🎒</i>`}<b>${esc(T(r.a.pt,r.a.en))}</b><span class="muted small">${r.c?esc(r.c.name):T('Consola já não à venda — até acabar o stock','Console no longer sold — while stocks last')}</span><span class="pp">${eur(r.a.p)} ${(()=>{const k=r.a.cores&&r.a.cores.length?(coresOk(r.a).find(k=>k.pt===cor)||{}):r.a;return pouco(k.stock,k.aviso)})()}</span>${r.a.cores&&r.a.cores.length?`<select data-acol>${coresOk(r.a,r.k).map(k=>`<option value="${esc(k.pt)}">${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}<button type="button" class="btn gold sm" data-aadd>${T('Adicionar ao pedido','Add to order')}</button></div>`}).join('')}</div>`).join('')}
   <p class="note" id="accmsg"></p></section></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(b){const o=document.createElement('div');o.className='lbx';o.innerHTML=`<img src="${b.dataset.fb}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);return}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-acol]');if(!s)return;const card=s.closest('[data-ak]');const r=accFind(card.dataset.ak);const im=card.querySelector('[data-aimg]');if(im)im.src=acImg(r.a,s.value)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aadd]');if(!b)return;const card=b.closest('[data-ak]');const s=card.querySelector('[data-acol]');ORDER.cart=ORDER.cart||[];const ex=ORDER.cart.find(x=>x.ak===card.dataset.ak&&(x.cor||'')===(s?s.value:''));if(ex)ex.qt=(ex.qt||1)+1;else ORDER.cart.push({ak:card.dataset.ak,cor:s?s.value:'',qt:1});save();b.textContent='✓ '+T('Adicionado','Added');const m=$('#accmsg');if(m)m.innerHTML=`${ORDER.cart.length} ${T('artigo(s) no pedido','item(s) in the order')} · <a href="#pedido">${T('Ir para o pedido','Go to the order')} →</a>`;setTimeout(()=>{b.textContent=T('Adicionar ao pedido','Add to order')},1600)});
+function trackPage(){let last='';try{last=localStorage.getItem('st_last_ref')||''}catch(e){}
+  return `<div class="wrap"><a class="back" href="#inicio">← ${T('Início','Home')}</a><section class="band" style="max-width:640px"><div class="eyebrow">${T('Encomendas','Orders')}</div><h2>${T('Seguir pedido','Track order')}</h2>
+  <form class="form" id="trk"><div class="box"><div class="fgrid"><div class="in"><label for="t_ref">${T('Referência','Reference')}</label><input id="t_ref" placeholder="ST-XXXXXX" value="${esc(last)}"></div><div class="in"><label for="t_tel">${T('Últimos 4 dígitos do telemóvel','Last 4 digits of your phone')}</label><input id="t_tel" inputmode="numeric" maxlength="4" placeholder="1234"></div></div>
+  <div class="acts"><button class="btn gold" type="submit">${T('Ver estado','Check status')}</button></div></div></form><div id="trkr"></div></section></div>`}
+const TRK=[['novo',['Recebido','Received']],['confirmado',['Confirmado','Confirmed']],['pago',['Pago','Paid']],['a_configurar',['A configurar e testar','Being set up & tested']],['enviado',['Enviado','Shipped']],['entregue',['Entregue','Delivered']]];
+document.addEventListener('submit',async e=>{if(e.target.id!=='trk')return;e.preventDefault();const R=$('#trkr');R.innerHTML=`<p class="muted">${T('A procurar…','Searching…')}</p>`;
+  try{const r=await rpc('order_track',{p_ref:$('#t_ref').value,p_phone4:$('#t_tel').value});if(!r||!r.ok){R.innerHTML=`<p class="esgnote">${T('Não encontrámos esse pedido. Confirma a referência e os 4 dígitos.','We could not find that order. Check the reference and the 4 digits.')}</p>`;return}
+    const st=r.status==='contactado'?'novo':r.status;const idx=TRK.findIndex(x=>x[0]===st);
+    R.innerHTML=r.status==='cancelado'?`<div class="box"><h3>${esc(r.ref)}</h3><p class="esgnote">${T('Este pedido foi cancelado.','This order was cancelled.')}</p></div>`:`<div class="box"><h3>${esc(r.ref)} · ${eur(Number(r.total))}</h3><p class="muted small">${(r.items||[]).map(i=>esc(i.name)).join(' · ')}</p>
+      <ol class="tl">${TRK.map((x,i)=>`<li class="${i<=idx?'on':''}"><b>${T(...x[1])}</b>${x[0]==='enviado'&&r.tracking?`<span>CTT: <a target="_blank" rel="noopener" href="https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?objects=${encodeURIComponent(r.tracking)}">${esc(r.tracking)}</a></span>`:''}</li>`).join('')}</ol></div>`}
+  catch(err){R.innerHTML=`<p class="esgnote">${esc(err.message)}</p>`}});
 function comparePage(){const L=CMP.map(byId).filter(Boolean);
   if(L.length<2)return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><h2>${T('Comparar consolas','Compare consoles')}</h2><p class="muted">${T('Escolhe 2 ou 3 consolas na montra com o botão “+ Comparar”.','Pick 2 or 3 consoles in the shop window with the “+ Compare” button.')}</p><a class="btn gold" href="#consolas">${T('Ir para a montra','Go to the shop window')}</a></section></div>`;
   const best=(f,hi=true)=>{const v=L.map(f);const m=hi?Math.max(...v):Math.min(...v);return c=>f(c)===m&&v.filter(x=>x===m).length<v.length};
@@ -515,13 +538,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qk],[data-
   if(b.dataset.qk)QA[b.dataset.qk]=b.dataset.qv;else if(b.hasAttribute('data-qback')){const Q=QZ();const i=Q.findIndex(x=>!QA[x.k]);if(i>0)delete QA[Q[i-1].k]}else if(b.hasAttribute('data-qreset'))Object.keys(QA).forEach(k=>delete QA[k]);else{CMP=b.dataset.qcmp.split(',');cmpSave();location.hash='#comparar';return}
   $('#app').innerHTML=quizPage();scrollTo(0,0)});
 function linuxGrid(){return `<p class="muted" style="margin-top:14px">${T('Preço com microSD Kioxia novo e jogos instalados. Bolsa e película incluídas.','Price with a new Kioxia microSD and games installed. Pouch and screen protector included.')}</p><div class="grid">${sorted(C.linux).map(c=>`
-  <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:badge(c,C.linux)}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
+  <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:(semStock(c)?`<span class="pill tag-esg">${stkC(c).eta?T('Brevemente','Coming soon'):T('Esgotado','Sold out')}</span>`:badge(c,C.linux))}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
     <div class="brandl">${esc(c.brand)}${c.ecra?' · '+c.ecra:''}</div><h3>${esc(c.name)}</h3>
     <div class="chips">${c.os.length?c.os.map(o=>`<span class="pill">${esc(osName(o))}</span>`).join(''):`<span class="pill">Linux</span>`}</div>
     <div class="price">${c.brevemente?`<small>${T('Preço a confirmar','Price to be confirmed')}</small>`:`${eur(c.precos['64'])} <small>64GB</small> · ${eur(c.precos['128'])} <small>128GB</small>`}</div>
     <div class="muted small">${jogosTxt(c)}</div></a>`).join('')}</div>`}
 function androidGrid(){return `<p class="muted" style="margin-top:14px">${T('Preço da consola sozinha. Podes juntar uma opção de configuração e jogos (tabela em baixo).','Console-only price. You can add a setup and games option (table below).')}</p><div class="grid">${sorted(C.android).map(c=>`
-  <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:badge(c,C.android)}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
+  <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:(semStock(c)?`<span class="pill tag-esg">${stkC(c).eta?T('Brevemente','Coming soon'):T('Esgotado','Sold out')}</span>`:badge(c,C.android))}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
     <div class="brandl">${esc(c.brand)}</div><h3>${esc(c.name)}</h3>
     <div class="chips"><span class="pill and">Android</span>${c.variantes.length>1?c.variantes.map(v=>`<span class="pill">${esc(v.n)}</span>`).join(''):''}</div>
     <div class="price">${c.variantes.length>1?`<small>${T('desde','from')}</small> `:''}${eur(minA(c))} <small>${T('só consola','console only')}</small></div>
@@ -547,13 +570,22 @@ const itemLines=(it,n)=>{if(it.ak){const r=accFind(it.ak);return [(n?n+'. ':'')+
   if(c.tipo==='linux'&&(it.extras||[]).length){L.push('Jogos extra:');it.extras.forEach((x,i)=>L.push(`  ${i+1}. ${x.n}${x.p?' ('+x.p+')':''}`))}
   if(c.tipo==='android'){const o=getOpt(it.o||'0');const js=it.jogosA||[];if(o.escolha&&js.length){L.push(`Jogos à escolha (${js.length}/${o.escolha}, máx. ${o.maxgb} GB):`);js.forEach((x,i)=>L.push(`  ${i+1}. ${x.n}${x.p?' — '+x.p:''}`))}}
   return L};
-const coresOf=(c,st)=>c.tipo==='android'&&st&&c.variantes[st.v||0]&&c.variantes[st.v||0].cores?c.variantes[st.v||0].cores:c.cores;
-const coresOk=a=>(a.cores||[]).filter(k=>k.stock!==0);
-const acsOk=c=>(c.acessorios||[]).filter(a=>a.stock!==0&&(!a.cores||!a.cores.length||coresOk(a).length));
+const SB={u:'https://fpbenmfxpttkjckrmenr.supabase.co',k:'sb_publishable_JcIq3iBCWdl7wsIJAWmwFw_O9ZSK76Q'};
+const rpc=(fn,body)=>fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Erro '+r.status));return j});
+let STK=null;
+const cbase=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/transparente|crystal|full|c\/.*$|\(.*?\)/g,' ').replace(/cinza\b/g,'cinzento').replace(/\s+/g,' ').trim().split(' ')[0];
+const stkC=c=>STK&&STK.consoles&&STK.consoles[c.id];
+const semStock=c=>{const k=stkC(c);return !!(k&&!k.s)};
+const corOk=(c,x)=>{const k=stkC(c);if(!k||!k.s)return true;return (k.c||[]).some(y=>y.toLowerCase()===String(x).toLowerCase()||cbase(y)===cbase(x))};
+const coresAll=(c,st)=>c.tipo==='android'&&st&&c.variantes[st.v||0]&&c.variantes[st.v||0].cores?c.variantes[st.v||0].cores:c.cores;
+const coresOf=(c,st)=>{const L=coresAll(c,st);const f=L.filter(x=>corOk(c,x));return f.length?f:L};
+const accStk=k=>STK&&STK.acc&&(k in STK.acc)?STK.acc[k]:undefined;
+const coresOk=(a,key)=>{const s=key?accStk(key):undefined;return (a.cores||[]).filter(k=>k.stock!==0&&(s===undefined||(s||[]).includes(k.pt)))};
+const acsOk=c=>(c.acessorios||[]).filter(a=>{const s=accStk(c.id+'|'+a.id);if(s===null)return false;return a.stock!==0&&(!a.cores||!a.cores.length||coresOk(a,c.id+'|'+a.id).length)});
 const pouco=(n,f)=>false&&n?`<em class="lowst">${T(n===1?'última unidade':'últimas '+n,n===1?'last one':'last '+n)}</em>`:'';
-const acCor=(a,cs)=>{const L=coresOk(a);return L.length?(((cs||{})[a.id]&&L.some(k=>k.pt===(cs||{})[a.id]))?(cs||{})[a.id]:L[0].pt):''};
+const acCor=(a,cs,key)=>{const L=coresOk(a,key);return L.length?(((cs||{})[a.id]&&L.some(k=>k.pt===(cs||{})[a.id]))?(cs||{})[a.id]:L[0].pt):''};
 const acImg=(a,cor)=>{if(a.cores&&a.cores.length){const x=a.cores.find(k=>k.pt===cor)||a.cores[0];return x.img}return a.img};
-const acsHTML=(c,sel,cs)=>acsOk(c).length?`<div class="field"><div class="lab">${T('Acessórios opcionais','Optional accessories')}</div><div class="acs">${acsOk(c).map(a=>{const on=sel&&sel.includes(a.id);const cor=acCor(a,cs);const im=acImg(a,cor);return `<label class="ac ${on?'on':''}"><input type="checkbox" data-ac="${a.id}" ${on?'checked':''}>${im?`<img src="${im}" alt="" loading="lazy" data-aci="${a.id}" onerror="this.style.visibility='hidden'">`:`<i class="acx">🛡️</i>`}<span><b>${esc(T(a.pt,a.en))}</b><small>+${eur(a.p)}${(()=>{const k=a.cores&&a.cores.length?(coresOk(a).find(k=>k.pt===cor)||{}):a;return pouco(k.stock,k.aviso)})()}</small>${a.cores&&a.cores.length?`<select data-acor="${a.id}" aria-label="${T('Cor','Colour')}">${coresOk(a).map(k=>`<option value="${esc(k.pt)}" ${k.pt===cor?'selected':''}>${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}</span></label>`}).join('')}</div></div>`:'';
+const acsHTML=(c,sel,cs)=>acsOk(c).length?`<div class="field"><div class="lab">${T('Acessórios opcionais','Optional accessories')}</div><div class="acs">${acsOk(c).map(a=>{const on=sel&&sel.includes(a.id);const key=c.id+'|'+a.id;const cor=acCor(a,cs,key);const im=acImg(a,cor);return `<label class="ac ${on?'on':''}"><input type="checkbox" data-ac="${a.id}" ${on?'checked':''}>${im?`<img src="${im}" alt="" loading="lazy" data-aci="${a.id}" onerror="this.style.visibility='hidden'">`:`<i class="acx">🛡️</i>`}<span><b>${esc(T(a.pt,a.en))}</b><small>+${eur(a.p)}${(()=>{const k=a.cores&&a.cores.length?(coresOk(a).find(k=>k.pt===cor)||{}):a;return pouco(k.stock,k.aviso)})()}</small>${a.cores&&a.cores.length?`<select data-acor="${a.id}" aria-label="${T('Cor','Colour')}">${coresOk(a,key).map(k=>`<option value="${esc(k.pt)}" ${k.pt===cor?'selected':''}>${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}</span></label>`}).join('')}</div></div>`:'';
 const acsSum=(c,sel)=>(c.acessorios||[]).filter(a=>(sel||[]).includes(a.id)).reduce((t,a)=>t+a.p,0);
 const acsTxt=(c,sel,cs)=>(c.acessorios||[]).filter(a=>(sel||[]).includes(a.id)).map(a=>a.pt+(a.cores&&a.cores.length?' — '+acCor(a,cs):'')+' ('+eur(a.p)+')').join(', ');
 const shipSel=(c,st)=>st&&st.ship?portesOf(c,st.ship.d,st.ac).find(x=>x.id===st.ship.m)||null:null;
@@ -576,6 +608,7 @@ function consolePage(c){
       <div class="eyebrow">${esc(c.brand)} · ${c.tipo==='linux'?'Linux':'Android'}</div>
       <h1 style="margin-top:6px">${esc(c.name)}</h1>
       ${c.brevemente?`<p class="pill soon" style="margin-top:10px">${T('Brevemente disponível','Coming soon')}</p>`:''}
+      ${!c.brevemente&&semStock(c)?`<p class="esgnote">${T('Sem stock de momento','Out of stock right now')}${stkC(c).eta?' · '+T('chega','arriving')+' '+esc(stkC(c).eta):''}. ${T('Podes fazer o pedido como pré-reserva: avisamos quando chegar e só pagas nessa altura.','You can order it as a pre-order: we let you know when it arrives and you only pay then.')}</p>`:''}
       <div id="cfg">${cfgH}</div>
     </div>
   </section>
@@ -758,7 +791,9 @@ function orderPage(){
      <div class="in full"><label for="f_obs">${T('Observações','Notes')} <em>(${T('opcional','optional')})</em></label><textarea id="f_obs" style="min-height:80px"></textarea></div>
    </div></div>
    <div class="sum"><div><div class="muted small" id="totl">${T('Total (sem portes)','Total (excl. shipping)')}</div><div class="t" id="tot">—</div><div class="sinc" id="f_sinc"></div></div>
-     <div class="acts"><button type="button" class="btn wa" id="sWa">${T('Enviar por WhatsApp','Send via WhatsApp')}</button><button type="button" class="btn" id="sMail">${T('Enviar por e-mail','Send by e-mail')}</button><button type="button" class="btn" id="sCopy">${T('Copiar','Copy')}</button></div></div>
+     <div class="acts"><button type="button" class="btn gold" id="sSend">${T('Enviar pedido','Send order')}</button><button type="button" class="btn wa" id="sWa">WhatsApp</button><button type="button" class="btn" id="sMail">E-mail</button><button type="button" class="btn" id="sCopy">${T('Copiar','Copy')}</button></div></div>
+   <p class="note" style="text-align:right">${T('“Enviar pedido” chega-nos logo ao telemóvel. Também podes enviar por WhatsApp ou e-mail.','“Send order” reaches our phone straight away. You can also send it via WhatsApp or e-mail.')}</p>
+   <input type="text" id="f_hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
    <div class="okmsg" id="okm"></div>
   </form></section></div>`;
 }
@@ -833,6 +868,25 @@ function orderInit(){
     L.push('Envio: '+envN+' · '+((F('f_dest').selectedOptions[0]||{}).text||'')+' · peso ≈ '+totW()+' g',sc!=null?'*Total com portes: '+eur(price()+sc)+'*':'Portes: a confirmar','Pagamento: '+pagN+(ORDER.env==='cobranca'?' (portes pagos antecipadamente)':''),'');
     L.push('Nome: '+ORDER.nome,'Telemóvel: '+ORDER.tel,'E-mail: '+ORDER.mail,'Morada: '+ORDER.mor,'Código postal: '+ORDER.cp+' '+ORDER.cid);if(ORDER.obs)L.push('Observações: '+ORDER.obs);return L.join('\n')};
   const done=m=>{const k=F('okm');k.style.display='block';k.textContent=m};
+  const T0=Date.now();
+  const payload=()=>{collect();const its=items();const out=[];
+    its.forEach(it=>{if(it.ak){const r=accFind(it.ak);if(r)out.push({kind:'acessorio',key:it.ak,name:accName(r),color:it.cor||'',price:r.a.p,qty:it.qty||1});return}
+      const c=byId(it.consola);if(!c)return;const L=itemLines(it).slice(1).filter(l=>!/^Preço:|^Acessórios:|^Cor:/.test(l));
+      out.push({kind:'consola',site_id:c.id,name:c.name,color:it.cor||'',desc:L.join('\n'),price:itemPrice({...it,ac:[]}),qty:1});
+      (c.acessorios||[]).filter(a=>(it.ac||[]).includes(a.id)).forEach(a=>out.push({kind:'acessorio',key:c.id+'|'+a.id,name:a.pt+' · '+c.name,color:a.cores&&a.cores.length?acCor(a,it.acc,c.id+'|'+a.id):'',price:a.p,qty:1}))});
+    return {name:ORDER.nome,phone:ORDER.tel,email:ORDER.mail,address:[ORDER.mor,(ORDER.cp||'')+' '+(ORDER.cid||''),(F('f_dest').selectedOptions[0]||{}).text].filter(Boolean).join(', '),
+      notes:ORDER.obs||'',ship:ORDER.env,payment:ORDER.pag,dest:F('f_dest').value,ship_cost:shipCost()||0,weight:totW(),items:out,summary:text().replace(/\*/g,'').slice(0,1500),hp:F('f_hp').value,elapsed:Date.now()-T0}};
+  F('sSend').onclick=async()=>{if(!validate())return;const b=F('sSend');b.disabled=true;b.textContent=T('A enviar…','Sending…');
+    try{const r=await rpc('submit_order_v2',{p:payload()});const tot=eur(Number(r.total));const cob=ORDER.env==='cobranca';const sc=shipCost()||0;
+      const pay=ORDER.pag==='mbway'&&r.mbway?`<li><b>MB WAY</b> ${T('para','to')} <b>${esc(r.mbway)}</b></li>`:ORDER.pag==='transf'&&r.iban?`<li><b>IBAN</b> ${esc(r.iban)}${r.titular?' ('+esc(r.titular)+')':''}</li>`:`${r.mbway?`<li><b>MB WAY</b> ${esc(r.mbway)}</li>`:''}${r.iban?`<li><b>IBAN</b> ${esc(r.iban)}</li>`:''}`;
+      ORDER.cart=[];['consola','cor','cap','os','v','o'].forEach(k=>delete ORDER[k]);ORDER.ac=[];ORDER.acc={};ORDER.extras=[];ORDER.jogosA=[];save();
+      $('#of').innerHTML=`<div class="box okbox"><div class="okic">✓</div><h3>${T('Pedido recebido!','Order received!')}</h3><p>${T('Referência','Reference')} <b class="ref">${esc(r.ref)}</b> · ${T('total','total')} <b>${tot}</b>${r.preorder?' · <span class="pill">'+T('pré-reserva','pre-order')+'</span>':''}</p>
+        <p class="muted">${r.preorder?T('Algum artigo está sem stock: avisamos quando chegar e só pagas nessa altura.','Some item is out of stock: we will let you know when it arrives and you only pay then.'):cob?T(`Envio à cobrança: paga já só os portes (${eur(sc)}) e o restante ao receber.`,`Cash on delivery: pay only shipping (${eur(sc)}) now and the rest on delivery.`):T('Para confirmar, faz o pagamento com a referência do pedido:','To confirm, pay using the order reference:')}</p>
+        ${r.preorder?'':`<ul class="paylist">${pay||`<li>${T('Enviamos os dados de pagamento por mensagem.','We will send the payment details by message.')}</li>`}</ul>`}
+        <p class="muted small">${T('Vamos confirmar por WhatsApp ou e-mail. Guarda a referência: podes seguir o pedido em','We will confirm via WhatsApp or e-mail. Keep the reference: you can track your order at')} <a href="#seguir">${T('Seguir pedido','Track order')}</a>.</p>
+        <div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Acabei de fazer o pedido '+r.ref+'.')}">WhatsApp</a><a class="btn" href="#seguir">${T('Seguir pedido','Track order')}</a></div></div>`;
+      try{localStorage.setItem('st_last_ref',r.ref)}catch(e){}scrollTo(0,0)}
+    catch(e){b.disabled=false;b.textContent=T('Enviar pedido','Send order');done(T('Não foi possível enviar: ','Could not send: ')+e.message+' — '+T('usa o botão WhatsApp.','use the WhatsApp button.'))}};
   F('sWa').onclick=()=>{if(!validate())return;window.open('https://wa.me/'+C.loja.whatsapp+'?text='+encodeURIComponent(text()),'_blank');done(T('Abrimos o WhatsApp com o teu pedido — só falta carregar em enviar.','We opened WhatsApp with your order — just press send.'))};
   F('sMail').onclick=()=>{if(!validate())return;location.href='mailto:'+C.loja.email+'?subject='+encodeURIComponent('Pedido Star Tech — '+items().map(it=>it.ak?accName(accFind(it.ak)):byId(it.consola).name).join(', '))+'&body='+encodeURIComponent(text().replace(/\*/g,''));done(T('Abrimos o teu e-mail com o pedido — só falta enviar.','We opened your e-mail app with the order — just send it.'))};
   F('sCopy').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText(text().replace(/\*/g,''));done(T('Pedido copiado.','Order copied.'))}catch(e){done(text())}};
@@ -846,6 +900,7 @@ function route(){
   if(h.startsWith('c/')){const c=byId(h.slice(2));if(!c){location.hash='#inicio';return}document.title=c.name+' · Star Tech';app.innerHTML=consolePage(c);bindConsole(c);shelf(c);scrollTo(0,0);return}
   if(h==='pedido'){document.title=T('Pedido','Order')+' · Star Tech';app.innerHTML=orderPage();orderInit();scrollTo(0,0);cmpBar();return}
   if(h==='comparar'){document.title=T('Comparar','Compare')+' · Star Tech';app.innerHTML=comparePage();scrollTo(0,0);cmpBar();return}
+  if(h==='seguir'){document.title=T('Seguir pedido','Track order')+' · Star Tech';app.innerHTML=trackPage();scrollTo(0,0);cmpBar();return}
   if(h==='acessorios'){document.title=T('Acessórios','Accessories')+' · Star Tech';app.innerHTML=accPage();scrollTo(0,0);cmpBar();return}
   if(h==='ajuda'){document.title=T('Escolher consola','Choose a console')+' · Star Tech';app.innerHTML=quizPage();scrollTo(0,0);cmpBar();return}
   if(h==='shelf')return;
@@ -873,9 +928,10 @@ function setLang(l){LANG=l;try{localStorage.setItem('st_lang',l)}catch(e){}docum
   $('#app').innerHTML='';route()}
 fetch('data/catalogo.json').then(r=>r.json()).then(d=>{C=d;
   $('#waTop').href='https://wa.me/'+C.loja.whatsapp;
-  $('#ftContact').innerHTML=`<a href="https://wa.me/${C.loja.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${C.loja.email}">${C.loja.email}</a> · <a href="${C.loja.instagram}" target="_blank" rel="noopener">Instagram</a>`;
+  $('#ftContact').innerHTML= `<a href="#seguir">${T('Seguir pedido','Track order')}</a> · <a href="https://wa.me/${C.loja.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${C.loja.email}">${C.loja.email}</a> · <a href="${C.loja.instagram}" target="_blank" rel="noopener">Instagram</a>`;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-  addEventListener('hashchange',route);setLang(LANG)});
+  addEventListener('hashchange',route);setLang(LANG);
+  rpc('site_stock').then(d=>{STK=d;const h=(location.hash||'').slice(1);if(h!=='pedido'&&h!=='seguir'){const y=scrollY;$('#app').innerHTML='';route();scrollTo(0,y)}}).catch(()=>{})});
 </script>
 </body>
 </html>
