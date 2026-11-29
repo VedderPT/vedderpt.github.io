@@ -608,7 +608,7 @@ function consolePage(c){
       <div class="eyebrow">${esc(c.brand)} · ${c.tipo==='linux'?'Linux':'Android'}</div>
       <h1 style="margin-top:6px">${esc(c.name)}</h1>
       ${c.brevemente?`<p class="pill soon" style="margin-top:10px">${T('Brevemente disponível','Coming soon')}</p>`:''}
-      ${!c.brevemente&&semStock(c)?`<p class="esgnote">${T('Sem stock de momento','Out of stock right now')}${stkC(c).eta?' · '+T('chega','arriving')+' '+esc(stkC(c).eta):''}. ${T('Podes fazer o pedido como pré-reserva: avisamos quando chegar e só pagas nessa altura.','You can order it as a pre-order: we let you know when it arrives and you only pay then.')}</p>`:''}
+      ${!c.brevemente&&semStock(c)?`<p class="esgnote">${T('Sem stock de momento','Out of stock right now')}${stkC(c).eta?' · '+esc(stkC(c).eta):''}. ${T('Podes fazer o pedido como pré-reserva: avisamos quando chegar e só pagas nessa altura.','You can order it as a pre-order: we let you know when it arrives and you only pay then.')}</p>`:''}
       <div id="cfg">${cfgH}</div>
     </div>
   </section>
