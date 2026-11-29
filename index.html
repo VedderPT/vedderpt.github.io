@@ -343,6 +343,31 @@ label.opt input[type=radio]{position:absolute;width:1px;height:1px;opacity:0;mar
 .tl li::after{content:'';position:absolute;left:11px;top:18px;bottom:0;width:2px;background:var(--line)}.tl li:last-child::after{display:none}
 .tl li.on{color:var(--ink,#eee)}.tl li.on::before{background:var(--gold)}.tl li.on::after{background:var(--gold2)}
 .tl li span{display:block;font-size:13px}
+/* guia rápido */
+.guia h3{margin-top:26px}
+.gl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.gl li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(201,162,79,.18);border-radius:14px;padding:12px 14px;line-height:1.45}
+.gi{font-size:1.3rem;line-height:1}
+.gks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.gkey{border:1px solid rgba(201,162,79,.35);border-radius:12px;padding:10px 12px;background:rgba(201,162,79,.07)}
+.gkey b{display:block;font-family:'Chakra Petch',sans-serif;color:#E6C57A;font-size:1.05rem}
+.gkey span{font-size:.9rem}
+.gkl{display:grid;gap:8px;margin-top:8px}
+.gk{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.45}
+.gk b{color:#E6C57A}
+.gol{line-height:1.55;padding-left:20px}.gol li{margin:6px 0}
+@media(max-width:560px){.gk{grid-template-columns:1fr;gap:2px}}
+/* filtros da estante */
+.tools select{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;padding:0 12px;max-width:100%}
+.tools .chk{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+/* sugestões de jogos com capa */
+.gsug{position:absolute;z-index:40;left:0;right:0;top:100%;margin-top:4px;background:#17141c;border:1px solid rgba(201,162,79,.35);border-radius:12px;max-height:330px;overflow:auto;box-shadow:0 12px 30px #0008}
+.gsug button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px 10px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.05);color:inherit;cursor:pointer}
+.gsug button:hover,.gsug button.on{background:rgba(201,162,79,.12)}
+.gsug .gc{width:38px;height:38px;flex:none;border-radius:6px;background:#0c0b0f center/contain no-repeat;display:grid;place-items:center;font-size:16px;color:#5d564b}
+.gsug b{display:block;font-weight:600;font-size:14px;line-height:1.25}.gsug small{color:var(--mute);font-size:12px}
+.gsug small.in{color:#9fe0b0}
+.gsug button>span:last-child{text-align:left;flex:1;min-width:0}.gsug button{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -457,7 +482,7 @@ const FMT={vertical:['Vertical (tipo Game Boy)','Vertical (Game Boy style)'],hor
 const NIV={2:['PS1, N64*, NDS','PS1, N64*, NDS'],3:['PSP, Dreamcast, N64','PSP, Dreamcast, N64'],4:['3DS, PSP, Dreamcast','3DS, PSP, Dreamcast'],5:['PS2, GameCube, Wii','PS2, GameCube, Wii'],6:['Switch*, PS2, GameCube','Switch*, PS2, GameCube'],7:['PS2, GameCube, Switch*, PS3*','PS2, GameCube, Switch*, PS3*']};
 const spec=(c,k)=>{const r=(c.specs||[]).find(x=>x[0]===k);return r?(Array.isArray(r[2])?T(r[2][0],r[2][1]):r[2]):'—'};
 function accPage(){
-  const rows=[];[...C.linux,...C.android].forEach(c=>acsOk(c).forEach(a=>{if(c.tipo==='linux'&&a.id==='bolsa')return;rows.push({k:c.id+'|'+a.id,a,c})}));(C.avulsos||[]).filter(a=>a.stock!==0&&accStk('avulso|'+a.id)!==null).forEach(a=>rows.push({k:'avulso|'+a.id,a,c:null}));
+  const rows=[];[...C.linux,...C.android].forEach(c=>acsOk(c).forEach(a=>{if(c.tipo==='linux'&&a.id==='bolsa')return;rows.push({k:c.id+'|'+a.id,a,c})}));(C.avulsos||[]).filter(a=>accOn(a,'avulso|'+a.id)).forEach(a=>rows.push({k:'avulso|'+a.id,a,c:null}));
   const groups=[[T('Bolsas avulsas','Spare storage cases'),rows.filter(r=>!r.c)],[T('Bolsas de armazenamento','Storage cases'),rows.filter(r=>r.c&&r.a.id==='bolsa')],[T('Capas, grips e outros','Covers, grips and more'),rows.filter(r=>r.c&&r.a.id!=='bolsa')]];
   return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><div class="eyebrow">${T('Loja','Shop')}</div><h2>${T('Acessórios','Accessories')}</h2><p class="muted">${T('Podes comprar só o acessório, ou juntá-lo a uma consola no mesmo pedido. Os portes são calculados pelo peso total.','Buy the accessory on its own, or add it to a console in the same order. Shipping is based on total weight.')}</p>
   ${groups.filter(g=>g[1].length).map(([t,L])=>`<h3 style="margin-top:26px">${t}</h3><div class="accg">${L.map(r=>{const cor=acCor(r.a,{},r.k);const im=r.a.cores&&r.a.cores.length?acImg(r.a,cor):r.a.img;return `<div class="acard" data-ak="${r.k}">${im?`<img src="${im}" alt="" data-aimg loading="lazy">`:`<i class="acx">🎒</i>`}<b>${esc(T(r.a.pt,r.a.en))}</b><span class="muted small">${r.c?esc(r.c.name):T('Consola já não à venda — até acabar o stock','Console no longer sold — while stocks last')}</span><span class="pp">${eur(r.a.p)} ${(()=>{const k=r.a.cores&&r.a.cores.length?(coresOk(r.a).find(k=>k.pt===cor)||{}):r.a;return pouco(k.stock,k.aviso)})()}</span>${r.a.cores&&r.a.cores.length?`<select data-acol>${coresOk(r.a,r.k).map(k=>`<option value="${esc(k.pt)}">${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}<button type="button" class="btn gold sm" data-aadd>${T('Adicionar ao pedido','Add to order')}</button></div>`}).join('')}</div>`).join('')}
@@ -465,6 +490,61 @@ function accPage(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(b){const o=document.createElement('div');o.className='lbx';o.innerHTML=`<img src="${b.dataset.fb}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);return}});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-acol]');if(!s)return;const card=s.closest('[data-ak]');const r=accFind(card.dataset.ak);const im=card.querySelector('[data-aimg]');if(im)im.src=acImg(r.a,s.value)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aadd]');if(!b)return;const card=b.closest('[data-ak]');const s=card.querySelector('[data-acol]');ORDER.cart=ORDER.cart||[];const ex=ORDER.cart.find(x=>x.ak===card.dataset.ak&&(x.cor||'')===(s?s.value:''));if(ex)ex.qt=(ex.qt||1)+1;else ORDER.cart.push({ak:card.dataset.ak,cor:s?s.value:'',qt:1});save();b.textContent='✓ '+T('Adicionado','Added');const m=$('#accmsg');if(m)m.innerHTML=`${ORDER.cart.length} ${T('artigo(s) no pedido','item(s) in the order')} · <a href="#pedido">${T('Ir para o pedido','Go to the order')} →</a>`;setTimeout(()=>{b.textContent=T('Adicionar ao pedido','Add to order')},1600)});
+// ===== Guia rápido (ideia 10) =====
+const GU={
+ cuid:[
+  ['🔌','Carrega antes da primeira utilização (2–3 horas). Usa um carregador normal de 5 V / 2 A; nas consolas Linux evita carregadores rápidos.','Charge before first use (2–3 hours). Use a regular 5 V / 2 A charger; avoid fast chargers on Linux consoles.'],
+  ['🚪','Sai sempre dos jogos pelo menu (atalho “sair”) e só depois desliga a consola pelo menu do sistema. O progresso só fica gravado quando sais bem.','Always quit games from the menu (the “exit” shortcut) and only then shut down from the system menu. Progress is only saved when you exit properly.'],
+  ['⛔','Não desligues com o botão a meio de um jogo e nunca tires o cartão com a consola ligada: pode estragar o cartão e perder jogos e gravações.','Do not hold the power button mid-game and never remove the card while the console is on: it can corrupt the card and lose games and saves.'],
+  ['🔄','Não faças reset de fábrica nem atualizações do sistema ou dos emuladores sem falar connosco: a configuração feita por nós perde-se.','Do not factory reset or update the system or emulators without talking to us first: our setup would be lost.'],
+  ['💾','Faz uma cópia do cartão no PC logo no início (vê abaixo como). Se o cartão avariar, recuperas tudo em minutos.','Make a copy of the card on your PC right away (see below). If the card fails you get everything back in minutes.'],
+  ['⚠️','Consolas Linux: se o Windows pedir para “formatar” o cartão quando o ligas ao PC, carrega em Cancelar. É normal: há partições que o Windows não lê.','Linux consoles: if Windows asks to “format” the card when you plug it in, press Cancel. That is normal: some partitions are not readable by Windows.'],
+ ],
+ andr:[
+  ['L3 + Y','Menu do emulador','Emulator menu'],['L3 + R1','Gravar estado','Save state'],['L3 + L1','Carregar estado','Load state'],
+  ['L3 + R2','Acelerar','Fast forward'],['L3 + R3','Reiniciar o jogo','Restart the game'],['L3 + Start','Sair do jogo','Quit game'],
+ ],
+ andrx:[
+  ['PS1 / PS2','Os mesmos atalhos, com Select em vez de L3. Para sair usa o botão Voltar (◁) e escolhe sair.','Same shortcuts with Select instead of L3. To quit use the Back button (◁) and choose exit.'],
+  ['Nintendo DS','L2 menu · R2 acelerar · R3 trocar os ecrãs.','L2 menu · R2 fast forward · R3 swap screens.'],
+  ['Nintendo 3DS','R3 trocar os ecrãs · L3 mudar o esquema dos ecrãs.','R3 swap screens · L3 change screen layout.'],
+  ['Outros (PSP, GameCube…)','Usa o botão Voltar (◁) ou Home para abrir o menu do emulador e sair.','Use the Back (◁) or Home button to open the emulator menu and quit.'],
+ ],
+ lin:[
+  ['ArkOS (R36S, R36H)','Select + Start sair · Select + X menu · Select + R1 gravar · Select + L1 carregar.','Select + Start quit · Select + X menu · Select + R1 save · Select + L1 load.'],
+  ['Knulli (Anbernic, Miyoo Flip)','Botão Menu/Função + Start sair · Menu + B menu do RetroArch.','Menu/Function button + Start quit · Menu + B RetroArch menu.'],
+  ['Onion OS (Miyoo Mini Plus)','Botão Menu: menu rápido com gravar, carregar e sair.','Menu button: quick menu with save, load and quit.'],
+  ['NextUI (TrimUI Brick) e CrossMix (TrimUI Smart Pro)','Botão Menu: menu do jogo com gravar, carregar e sair.','Menu button: in-game menu with save, load and quit.'],
+  ['Sistema Anbernic (Stock)','Botão Menu/Função: menu do jogo com sair.','Menu/Function button: in-game menu with quit.'],
+ ],
+ copia:[
+  ['Tira o cartão com a consola desligada e liga-o ao PC com um leitor de microSD.','Remove the card with the console off and plug it into your PC with a microSD reader.'],
+  ['Android: copia a pasta do cartão inteira (ROMs, BIOS, gravações) para uma pasta no PC.','Android: copy the whole card (ROMs, BIOS, saves) to a folder on your PC.'],
+  ['Linux: faz uma imagem completa com o Win32 Disk Imager (botão “Read”) ou o Raspberry Pi Imager. Uma cópia simples de ficheiros não chega porque o sistema está em partições escondidas.','Linux: make a full image with Win32 Disk Imager (“Read”) or Raspberry Pi Imager. A plain file copy is not enough because the system lives on hidden partitions.'],
+  ['Repete de vez em quando para guardares também as tuas gravações.','Repeat now and then to keep your saves too.'],
+ ],
+ prob:[
+  ['O jogo não arranca ou fica preso','Reinicia a consola pelo menu. Se continuar, diz-nos qual é o jogo.','Restart the console from the menu. If it persists, tell us which game.'],
+  ['O comando não responde num jogo','Sai e volta a entrar no jogo. Nas Android confirma que o modo do comando está em Xbox.','Quit and re-open the game. On Android check the controller mode is set to Xbox.'],
+  ['Ecrã preto ao ligar','Carrega pelo menos 30 minutos e tenta outra vez.','Charge for at least 30 minutes and try again.'],
+  ['Perdi o progresso','Usa “gravar estado” antes de sair e sai sempre pelo menu.','Use “save state” before quitting and always exit from the menu.'],
+ ]};
+function guiaPage(){
+  const li=(L)=>L.map(x=>`<li><span class="gi">${x[0]}</span><span>${T(x[1],x[2])}</span></li>`).join('');
+  const kv=(L)=>L.map(x=>`<div class="gk"><b>${esc(x[0])}</b><span>${T(x[1],x[2])}</span></div>`).join('');
+  return `<div class="wrap"><a class="back" href="#inicio">← ${T('Início','Home')}</a>
+  <section class="band guia"><div class="eyebrow">${T('Depois de receberes','After you receive it')}</div><h2>${T('Guia rápido da tua consola','Your console quick guide')}</h2>
+  <p class="muted">${T('Os cuidados que mantêm a consola e o cartão a funcionar durante anos, e os atalhos mais usados.','The care tips that keep the console and card working for years, and the most used shortcuts.')} <a href="guia.html" target="_blank">${T('Versão para imprimir','Printable version')} ↗</a></p>
+  <h3>${T('Cuidados importantes','Important care')}</h3><ul class="gl">${li(GU.cuid)}</ul>
+  <h3>${T('Atalhos · consolas Android','Shortcuts · Android consoles')}</h3>
+  <p class="muted small">${T('Mantém o L3 carregado (clicar no joystick esquerdo) e carrega no segundo botão. Vale para a maioria dos sistemas (RetroArch).','Hold L3 (click the left stick) and press the second button. Works on most systems (RetroArch).')}</p>
+  <div class="gks">${GU.andr.map(x=>`<div class="gkey"><b>${x[0]}</b><span>${T(x[1],x[2])}</span></div>`).join('')}</div>
+  <div class="gkl">${kv(GU.andrx)}</div>
+  <h3>${T('Atalhos · consolas Linux','Shortcuts · Linux consoles')}</h3><div class="gkl">${kv(GU.lin)}</div>
+  <h3>${T('Como fazer a cópia do cartão','How to back up the card')}</h3><ol class="gol">${GU.copia.map(x=>`<li>${T(x[0],x[1])}</li>`).join('')}</ol>
+  <h3>${T('Problemas comuns','Common problems')}</h3><div class="gkl">${kv(GU.prob)}</div>
+  <div class="acts" style="margin-top:22px"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Tenho uma dúvida sobre a minha consola.')}">${T('Dúvidas? Fala connosco no WhatsApp','Questions? Message us on WhatsApp')}</a></div>
+  </section></div>`}
 function trackPage(){let last='';try{last=localStorage.getItem('st_last_ref')||''}catch(e){}
   return `<div class="wrap"><a class="back" href="#inicio">← ${T('Início','Home')}</a><section class="band" style="max-width:640px"><div class="eyebrow">${T('Encomendas','Orders')}</div><h2>${T('Seguir pedido','Track order')}</h2>
   <form class="form" id="trk"><div class="box"><div class="fgrid"><div class="in"><label for="t_ref">${T('Referência','Reference')}</label><input id="t_ref" placeholder="ST-XXXXXX" value="${esc(last)}"></div><div class="in"><label for="t_tel">${T('Últimos 4 dígitos do telemóvel','Last 4 digits of your phone')}</label><input id="t_tel" inputmode="numeric" maxlength="4" placeholder="1234"></div></div>
@@ -579,9 +659,11 @@ const semStock=c=>{const k=stkC(c);return !!(k&&!k.s)};
 const corOk=(c,x)=>{const k=stkC(c);if(!k||!k.s)return true;return (k.c||[]).some(y=>y.toLowerCase()===String(x).toLowerCase()||cbase(y)===cbase(x))};
 const coresAll=(c,st)=>c.tipo==='android'&&st&&c.variantes[st.v||0]&&c.variantes[st.v||0].cores?c.variantes[st.v||0].cores:c.cores;
 const coresOf=(c,st)=>{const L=coresAll(c,st);const f=L.filter(x=>corOk(c,x));return f.length?f:L};
-const accStk=k=>STK&&STK.acc&&(k in STK.acc)?STK.acc[k]:undefined;
-const coresOk=(a,key)=>{const s=key?accStk(key):undefined;return (a.cores||[]).filter(k=>k.stock!==0&&(s===undefined||(s||[]).includes(k.pt)))};
-const acsOk=c=>(c.acessorios||[]).filter(a=>{const s=accStk(c.id+'|'+a.id);if(s===null)return false;return a.stock!==0&&(!a.cores||!a.cores.length||coresOk(a,c.id+'|'+a.id).length)});
+// stock dos acessórios vem só da app (STK.acc); sem ligação à app, mostra tudo o que o catálogo tem
+const accStk=k=>STK&&STK.acc?(k in STK.acc?STK.acc[k]:null):undefined;
+const accOn=(a,k)=>{const s=accStk(k);return s===undefined?a.stock!==0:!!(s&&s.length)};
+const coresOk=(a,key)=>{const s=key?accStk(key):undefined;return (a.cores||[]).filter(k=>s===undefined?k.stock!==0:(s||[]).some(x=>x.toLowerCase()===String(k.pt).toLowerCase()))};
+const acsOk=c=>(c.acessorios||[]).filter(a=>{const k=c.id+'|'+a.id;return accOn(a,k)&&(!a.cores||!a.cores.length||coresOk(a,k).length)});
 const pouco=(n,f)=>false&&n?`<em class="lowst">${T(n===1?'última unidade':'últimas '+n,n===1?'last one':'last '+n)}</em>`:'';
 const acCor=(a,cs,key)=>{const L=coresOk(a,key);return L.length?(((cs||{})[a.id]&&L.some(k=>k.pt===(cs||{})[a.id]))?(cs||{})[a.id]:L[0].pt):''};
 const acImg=(a,cor)=>{if(a.cores&&a.cores.length){const x=a.cores.find(k=>k.pt===cor)||a.cores[0];return x.img}return a.img};
@@ -697,27 +779,39 @@ async function dlXlsx(id){const d=await fetch('data/xlsx.json').then(r=>r.json()
  const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},500)}
 /* ---------- estante ---------- */
 const SH={};
+// géneros: agrupa as variantes (ex.: "Shooter / Vertical" → Shooter) e traduz
+const GEN={Action:'Ação',Adventure:'Aventura',Platform:'Plataformas',Shooter:"Tiros","Shoot'em Up":"Shoot'em up",Fighting:'Luta',"Beat'em Up":"Beat'em up",Racing:'Corridas',Driving:'Corridas',Sports:'Desporto',Puzzle:'Puzzle',RPG:'RPG','Role-Playing':'RPG',Strategy:'Estratégia',Simulation:'Simulação',Music:'Música',Party:'Party',Board:'Tabuleiro',Casino:'Casino',Pinball:'Pinball',Quiz:'Quiz',Maze:'Labirinto',Educational:'Educativo',Horror:'Terror',Stealth:'Furtividade',Sandbox:'Sandbox',Compilation:'Compilação',Breakout:'Breakout',Lightgun:'Pistola',Flight:'Voo',Construction:'Construção',Other:'Outros'};
+const genOf=g=>{g=String(g||'').split(/[\/,;]| - /)[0].trim();if(!g)return '';if(/role|rpg/i.test(g))return 'RPG';if(/shoot.?em/i.test(g))return "Shoot'em Up";if(/beat.?em|brawler/i.test(g))return "Beat'em Up";if(/shoot|gun/i.test(g))return 'Shooter';if(/rac|driv/i.test(g))return 'Racing';if(/sport|soccer|football|golf|tennis|basket|baseball|hockey|boxing|wrestl/i.test(g))return 'Sports';if(/platform/i.test(g))return 'Platform';if(/fight/i.test(g))return 'Fighting';if(/puzzle/i.test(g))return 'Puzzle';if(/strateg|tactic/i.test(g))return 'Strategy';if(/adventure/i.test(g))return 'Adventure';if(/action/i.test(g))return 'Action';if(/simul/i.test(g))return 'Simulation';return g};
+const genT=g=>LANG==='pt'&&GEN[g]?GEN[g]:g;
+function genList(L,meta,s){const m=new Map();meta.plats.forEach((p,i)=>{if(s.p==='*'||s.p===p.id)L.games[i].forEach(g=>{const k=genOf(g[3]);if(k)m.set(k,(m.get(k)||0)+1)})});return [...m.entries()].filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1])}
 async function shelf(c){
   const box=$('#shelf');if(!box)return;let lid,title;
   if(c.tipo==='linux'&&c.brevemente){box.innerHTML='';return}
   if(c.tipo==='linux'){const st=CS[c.id];lid=c.lists[st.os][st.cap];title=`${T('Jogos incluídos','Included games')} · ${st.cap}GB ${osName(st.os)}`}
   else{const o=getOpt(CS[c.id].o);if(!o.lista||!o.base){box.innerHTML='';return}lid=o.lista;title=T(`Jogos base incluídos na opção ${o.id}`,`Base games included in option ${o.id}`)}
   const meta=C.lists[lid];box.innerHTML=`<p class="muted">${T('A carregar…','Loading…')}</p>`;
-  const L=await getList(lid);const s=SH[lid]||(SH[lid]={p:'*',q:'',sort:'n',lim:60});
+  const L=await getList(lid);const s=SH[lid]||(SH[lid]={p:'*',q:'',sort:'n',lim:60,gen:'',mp:0,dec:''});
   const draw=()=>{let rows=[];meta.plats.forEach((p,i)=>{if(s.p==='*'||s.p===p.id)L.games[i].forEach(g=>rows.push([g,p]))});
     if(s.q){const q=norm(s.q);rows=rows.filter(([g])=>norm(g[0]).includes(q))}
-    rows.sort(s.sort==='s'?(a,b)=>b[0][1]-a[0][1]:s.sort==='y'?(a,b)=>(b[0][2]||0)-(a[0][2]||0):(a,b)=>a[0][0].localeCompare(b[0][0],'pt'));
+    if(s.gen)rows=rows.filter(([g])=>genOf(g[3])===s.gen);
+    if(s.mp)rows=rows.filter(([g])=>/[2-9]/.test(String(g[4]||'')));
+    if(s.dec)rows=rows.filter(([g])=>String(g[2]||'').slice(0,3)===s.dec.slice(0,3));
+    rows.sort(s.sort==='s'?(a,b)=>b[0][1]-a[0][1]:s.sort==='y'?(a,b)=>(b[0][2]||0)-(a[0][2]||0):s.sort==='r'?(a,b)=>(b[0][6]||0)-(a[0][6]||0)||a[0][0].localeCompare(b[0][0],'pt'):(a,b)=>a[0][0].localeCompare(b[0][0],'pt'));
     $('#gl').innerHTML=rows.slice(0,s.lim).map(([g,p],k)=>`<button class="game" data-k="${k}" style="--g:${GC[p.group]}"><div class="cv">${g[7]?cov(g[7]):`<span class="ph2">${esc(g[0])}</span>`}<span class="ab2">${esc(ab(p))}</span></div><div class="tx"><b>${esc(g[0])}</b><small>${[g[2],gb(g[1])].filter(Boolean).join(' · ')}</small></div></button>`).join('')||`<p class="muted">${T('Nenhum jogo encontrado.','No games found.')}</p>`;
     $('#cnt').textContent=nf(rows.length)+T(' jogos',' games');$('#more').classList.toggle('hidden',rows.length<=s.lim);
     $('#gl').onclick=e=>{const b=e.target.closest('.game');if(b)gameDlg(rows[+b.dataset.k])}};
   box.innerHTML=`<div class="eyebrow">${T('Estante','Shelf')}</div><h2>${esc(title)}</h2><p class="muted" style="margin-top:6px">${nf(meta.n)} ${T('jogos em','games on')} ${meta.plats.length} ${T('plataformas','platforms')} · ${gbn(meta.jogos)}</p>
   <div class="plats"><button class="pl ${s.p==='*'?'on':''}" data-p="*" style="--g:var(--gold)"><span class="ab">${T('TODAS','ALL')}</span><span><b>${T('Todas','All')}</b><small>${nf(meta.n)}</small></span></button>${meta.plats.map(p=>`<button class="pl ${s.p===p.id?'on':''}" data-p="${p.id}" style="--g:${GC[p.group]}" title="${esc(p.name)}">${p.logo?`<span class="lg"><img src="pl/${p.logo}.webp" alt="${esc(p.name)}" loading="lazy"></span>`:`<span class="ab">${esc(ab(p))}</span>`}<span><b>${esc(p.name)}</b><small>${p.n} · ${gb(p.b)}</small></span></button>`).join('')}</div>
-  <div class="tools"><input type="search" id="q" placeholder="${T('Procurar jogo…','Search games…')}" value="${esc(s.q)}"><select id="sort"><option value="n">${T('Nome A–Z','Name A–Z')}</option><option value="s">${T('Maiores primeiro','Largest first')}</option><option value="y">${T('Mais recentes','Newest')}</option></select><span class="muted small" id="cnt"></span></div>
+  <div class="tools"><input type="search" id="q" placeholder="${T('Procurar jogo…','Search games…')}" value="${esc(s.q)}"><select id="sort"><option value="n">${T('Nome A–Z','Name A–Z')}</option><option value="s">${T('Maiores primeiro','Largest first')}</option><option value="y">${T('Mais recentes','Newest')}</option><option value="r">${T('Melhor nota','Top rated')}</option></select>
+  <select id="fgen"><option value="">${T('Todos os géneros','All genres')}</option>${genList(L,meta,s).map(([g,n])=>`<option value="${esc(g)}">${esc(genT(g))} (${n})</option>`).join('')}</select>
+  <select id="fdec"><option value="">${T('Todas as décadas','All decades')}</option>${['1970','1980','1990','2000','2010','2020'].map(d=>`<option value="${d}">${T('Anos','The')} ${d.slice(2)}${T('','s')}</option>`).join('')}</select>
+  <label class="chk"><input type="checkbox" id="fmp" ${s.mp?'checked':''}> ${T('2+ jogadores','2+ players')}</label><span class="muted small" id="cnt"></span></div>
   <div class="games" id="gl"></div><div class="more"><button class="btn" id="more">${T('Ver mais jogos','Show more games')}</button></div>`;
   $('#sort').value=s.sort;
   $$('.pl',box).forEach(b=>b.onclick=()=>{s.p=b.dataset.p;s.lim=60;$$('.pl',box).forEach(x=>x.classList.toggle('on',x===b));draw()});
   let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{s.q=e.target.value;s.lim=60;draw()},180)};
-  $('#sort').onchange=e=>{s.sort=e.target.value;draw()};$('#more').onclick=()=>{s.lim+=120;draw()};draw();
+  $('#sort').onchange=e=>{s.sort=e.target.value;draw()};$('#fgen').value=s.gen;$('#fdec').value=s.dec;
+  $('#fgen').onchange=e=>{s.gen=e.target.value;s.lim=60;draw()};$('#fdec').onchange=e=>{s.dec=e.target.value;s.lim=60;draw()};$('#fmp').onchange=e=>{s.mp=e.target.checked?1:0;s.lim=60;draw()};$('#more').onclick=()=>{s.lim+=120;draw()};draw();
 }
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 /* ---------- mega lista de nomes + verificação no cartão ---------- */
@@ -733,6 +827,14 @@ async function ndbSearch(p,q,lim=40,cs=null){q=nk(q);if(q.length<2)return [];con
   return out}
 async function ndbExact(p,n){const k=nk(n);if(!k)return null;const L=await ndbPlat(p);return L.find(x=>nk(x)===k)||null}
 const CARD={};async function cardSet(lid){if(!lid)return null;if(CARD[lid])return CARD[lid];const L=await getList(lid);const meta=C.lists[lid];const m=new Map();meta.plats.forEach((p,i)=>L.games[i].forEach(g=>{const k=nk(g[0]);if(!m.has(k)){const a=[];a.n=g[0];a.jp=/\((Japan|China|Korea|Taiwan|Asia)\)/.test(g[0])||/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(g[0]);m.set(k,a)}m.get(k).push(p.name)}));return CARD[lid]=m}
+// capas libretro para as sugestões (tenta as regiões mais comuns)
+const LR={'Atari 2600':'Atari_-_2600','Atari 7800':'Atari_-_7800','Atari Lynx':'Atari_-_Lynx','Game Boy':'Nintendo_-_Game_Boy','Game Boy Color':'Nintendo_-_Game_Boy_Color','Game Boy Advance':'Nintendo_-_Game_Boy_Advance','NES':'Nintendo_-_Nintendo_Entertainment_System','Super Nintendo':'Nintendo_-_Super_Nintendo_Entertainment_System','Nintendo 64':'Nintendo_-_Nintendo_64','Nintendo DS':'Nintendo_-_Nintendo_DS','Nintendo 3DS':'Nintendo_-_Nintendo_3DS','Virtual Boy':'Nintendo_-_Virtual_Boy','Pokémon Mini':'Nintendo_-_Pokemon_Mini','GameCube':'Nintendo_-_GameCube','Wii':'Nintendo_-_Wii','Wii U':'Nintendo_-_Wii_U','Master System':'Sega_-_Master_System_-_Mark_III','Mega Drive':'Sega_-_Mega_Drive_-_Genesis','Game Gear':'Sega_-_Game_Gear','Sega 32X':'Sega_-_32X','Sega CD':'Sega_-_Mega-CD_-_Sega_CD','Sega Saturn':'Sega_-_Saturn','Dreamcast':'Sega_-_Dreamcast','Sega Naomi':'Sega_-_Naomi','PlayStation':'Sony_-_PlayStation','PlayStation 2':'Sony_-_PlayStation_2','PlayStation 3':'Sony_-_PlayStation_3','PlayStation Portable':'Sony_-_PlayStation_Portable','PS Vita':'Sony_-_PlayStation_Vita','PC Engine':'NEC_-_PC_Engine_-_TurboGrafx_16','PC Engine CD':'NEC_-_PC_Engine_CD_-_TurboGrafx-CD','Neo Geo Pocket':'SNK_-_Neo_Geo_Pocket','Neo Geo Pocket Color':'SNK_-_Neo_Geo_Pocket_Color','WonderSwan':'Bandai_-_WonderSwan','WonderSwan Color':'Bandai_-_WonderSwan_Color','MSX':'Microsoft_-_MSX','Xbox':'Microsoft_-_Xbox','Xbox 360':'Microsoft_-_Xbox_360','Amiga':'Commodore_-_Amiga','Nintendo Switch':'Nintendo_-_Switch','Atomiswave':'Atomiswave','Neo Geo':'SNK_-_Neo_Geo','Game & Watch':'Handheld_Electronic_Game','PICO-8':'PICO-8'};
+const CVC={};
+function lrCover(el,name,plat){const sys=LR[plat]||(/arcade|cps|mame|finalburn/i.test(plat||'')?'MAME':null);if(!sys)return;const key=sys+'|'+name;
+  if(CVC[key]!==undefined){if(CVC[key])el.style.backgroundImage=`url("${CVC[key]}")`,el.textContent='';return}
+  const nm=name.replace(/[&*\/:`<>?\\|"]/g,'_');const base=`https://raw.githubusercontent.com/libretro-thumbnails/${sys}/master/Named_Boxarts/`;
+  const tries=[' (USA)',' (Europe)',' (World)',' (USA, Europe)',' (Japan)',''].map(r=>base+encodeURIComponent(nm+r)+'.png');
+  const next=i=>{if(i>=tries.length){CVC[key]=null;return}const im=new Image();im.onload=()=>{if(im.naturalWidth<8)return next(i+1);CVC[key]=tries[i];el.style.backgroundImage=`url("${tries[i]}")`;el.textContent=''};im.onerror=()=>next(i+1);im.src=tries[i]};next(0)}
 function gameAssist(root,rowSel,inSel,plSel,lidFn){
   root._lidFn=lidFn;lidFn=()=>root._lidFn();if(root._ga){setTimeout(()=>$$(rowSel,root).forEach(r=>{if($(inSel,r).value)root._st(r)}),0);return}root._ga=1;
   let dl=document.getElementById('dl_games');if(!dl){dl=document.createElement('datalist');dl.id='dl_games';document.body.appendChild(dl)}
@@ -743,8 +845,14 @@ function gameAssist(root,rowSel,inSel,plSel,lidFn){
     if(s.value&&s.value.startsWith('Outra')){b.textContent='';b.className='gst';return}
     const ex=s.value?await ndbExact(s.value,n):null;
     if(ex){b.textContent=T('✓ nome reconhecido','✓ name recognised');b.className='gst ok'}else if(s.value){b.textContent=T('⚠ não encontrado nesta plataforma — confirma o nome','⚠ not found on this platform — check the name');b.className='gst warn'}else{b.textContent=T('escolhe a plataforma','choose the platform');b.className='gst'}};
-  root.addEventListener('focusin',e=>{if(e.target.matches(inSel))e.target.setAttribute('list','dl_games')});
-  let t;root.addEventListener('input',e=>{const i=e.target;if(!i.matches(inSel))return;const row=i.closest(rowSel);clearTimeout(t);t=setTimeout(async()=>{const s=$(plSel,row);const cs=await cardSet(lidFn()).catch(()=>null);const allow=[...s.options].map(o=>o.value||o.text).filter(x=>x&&!x.startsWith('Outra')&&!/^Plataforma|^Platform/.test(x));const r=await ndbSearch(s.value&&!s.value.startsWith('Outra')?s.value:(allow.length?allow:''),i.value,40,cs);dl.innerHTML=r.map(([,n,pl,on])=>`<option value="${esc(n)}">${on?T('✓ já está no cartão','✓ already on the card')+(s.value?'':' · '+esc(pl)):(s.value?'':esc(pl))}</option>`).join('');
+  const hide=row=>{const b=row&&$('.gsug',row);if(b)b.remove()};
+  root.addEventListener('focusout',e=>{if(e.target.matches(inSel)){const row=e.target.closest(rowSel);setTimeout(()=>hide(row),180)}});
+  root.addEventListener('keydown',e=>{if(e.target.matches(inSel)&&e.key==='Escape')hide(e.target.closest(rowSel))});
+  const sug=(row,i,s,r)=>{hide(row);if(!r.length||document.activeElement!==i)return;row.style.position='relative';const b=document.createElement('div');b.className='gsug';
+    b.innerHTML=r.slice(0,12).map(([,n,pl,on],k)=>`<button type="button" data-sk="${k}"><span class="gc">🎮</span><span><b>${esc(n)}</b><small class="${on?'in':''}">${on?T('✓ já está no cartão','✓ already on the card')+' · ':''}${esc(pl)}</small></span></button>`).join('');
+    row.appendChild(b);$$('.gc',b).forEach((el,k)=>lrCover(el,r[k][1],r[k][2]));
+    b.addEventListener('mousedown',ev=>{const t=ev.target.closest('[data-sk]');if(!t)return;ev.preventDefault();const [,n,pl]=r[+t.dataset.sk];i.value=n;if([...s.options].some(o=>o.value===pl||o.text===pl)){s.value=pl;s.dispatchEvent(new Event('change',{bubbles:true}))}hide(row);i.dispatchEvent(new Event('change',{bubbles:true}));status(row)})};
+  let t;root.addEventListener('input',e=>{const i=e.target;if(!i.matches(inSel))return;const row=i.closest(rowSel);clearTimeout(t);t=setTimeout(async()=>{const s=$(plSel,row);const cs=await cardSet(lidFn()).catch(()=>null);const allow=[...s.options].map(o=>o.value||o.text).filter(x=>x&&!x.startsWith('Outra')&&!/^Plataforma|^Platform/.test(x));const r=await ndbSearch(s.value&&!s.value.startsWith('Outra')?s.value:(allow.length?allow:''),i.value,40,cs);sug(row,i,s,r);
       if(!s.value){const hit=r.find(x=>nk(x[1])===nk(i.value));if(hit&&[...s.options].some(o=>o.value===hit[2]||o.text===hit[2])){s.value=hit[2];s.dispatchEvent(new Event('change',{bubbles:true}))}}
       status(row)},160)});
   root.addEventListener('change',e=>{const row=e.target.closest(rowSel);if(row&&(e.target.matches(plSel)||e.target.matches(inSel)))status(row)});
@@ -759,7 +867,7 @@ async function gameDlg([g,p]){
   <dl>${[[T('Plataforma','Platform'),p.name],[T('Ano','Year'),g[2]],[T('Género','Genre'),g[3]],[T('Jogadores','Players'),g[4]],[T('Produtora','Developer'),g[5]],[T('Tamanho','Size'),gb(g[1])],[T('Nota','Rating'),g[6]?'★'.repeat(Math.round(g[6]))+` ${g[6]}/5`:'']].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
   <div class="desc muted" id="dd">${g[8]?T('A carregar descrição…','Loading description…'):''}</div></div></div></div>`;
   d.showModal();$('.dclose',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
-  if(g[8]){const t=await getDesc(g[8]);const el=$('#dd');if(el){el.textContent=t||'';const pt=isPT(t);if(t&&LANG==='pt'&&!pt)el.insertAdjacentHTML('afterbegin','<em class="small" style="display:block;margin-bottom:6px;color:var(--gold3)">Sinopse disponível em inglês.</em>');if(t&&LANG==='en'&&pt)el.insertAdjacentHTML('afterbegin','<em class="small" style="display:block;margin-bottom:6px;color:var(--gold3)">Synopsis available in Portuguese only.</em>')}}
+  if(g[8]){const t=await getDesc(g[8]);const el=$('#dd');if(el){el.textContent=t||'';const pt=isPT(t);if(t&&LANG==='pt'&&!pt)el.insertAdjacentHTML('afterbegin',`<em class="small" style="display:block;margin-bottom:6px;color:var(--gold3)">Sinopse em inglês · <a href="https://translate.google.com/?sl=en&tl=pt&op=translate&text=${encodeURIComponent(t.slice(0,4500))}" target="_blank" rel="noopener">traduzir para português ↗</a></em>`);if(t&&LANG==='en'&&pt)el.insertAdjacentHTML('afterbegin','<em class="small" style="display:block;margin-bottom:6px;color:var(--gold3)">Synopsis available in Portuguese only.</em>')}}
 }
 
 /* ---------- pedido ---------- */
@@ -900,6 +1008,7 @@ function route(){
   if(h.startsWith('c/')){const c=byId(h.slice(2));if(!c){location.hash='#inicio';return}document.title=c.name+' · Star Tech';app.innerHTML=consolePage(c);bindConsole(c);shelf(c);scrollTo(0,0);return}
   if(h==='pedido'){document.title=T('Pedido','Order')+' · Star Tech';app.innerHTML=orderPage();orderInit();scrollTo(0,0);cmpBar();return}
   if(h==='comparar'){document.title=T('Comparar','Compare')+' · Star Tech';app.innerHTML=comparePage();scrollTo(0,0);cmpBar();return}
+  if(h==='guia'){document.title=T('Guia rápido','Quick guide')+' · Star Tech';app.innerHTML=guiaPage();scrollTo(0,0);cmpBar();return}
   if(h==='seguir'){document.title=T('Seguir pedido','Track order')+' · Star Tech';app.innerHTML=trackPage();scrollTo(0,0);cmpBar();return}
   if(h==='acessorios'){document.title=T('Acessórios','Accessories')+' · Star Tech';app.innerHTML=accPage();scrollTo(0,0);cmpBar();return}
   if(h==='ajuda'){document.title=T('Escolher consola','Choose a console')+' · Star Tech';app.innerHTML=quizPage();scrollTo(0,0);cmpBar();return}
@@ -928,7 +1037,7 @@ function setLang(l){LANG=l;try{localStorage.setItem('st_lang',l)}catch(e){}docum
   $('#app').innerHTML='';route()}
 fetch('data/catalogo.json').then(r=>r.json()).then(d=>{C=d;
   $('#waTop').href='https://wa.me/'+C.loja.whatsapp;
-  $('#ftContact').innerHTML= `<a href="#seguir">${T('Seguir pedido','Track order')}</a> · <a href="https://wa.me/${C.loja.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${C.loja.email}">${C.loja.email}</a> · <a href="${C.loja.instagram}" target="_blank" rel="noopener">Instagram</a>`;
+  $('#ftContact').innerHTML= `<a href="#seguir">${T('Seguir pedido','Track order')}</a> · <a href="#guia">${T('Guia rápido','Quick guide')}</a> · <a href="https://wa.me/${C.loja.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${C.loja.email}">${C.loja.email}</a> · <a href="${C.loja.instagram}" target="_blank" rel="noopener">Instagram</a>`;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   addEventListener('hashchange',route);setLang(LANG);
   rpc('site_stock').then(d=>{STK=d;const h=(location.hash||'').slice(1);if(h!=='pedido'&&h!=='seguir'){const y=scrollY;$('#app').innerHTML='';route();scrollTo(0,y)}}).catch(()=>{})});
