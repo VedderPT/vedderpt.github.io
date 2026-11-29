@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Tech · Consolas retro prontas a jogar</title>
+<meta name="description" content="Consolas retro Linux e Android configuradas pela Star Tech (Faro): escolhe a consola, vê todos os jogos incluídos e faz o teu pedido.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loja de bairro com montra cuidada — direta, calorosa, sem jargão.
+   IDEA: montra de consolas → estante de jogos → balcão do pedido.
+   COLOUR+TYPE: preto e ouro do logótipo Star Tech; Chakra Petch + Inter. */
+:root{color-scheme:dark;--bg:#0b0a0c;--bg2:#131115;--card:#1a181c;--card2:#211e23;--line:#2c292f;--ink:#f4efe6;--mute:#a59f96;
+--gold:#d6ad55;--gold2:#f1d48b;--gold3:#8a6a2a;--red:#e2463f;--ok:#48c78e;--blue:#4f86ff;
+--arcade:#d6ad55;--nintendo:#e2463f;--sega:#4f86ff;--sony:#9b8bff;--outras:#2fb79a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px)}h2{font-size:clamp(26px,3.3vw,38px)}h3{font-size:20px}
+p{margin:0}
+a{color:var(--gold2)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+.muted{color:var(--mute)}.small{font-size:14px}
+.eyebrow{font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--gold3)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1408;border:0}
+.btn.wa{background:#1faa59;border:0;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* topo */
+header{position:sticky;top:0;z-index:30;background:rgba(11,10,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.badge{width:44px;height:44px;border-radius:50%;background:#000 url(logo.png) center/cover;flex:none;box-shadow:0 0 0 1px var(--gold3)}
+.brand b{font:700 20px "Chakra Petch",sans-serif;letter-spacing:.5px}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);background:var(--card)}
+.wa-top{margin-left:6px;min-height:40px;padding:0 14px}
+@media(max-width:720px){nav a.hide-s{display:none}.brand b{display:none}.wa-top span{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,40px)}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin-top:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stage{position:relative;aspect-ratio:5/4;border-radius:28px;background:radial-gradient(70% 60% at 50% 42%,#2c2316,#0b0a0c 72%);border:1px solid var(--line);overflow:hidden}
+.stage img{position:absolute;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+.stage .i1{width:58%;left:21%;top:30%}
+.stage .i2{width:25%;left:6%;top:9%;transform:rotate(-9deg)}
+.stage .i3{width:25%;right:6%;top:7%;transform:rotate(8deg)}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,rgba(214,173,85,.12))}
+.figs{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.figs b{display:block;font:700 30px "Chakra Petch",sans-serif;color:var(--gold2)}
+.figs span{color:var(--mute);font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.stage{order:-1;aspect-ratio:16/10}}
+/* como funciona */
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.track{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--bg2)}
+.track h3{display:flex;align-items:center;gap:10px}
+.track ol{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:s}
+.track li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;counter-increment:s}
+.track li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1b1408;font:700 16px "Chakra Petch",sans-serif}
+.track li>span>b{display:block}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:#2a2216;color:var(--gold2);font-size:13px;font-weight:600;white-space:nowrap}
+.pill.and{background:#16261d;color:#7fe0a9}
+/* separadores */
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-top:20px}
+.tabs button{border:0;background:none;padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--mute)}
+.tabs button.on{background:var(--gold);color:#1b1408}
+/* cartões de consola */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
+.cc{position:relative;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.cc:hover{border-color:var(--gold3);transform:translateY(-2px)}
+.cc .ph{height:170px;display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 50%,#2a2217,transparent 72%);border-radius:14px}
+.cc .ph img{max-height:150px;max-width:92%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+.cc .brandl{font-size:13px;color:var(--mute)}
+.cc h3{font-size:21px}
+.cc .price{font:700 22px "Chakra Petch",sans-serif;color:var(--gold2)}
+.cc .price small{font:500 13px Inter;color:var(--mute)}
+.cc .chips{display:flex;gap:6px;flex-wrap:wrap}
+.cc .soon{position:absolute;top:12px;right:12px}
+.noph{width:130px;height:110px;border:2px dashed var(--gold3);border-radius:18px;display:grid;place-items:center;color:var(--gold3);font:600 14px "Chakra Petch"}
+/* tabela opções */
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.opt{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg2);display:flex;flex-direction:column;gap:6px;cursor:default}
+.opt .l{display:flex;align-items:center;gap:10px}
+.opt .k{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#2a2216;color:var(--gold2);font:700 18px "Chakra Petch"}
+.opt .pp{margin-left:auto;font:700 20px "Chakra Petch";color:var(--gold2)}
+label.opt{cursor:pointer}
+label.opt:has(input:checked){border-color:var(--gold);background:#1d1910}
+label.opt input{position:absolute;opacity:0;pointer-events:none}
+.ship{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;padding:16px;border:1px dashed var(--line);border-radius:14px}
+/* página da consola */
+.back{display:inline-flex;gap:6px;margin-top:22px;color:var(--mute);text-decoration:none}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start;padding:18px 0 8px}
+.chead .ph{border-radius:24px;border:1px solid var(--line);background:radial-gradient(60% 60% at 50% 48%,#2c2316,#0f0d10 75%);display:grid;place-items:center;min-height:300px;padding:20px;position:sticky;top:84px}
+.chead .ph img{max-width:90%;max-height:280px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
+@media(max-width:820px){.chead{grid-template-columns:1fr}.chead .ph{position:static;min-height:220px}.chead .ph img{max-height:200px}}
+.field{margin-top:18px}
+.field>.lab{font-weight:600;margin-bottom:8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:600;text-align:left}
+.seg button small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.seg button.on{border-color:var(--gold);background:#1d1910}
+.seg button.on small{color:var(--gold2)}
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.colors span{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:var(--card)}
+.bigprice{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.bigprice b{font:700 40px "Chakra Petch";color:var(--gold2);line-height:1}
+.inc{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.inc li{padding-left:26px;position:relative}
+.inc li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+/* barra espaço */
+.storebox{margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.store{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#2a272c;margin:10px 0}
+.store i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.legend b{color:var(--ink);font-weight:600}
+/* estante de jogos */
+.shelf{margin-top:36px;border-top:1px solid var(--line);padding-top:30px}
+.plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.pl{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left}
+.pl .ab{flex:none;width:42px;height:32px;border-radius:8px;display:grid;place-items:center;font:700 12px "Chakra Petch";color:#111;background:var(--g)}
+.pl b{display:block;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl small{color:var(--mute);font-size:12px}
+.pl.on{border-color:var(--gold);background:#1d1910}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.tools input[type=search]{flex:1 1 240px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+.tools select{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.game{border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.game .cv{aspect-ratio:4/5;background:#141214;display:grid;place-items:center;position:relative;overflow:hidden}
+.game .cv img{width:100%;height:100%;object-fit:contain}
+.spr{display:block;width:100%;height:100%;background-size:1000% 800%;background-repeat:no-repeat}
+.game .cv .ph2{font:700 18px "Chakra Petch";color:var(--g);opacity:.9;padding:8px;text-align:center}
+.game .cv .ab2{position:absolute;left:6px;top:6px;font:700 10px "Chakra Petch";background:var(--g);color:#111;padding:2px 6px;border-radius:6px}
+.game .tx{padding:8px 10px 10px}
+.game b{display:block;font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.game small{color:var(--mute);font-size:12px}
+.game.sel{border-color:var(--ok)}
+.more{display:flex;justify-content:center;margin-top:18px}
+dialog{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:20px;padding:0;max-width:min(680px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dg{display:grid;grid-template-columns:180px 1fr;gap:18px;padding:20px}
+.dg .cv{border-radius:12px;background:#141214;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+.dg .cv img{width:100%;height:100%;object-fit:contain}
+.dg dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0;font-size:14px}
+.dg dt{color:var(--mute)}.dg dd{margin:0}
+.dg .desc{font-size:14px;color:#d8d2c8;max-height:220px;overflow:auto}
+.dclose{position:absolute;right:10px;top:10px;border:0;background:var(--card);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+@media(max-width:560px){.dg{grid-template-columns:1fr}.dg .cv{max-width:160px}}
+/* pedido */
+.form{display:grid;gap:18px;margin-top:22px}
+.box{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--bg2)}
+.box h3{margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.box h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1408;font-size:15px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.in label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.in label em{font-style:normal;color:var(--mute);font-weight:500}
+.in input,.in select,.in textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+.in textarea{min-height:120px;resize:vertical}
+.in.bad input,.in.bad select{border-color:var(--red)}
+.in .err{color:var(--red);font-size:13px;margin-top:4px;display:none}
+.in.bad .err{display:block}
+.xrow{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,190px);gap:8px;align-items:center;margin-top:8px}
+.xrow span{color:var(--mute);font-weight:600;text-align:right}
+.xrow input,.xrow select{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;width:100%}
+@media(max-width:560px){.xrow{grid-template-columns:22px 1fr}.xrow select{grid-column:2}}
+.sum{position:sticky;bottom:0;z-index:5;margin-top:4px;border:1px solid var(--gold3);border-radius:18px;padding:16px 18px;background:rgba(19,17,21,.96);backdrop-filter:blur(8px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sum .t{font:700 28px "Chakra Petch";color:var(--gold2)}
+.sum .acts{margin:0 0 0 auto}
+.sum .t{line-height:1}@media(max-width:560px){.sum{padding:10px 12px;gap:8px}.sum .t{font-size:22px}.sum .btn{min-height:38px;padding:0 12px;font-size:14px}.sum .acts{gap:6px}}
+.okmsg{display:none;padding:14px 16px;border-radius:14px;background:#13261b;color:#9ff0c3;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.hidden{display:none!important}
+
+
+/* v3 */
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-left:6px}
+.lang button{border:0;background:none;padding:8px 10px;cursor:pointer;color:var(--mute);font-weight:600;font-size:13px}
+.lang button.on{background:var(--gold);color:#1b1408}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.why div{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg2)}
+.why b{display:block;font:700 18px "Chakra Petch",sans-serif;margin-bottom:6px;color:var(--gold2)}
+.why p{color:var(--mute);font-size:15px}
+@media(max-width:820px){.why{grid-template-columns:1fr}}
+.colors button{padding:6px 12px 6px 8px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.colors button i{width:14px;height:14px;border-radius:50%;background:var(--sw,#777);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.colors button.on{border-color:var(--gold);background:#1d1910}
+.chead .ph img{transition:opacity .18s}
+.cfg .optgrid,#cfg .optgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){#cfg .optgrid{grid-template-columns:1fr}}
+.opt.sel{border-color:var(--gold);background:#1d1910}
+.pl .lg{flex:none;width:58px;height:32px;border-radius:8px;display:grid;place-items:center;background:#0f0e10;padding:3px}
+.pl .lg img{max-width:100%;max-height:100%;object-fit:contain}
+.dg .lgo{height:26px;max-width:160px;object-fit:contain;display:block;margin-bottom:6px}
+.picker{margin-top:22px;border:1px solid var(--gold3);border-radius:18px;padding:18px;background:linear-gradient(180deg,#1b1810,var(--bg2))}
+.picker h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.picker .lim{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.picker .lim span{padding:4px 10px;border-radius:99px;background:#2a2216;color:var(--gold2);font-size:13px;font-weight:600}
+.prow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,200px);gap:8px;align-items:center;margin-top:6px}
+.prow span{color:var(--mute);font-weight:600;text-align:right;font-size:13px}
+.prow input,.prow select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;width:100%}
+.prow.bad input{border-color:var(--red)}
+@media(max-width:560px){.prow{grid-template-columns:26px 1fr}.prow select{grid-column:2}}
+.picker .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.picker .cnt{font:700 18px "Chakra Petch";color:var(--gold2);margin-left:auto}
+.ordph{display:flex;gap:14px;align-items:center;margin-top:12px}
+.ordph img{width:140px;height:96px;object-fit:contain}
+/* v4: portes + especificações */
+.ship2{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg2)}
+.ship2 .sh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ship2 .shr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.ship2 .shr div{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.ship2 .shr b{color:var(--gold2);font-family:"Chakra Petch",sans-serif}
+.specs{margin-top:46px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1px;margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.spg .sp{background:var(--bg2);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:74px}
+.spg .sp span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.spg .sp b{font:600 16px "Chakra Petch",sans-serif;color:var(--ink);line-height:1.3}
+.spg .sp:nth-child(3n+1) b{color:var(--gold2)}
+.ship2 .shr b{white-space:nowrap}
+.ship2 .shr span{min-width:0}
+label.opt{position:relative}
+label.opt input[type=radio]{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.opt .pp{white-space:nowrap}
+.shl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:10px;font-weight:600}
+.acs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.ac{position:relative;display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg2);cursor:pointer}
+.ac.on{border-color:var(--gold);background:#1d1910}
+.ac input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ac img{width:64px;height:48px;object-fit:contain;flex:none}
+.ac span{display:flex;flex-direction:column;gap:2px}.ac small{color:var(--gold2);font-weight:700}
+.ac::after{content:'+';margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--mute);flex:none}
+.ac.on::after{content:'✓';background:var(--gold);color:#1b1408;border-color:var(--gold)}
+.incl{margin:2px 0 0;padding:10px 14px;border-radius:12px;background:#15241a;color:#9fe0b0;font-size:14px;border:1px solid #23492f}
+.xrow,.prow{position:relative}
+.gst{grid-column:2/-1;font-size:12px;color:var(--mute);min-height:0;margin-top:-2px}
+.gst.in{color:#9fe0b0}.gst.ok{color:var(--gold2)}.gst.warn{color:#f0a060}
+.ac .acx{width:64px;height:48px;display:grid;place-items:center;font-style:normal;font-size:26px;flex:none;border-radius:10px;background:#0f0e10}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.rb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:14px}
+.rb input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rb b{color:var(--gold2);font-family:"Chakra Petch",sans-serif;white-space:nowrap}
+.rb.on{border-color:var(--gold);background:#1d1910}
+.in.bad .rg .rb{border-color:var(--red)}
+.pay{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.pay b{margin-right:4px}.pay span{padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.ac select{margin-top:4px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink,#eee);font-size:13px;max-width:150px}
+.ship2 .shr button{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;background:var(--card);border:1px solid var(--line);font-size:14px;color:inherit;font-family:inherit;cursor:pointer;text-align:left}
+.ship2 .shr button:hover{border-color:var(--gold2)}
+.ship2 .shr button.on{border-color:var(--gold);background:#2a2312;box-shadow:0 0 0 1px var(--gold) inset}
+.ship2 .shr button b{color:var(--gold2);font-family:"Chakra Petch",sans-serif;white-space:nowrap}
+.shtot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.shtot b{font:700 26px "Chakra Petch";color:var(--gold2)}
+.shipln{flex-basis:100%;font-size:13px;color:#9fe0b0}.shipln.dim{color:var(--mute)}
+.incl2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px;border-radius:14px;background:#15241a;border:1px solid #2f6b41}
+.incl2 .tag{font:700 12px "Chakra Petch";letter-spacing:.08em;text-transform:uppercase;background:#3fb96a;color:#0d1a11;padding:4px 9px;border-radius:999px}
+.incl2 .it{font-weight:600;color:#c9f2d5;font-size:15px}
+.incl2 small{flex-basis:100%;color:#8fcca3}
+.sinc{font-size:13px;color:#9fe0b0;margin-top:4px}
+.addmore{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:-4px 0 18px}
+.addmore .btn{border-style:dashed}
+.cartbox .citem{display:grid;grid-template-columns:72px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cartbox .citem img{width:72px;height:50px;object-fit:contain}
+.cartbox .citem>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cartbox .cp{color:var(--gold2);font-family:"Chakra Petch",sans-serif;font-size:18px;white-space:nowrap}
+.cartbox .cact{display:flex;gap:6px}
+.btn.sm{padding:6px 10px;font-size:13px;min-height:0}
+@media(max-width:560px){.cartbox .citem{grid-template-columns:56px 1fr auto}.cartbox .cact{grid-column:2/4}}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:16px}
+.sortl{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.sortl select{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit}
+.cc{position:relative}
+.cc .pill.tag-mais,.cc .pill.tag-nova,.cc .pill.tag-preco{position:absolute;top:12px;left:12px;z-index:2}
+.pill.tag-mais{background:var(--gold);color:#1b1408;border-color:var(--gold)}
+.pill.tag-nova{background:#2a6df4;color:#fff;border-color:#2a6df4}
+.pill.tag-preco{background:#1f8a4c;color:#fff;border-color:#1f8a4c}
+.cmpb{position:absolute;top:10px;right:10px;z-index:3;font:600 12px Inter,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:rgba(15,14,16,.85);color:var(--mute);cursor:pointer}
+.cmpb:hover{color:#fff;border-color:var(--gold2)}.cmpb.on{background:var(--gold);color:#1b1408;border-color:var(--gold)}
+#cmpbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);transition:transform .25s;z-index:50;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;background:#17151a;border:1px solid var(--gold2);box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+#cmpbar.on{transform:translate(-50%,0)}
+#cmpbar .cbi{display:flex;gap:8px}#cmpbar .cbi span{position:relative}#cmpbar .cbi img{width:58px;height:40px;object-fit:contain}
+#cmpbar .cbi button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:#333;color:#fff;font-size:10px;cursor:pointer}
+#cmpbar a[aria-disabled]{pointer-events:none;opacity:.5}
+.cmpt{margin-top:18px;overflow-x:auto}
+.cmpt .cr{display:grid;grid-template-columns:150px repeat(var(--n),minmax(180px,1fr));gap:0;border-bottom:1px solid var(--line)}
+.cmpt .cr>div{padding:12px 10px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.cmpt .ck{color:var(--mute);font-size:13px;font-weight:600}
+.cmpt .ch>div{align-items:center;text-align:center;position:relative}
+.cmpt .cc2 img{width:100%;max-width:220px;height:130px;object-fit:contain}
+.cmpt .cc2 a{display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.cmpt .cc2 .x{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:50%;width:24px;height:24px;cursor:pointer}
+.cmpt .win{color:var(--gold2);font-weight:700}
+.quiz{max-width:820px}
+.qbar{height:6px;border-radius:6px;background:var(--line);margin:10px 0 18px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--gold)}
+.qopts{display:grid;gap:10px;margin:18px 0}
+.qo{text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:inherit;font:500 16px Inter,sans-serif;cursor:pointer}
+.qo:hover{border-color:var(--gold);background:#1d1910}
+.qres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0}
+.qr{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
+.qr.first{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.qr .pill{position:absolute;top:12px;left:12px}
+.qr .ph img{width:100%;height:150px;object-fit:contain}
+.qr ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.qr .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:640px){.cmpt .cr{grid-template-columns:96px repeat(var(--n),minmax(140px,1fr))}}
+.lowst{margin-left:6px;font-style:normal;font-size:11px;font-weight:700;color:#ff9b6a;text-transform:uppercase;letter-spacing:.03em}
+.accg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.acard{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.acard img{width:100%;height:120px;object-fit:contain}.acard .acx{height:120px;width:100%;font-size:46px;display:grid;place-items:center;font-style:normal;background:#0f0e10;border-radius:12px}
+.acard .pp{color:var(--gold2);font:700 18px "Chakra Petch",sans-serif}
+.acard select{padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:inherit}
+.acard .btn{margin-top:auto}
+.cartbox .citem .acx{width:72px;height:50px;display:grid;place-items:center;font-style:normal;font-size:28px}
+.reel{margin-top:34px}.reelw{max-width:400px;margin:14px 0 10px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.reelw iframe{display:block;width:100%;height:640px;border:0}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#inicio"><span class="badge" aria-hidden="true"></span><b>STAR TECH</b></a>
+  <nav>
+    <a href="#inicio" data-r="inicio" data-t="nav1">Consolas</a>
+    <a href="#como" data-r="como" class="hide-s" data-t="nav2">Como funciona</a>
+    <a href="#ajuda" data-r="ajuda" data-t="nav4">Escolher</a>
+    <a href="#pedido" data-r="pedido" data-t="nav3">Pedido</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+  <a class="btn wa wa-top" id="waTop" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">Star Tech</b> · Faro, Portugal<br><span id="ftContact"></span></div>
+  <div id="ftNote"></div>
+</div></footer>
+<dialog id="dlg"></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let LANG=(()=>{try{return localStorage.getItem('st_lang')||'pt'}catch(e){return 'pt'}})();
+const T=(pt,en)=>LANG==='en'?en:pt;
+const AB={varcade:'ARC',fbneo:'FBN',fbn:'FBN',mame:'MAME',mame2003:'MAME',mame2003plus:'MAME',hbmame:'HBM',arcade:'ARC',a2600:'2600',atari2600:'2600',atari:'2600',a7800:'7800',atari7800:'7800',lynx:'LNX',atomiswave:'AW',cps1:'CPS1',cps2:'CPS2',cps3:'CPS3',dreamcast:'DC',dc:'DC',gw:'G&W',gameandwatch:'G&W',gb:'GB',gba:'GBA',gbc:'GBC',gg:'GG',gamegear:'GG',msx:'MSX',sms:'SMS',ms:'SMS',mastersystem:'SMS',md:'MD',megadrive:'MD',fc:'NES',nes:'NES',neogeo:'NEO',ngp:'NGP',ngpc:'NGPC',n64:'N64',nds:'NDS',n3ds:'3DS',openbor:'BOR',pce:'PCE',pcengine:'PCE',pcecd:'PCCD',pcenginecd:'PCCD',pico:'P8',pico8:'P8',ps:'PS1',psx:'PS1',psp:'PSP',ps2:'PS2',ports:'PC',sega32x:'32X',mdcd:'SCD',segacd:'SCD',naomi:'NAO',sfc:'SNES',snes:'SNES',vb:'VB',ws:'WS',wsc:'WSC',saturn:'SAT',gc:'GC',ngc:'GC',wii:'WII',switch:'NSW',pokemini:'PKM',amiga:'AMI',psvita:'VITA'};
+const GC={Arcade:'var(--arcade)',Nintendo:'var(--nintendo)',Sega:'var(--sega)',Sony:'var(--sony)',Outras:'var(--outras)'};
+const SW={'preto':'#1b1b1d','branco':'#f2f0ea','cinzento':'#9a9a9a','roxo':'#7b4fd0','azul':'#2f62d8','verde':'#2fa37a','rosa':'#f2a0c0','amarelo':'#f2c230','vermelho':'#d23a3a','laranja':'#f08a2b','prata':'#c8c8cc','indigo':'#3a3f9e','crystal':'#dfe8ee','turquesa':'#2bb3a8','gelo':'#a8d8f0'};
+const swatch=c=>{const k=c.toLowerCase();let col='#777';for(const [n,v] of Object.entries(SW))if(k.includes(n)){col=v;break}if(k.includes('transparente'))col+='b0';if(k.includes('azul gelo'))col=SW.gelo;return col};
+const COLEN={'Preto':'Black','Branco':'White','Cinzento':'Grey','Roxo':'Purple','Azul':'Blue','Verde':'Green','Rosa':'Pink','Amarelo':'Yellow','Vermelho':'Red','Laranja':'Orange','Prata':'Silver','Transparente':'Transparent','Gelo':'Ice','Turquesa':'Turquoise','c/':'w/','Joystick':'Joystick'};
+const corT=c=>LANG==='en'?c.split(' ').map(w=>COLEN[w]||w).join(' '):c;
+const eur=v=>(Math.round(v*100)/100).toLocaleString('pt-PT',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+' €';
+const nf=n=>n.toLocaleString(LANG==='en'?'en-GB':'pt-PT');
+const gb=b=>{const g=b/1073741824;return g>=10?g.toFixed(0)+' GB':g>=0.1?g.toFixed(1).replace('.',LANG==='en'?'.':',')+' GB':Math.max(1,Math.round(b/1048576))+' MB'};
+const gbn=g=>(g>=10?g.toFixed(0):g.toFixed(1).replace('.',LANG==='en'?'.':','))+' GB';
+const ab=p=>AB[p.key]||p.key.slice(0,4).toUpperCase();
+let C=null;const LIST={},DESC={};const S={tab:'linux'};
+const ORDER=(()=>{try{return JSON.parse(localStorage.getItem('st_pedido')||'null')||{}}catch(e){return {}}})();
+const save=()=>{try{localStorage.setItem('st_pedido',JSON.stringify(ORDER))}catch(e){}};
+const allC=()=>[...C.linux,...C.android];const byId=id=>allC().find(c=>c.id===id);
+const fotoSrc=(c,cor)=>cor&&c.fotos_cor&&c.fotos_cor[cor]?'img/c/'+c.fotos_cor[cor]:'';
+const photo=(c,cor,id)=>{cor=cor||(c.fotos_cor?c.cores.find(x=>c.fotos_cor[x]):null);const s=fotoSrc(c,cor)||(c.fotos_cor&&Object.values(c.fotos_cor)[0]?'img/c/'+Object.values(c.fotos_cor)[0]:'');return s?`<img ${id?`id="${id}"`:''} src="${s}" alt="${esc(c.name)}" loading="lazy">`:`<div class="noph">${esc(c.name)}</div>`};
+const cov=c=>{if(!c)return '';const[id,k]=c.split(':');const n=+k;return `<i class="spr" style="background-image:url(cv/${id}.webp);background-position:${(n%10)/9*100}% ${Math.floor(n/10)/15*100}%"></i>`};
+async function getList(id){if(!LIST[id])LIST[id]=await fetch('data/l/'+id+'.json').then(r=>r.json());return LIST[id]}
+async function getDesc(d){if(!d)return '';const k=(parseInt(d.slice(0,2),16)%16).toString().padStart(2,'0');if(!DESC[k])DESC[k]=await fetch('data/d/'+k+'.json').then(r=>r.json()).catch(()=>({}));return DESC[k][d]||''}
+const minA=c=>Math.min(...c.variantes.map(v=>v.p));
+const optN=o=>T(o.nome,o.en),optT=o=>T(o.txt,o.txten);
+const osName=o=>C.os[o].name;
+const osNota=o=>{const N={arkos:['a imagem oficial do ArkOS ocupa cerca de 8 GB; o resto do cartão fica para jogos','the official ArkOS image takes about 8 GB; the rest of the card is for games'],onion:['o Onion OS ocupa menos de 1 GB','Onion OS takes less than 1 GB'],stock:['sistema original Anbernic melhorado; reserva cerca de 16 GB do cartão','improved original Anbernic system; reserves about 16 GB of the card'],knulli:['o Knulli reserva cerca de 4,2 GB — sobra mais espaço para jogos','Knulli reserves about 4.2 GB — more room for games'],nextui:['o NextUI ocupa menos de 0,5 GB','NextUI takes less than 0.5 GB'],crossmix:['o CrossMix ocupa cerca de 2,5 GB','CrossMix takes about 2.5 GB'],stockds:['o sistema fica no cartão de sistema da consola; este microSD é só para jogos','the system lives on the console\'s own system card; this microSD is only for games'],android:['o Android fica na memória interna; o cartão é só para jogos, BIOS e capas','Android lives on internal storage; the card is only for games, BIOS and box art']}[o];return N?T(N[0],N[1]):''};
+
+/* ---------- início ---------- */
+function home(){
+  const L=C.linux,A=C.android;
+  return `<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Star Tech · Faro</div>
+      <h1>${T('Consolas retro prontas a jogar.','Retro handhelds, ready to play.')}</h1>
+      <p class="lead">${T('Instalamos o sistema, os emuladores e os jogos por ti. Vês aqui a lista completa de jogos de cada consola, com capas, tamanhos e espaço livre, e fazes o pedido em dois minutos.','We install the system, emulators and games for you. Browse the full game list of every console, with box art, sizes and free space, and order in two minutes.')}</p>
+      <div class="acts"><a class="btn gold" href="#consolas">${T('Ver consolas e preços','See consoles & prices')}</a><a class="btn" href="#ajuda">✨ ${T('Ajuda-me a escolher','Help me choose')}</a></div>
+      <div class="figs"><div><b>${L.length+A.length}</b><span>${T('modelos','models')}</span></div><div><b>${T('desde','from')} ${eur(Math.min(...L.filter(c=>!c.brevemente).map(c=>c.precos['64'])))}</b><span>${T('consola pronta a jogar','ready-to-play console')}</span></div><div><b>Kioxia · Samsung</b><span>${T('cartões microSD de marca','brand-name microSD cards')}</span></div></div>
+    </div>
+    <div class="stage" aria-hidden="true"><img class="i2" src="img/c/r36s-preto.webp" alt=""><img class="i3" src="img/c/rg35xx-sp-prata.webp" alt=""><img class="i1" src="img/c/rp5-roxo.webp" alt=""><div class="floor"></div></div>
+  </section>
+  <section class="why">
+    <div><b>${T('Listas limpas','Clean game lists')}</b><p>${T('As nossas listas têm menos jogos do que os cartões “originais” chineses porque não estão cheias de jogos duplicados nem de versões chinesas e japonesas repetidas. Cada jogo aparece uma vez, na melhor versão.','Our lists have fewer games than the “original” Chinese cards because they are not padded with duplicates or repeated Chinese and Japanese versions. Each game appears once, in its best version.')}</p></div>
+    <div><b>${T('MicroSD de qualidade','Quality microSD')}</b><p>${T('Não usamos os cartões originais de fraca qualidade que vêm com as consolas: Kioxia nos modelos Linux e Samsung Evo Plus nos modelos Android.','We don’t use the low-quality cards that ship with the consoles: Kioxia on Linux models and Samsung Evo Plus on Android models.')}</p></div>
+    <div><b>${T('Tudo à vista','Everything upfront')}</b><p>${T('Vês todos os jogos com capa, o tamanho de cada um, o espaço ocupado pelo sistema e o espaço que fica livre antes de pedires.','See every game with its box art and size, how much space the system takes and how much stays free, before you order.')}</p></div>
+  </section>
+  ${howHTML()}
+  <section class="band" id="consolas">
+    <div class="eyebrow">${T('Montra','Shop window')}</div><h2>${T('Escolhe a tua consola','Choose your console')}</h2>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="linux" class="${S.tab==='linux'?'on':''}">Linux</button><button role="tab" data-tab="android" class="${S.tab==='android'?'on':''}">Android</button></div>
+    <div class="tools"><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#ajuda">✨ ${T('Não sabes qual escolher? Responde a 5 perguntas','Not sure? Answer 5 questions')}</a><a class="btn sm" href="#acessorios">🎒 ${T('Acessórios','Accessories')}</a></span><label class="sortl">${T('Ordenar','Sort')} <select id="sortSel">${[['rec',T('Recomendadas','Recommended')],['pa',T('Preço: mais baixo','Price: low to high')],['pd',T('Preço: mais alto','Price: high to low')],['ec',T('Ecrã maior','Biggest screen')],['po',T('Mais potente','Most powerful')]].map(([k,t])=>`<option value="${k}" ${S.sort===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div id="tabBody">${S.tab==='linux'?linuxGrid():androidGrid()}</div>
+  </section></div>`;
+}
+function howHTML(){return `<section class="band" id="como" style="padding-top:30px">
+  <div class="eyebrow">${T('Como funciona','How it works')}</div><h2>${T('Dois tipos de consola, duas formas de pedir','Two kinds of console, two ways to order')}</h2>
+  <div class="how">
+    <div class="track"><h3><span class="pill">Linux</span> ${T('Preço fechado, já com jogos','Fixed price, games included')}</h3>
+      <ol>
+        <li><span><b>${T('Escolhe a consola e o cartão','Choose the console and card')}</b><span class="muted">${T('64GB ou 128GB: o preço já inclui o cartão e os jogos.','64GB or 128GB: the price already includes the card and games.')}</span></span></li>
+        <li><span><b>${T('Escolhe o sistema','Choose the system')}</b><span class="muted">${T('Na página de cada consola vês os sistemas disponíveis e a lista de jogos de cada um.','Each console page shows the available systems and the game list for each.')}</span></span></li>
+        <li><span><b>${T('Pede jogos extra','Ask for extra games')}</b><span class="muted">${T('Até 5 jogos (64GB) ou 10 (128GB) que não estejam na lista.','Up to 5 (64GB) or 10 (128GB) games that are not on the list.')}</span></span></li>
+        <li><span><b>${T('Recebes pronta a jogar','It arrives ready to play')}</b><span class="muted">${T('Com bolsa de transporte e película de ecrã.','With a carry pouch and screen protector.')}</span></span></li>
+      </ol></div>
+    <div class="track"><h3><span class="pill and">Android</span> ${T('Consola + a opção que quiseres','Console + the option you want')}</h3>
+      <ol>
+        <li><span><b>${T('Escolhe a consola','Choose the console')}</b><span class="muted">${T('O preço da consola é só a consola. Podes levá-la assim ou escolher uma das opções configuradas e/ou com jogos.','The console price is for the console only. Take it as it is, or pick one of the set-up and/or games options.')}</span></span></li>
+        <li><span><b>${T('Junta uma opção (X a H)','Add an option (X to H)')}</b><span class="muted">${T('Só configuração, cartão com jogos base, misto ou personalizado.','Setup only, card with base games, mixed or custom.')}</span></span></li>
+        <li><span><b>${T('Diz-nos os jogos que queres','Tell us the games you want')}</b><span class="muted">${T('Nas opções Misto e Personalizado envias o nome completo e a plataforma de cada jogo, até ao limite de quantidade e espaço da opção.','In the Mixed and Custom options you send the full name and platform of each game, up to the option’s quantity and size limit.')}</span></span></li>
+        <li><span><b>${T('Configuramos e testamos','We set it up and test it')}</b><span class="muted">${T('Emuladores e front-end (ES-DE ou Cocoon) instalados, configurados e testados.','Emulators and front-end (ES-DE or Cocoon) installed, configured and tested.')}</span></span></li>
+      </ol></div>
+  </div></section>`}
+function jogosTxt(c){if(c.brevemente)return T('Lista de jogos em preparação','Game list in preparation');const ns=c.os.flatMap(o=>['64','128'].map(k=>C.lists[c.lists[o][k]]?.n||0));return T('Até ','Up to ')+nf(Math.max(...ns))+T(' jogos',' games')}
+const readyP=c=>c.tipo==='linux'?c.precos['64']:minA(c)+70;
+const baseP=c=>c.tipo==='linux'?c.precos['64']:minA(c);
+function sorted(L){const k=S.sort||'rec';const a=[...L];if(k==='pa')a.sort((x,y)=>baseP(x)-baseP(y));if(k==='pd')a.sort((x,y)=>baseP(y)-baseP(x));if(k==='ec')a.sort((x,y)=>y.pol-x.pol);if(k==='po')a.sort((x,y)=>y.nivel-x.nivel||baseP(x)-baseP(y));return a}
+const ETQ={mais:['Mais vendida','Best seller'],nova:['Novidade','New'],preco:['Melhor preço','Best price']};
+function badge(c,L){let e=c.etiqueta;const live=L.filter(x=>!x.brevemente);if(!e&&baseP(c)===Math.min(...live.map(baseP)))e='preco';return e&&ETQ[e]?`<span class="pill tag-${e}">${T(...ETQ[e])}</span>`:''}
+let CMP=(()=>{try{return JSON.parse(localStorage.getItem('st_cmp')||'[]')}catch(e){return []}})();
+const cmpSave=()=>{try{localStorage.setItem('st_cmp',JSON.stringify(CMP))}catch(e){}};
+const cmpBtn=c=>`<button type="button" class="cmpb ${CMP.includes(c.id)?'on':''}" data-cmp="${c.id}" title="${T('Comparar','Compare')}">${CMP.includes(c.id)?'✓ ':'+ '}${T('Comparar','Compare')}</button>`;
+function cmpBar(){let b=$('#cmpbar');if(!b){b=document.createElement('div');b.id='cmpbar';document.body.appendChild(b)}const h=(location.hash||'').slice(1);if(!CMP.length||h==='comparar'||h==='pedido'){b.className='';b.innerHTML='';return}b.className='on';b.innerHTML=`<div class="cbi">${CMP.map(id=>{const c=byId(id);return c?`<span>${photo(c)}<button type="button" data-cmprm="${id}" aria-label="${T('Tirar','Remove')}">✕</button></span>`:''}).join('')}</div><span class="muted small">${CMP.length}/3 · ${CMP.length<2?T('escolhe mais uma','pick one more'):''}</span><a class="btn gold sm" href="#comparar" ${CMP.length<2?'aria-disabled="true"':''}>${T('Comparar','Compare')}</a><button type="button" class="btn sm" data-cmpclr>${T('Limpar','Clear')}</button>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cmp],[data-cmprm],[data-cmpclr]');if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.cmp){const id=t.dataset.cmp;if(CMP.includes(id))CMP=CMP.filter(x=>x!==id);else{if(CMP.length>=3)CMP.shift();CMP.push(id)}}else if(t.dataset.cmprm)CMP=CMP.filter(x=>x!==t.dataset.cmprm);else CMP=[];
+  cmpSave();$$('[data-cmp]').forEach(b=>{const on=CMP.includes(b.dataset.cmp);b.classList.toggle('on',on);b.textContent=(on?'✓ ':'+ ')+T('Comparar','Compare')});cmpBar();if((location.hash||'').slice(1)==='comparar')route()},true);
+const FMT={vertical:['Vertical (tipo Game Boy)','Vertical (Game Boy style)'],horizontal:['Horizontal','Horizontal'],concha:['Concha (dobrável)','Clamshell (folding)'],duplo:['Dois ecrãs','Dual screen'],deslizante:['Ecrã deslizante','Sliding screen']};
+const NIV={2:['PS1, N64*, NDS','PS1, N64*, NDS'],3:['PSP, Dreamcast, N64','PSP, Dreamcast, N64'],4:['3DS, PSP, Dreamcast','3DS, PSP, Dreamcast'],5:['PS2, GameCube, Wii','PS2, GameCube, Wii'],6:['Switch*, PS2, GameCube','Switch*, PS2, GameCube'],7:['PS2, GameCube, Switch*, PS3*','PS2, GameCube, Switch*, PS3*']};
+const spec=(c,k)=>{const r=(c.specs||[]).find(x=>x[0]===k);return r?(Array.isArray(r[2])?T(r[2][0],r[2][1]):r[2]):'—'};
+function accPage(){
+  const rows=[];[...C.linux,...C.android].forEach(c=>acsOk(c).forEach(a=>{if(c.tipo==='linux'&&a.id==='bolsa')return;rows.push({k:c.id+'|'+a.id,a,c})}));(C.avulsos||[]).filter(a=>a.stock!==0).forEach(a=>rows.push({k:'avulso|'+a.id,a,c:null}));
+  const groups=[[T('Bolsas avulsas','Spare storage cases'),rows.filter(r=>!r.c)],[T('Bolsas de armazenamento','Storage cases'),rows.filter(r=>r.c&&r.a.id==='bolsa')],[T('Capas, grips e outros','Covers, grips and more'),rows.filter(r=>r.c&&r.a.id!=='bolsa')]];
+  return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><div class="eyebrow">${T('Loja','Shop')}</div><h2>${T('Acessórios','Accessories')}</h2><p class="muted">${T('Podes comprar só o acessório, ou juntá-lo a uma consola no mesmo pedido. Os portes são calculados pelo peso total.','Buy the accessory on its own, or add it to a console in the same order. Shipping is based on total weight.')}</p>
+  ${groups.filter(g=>g[1].length).map(([t,L])=>`<h3 style="margin-top:26px">${t}</h3><div class="accg">${L.map(r=>{const cor=acCor(r.a,{});const im=r.a.cores&&r.a.cores.length?acImg(r.a,cor):r.a.img;return `<div class="acard" data-ak="${r.k}">${im?`<img src="${im}" alt="" data-aimg loading="lazy">`:`<i class="acx">🎒</i>`}<b>${esc(T(r.a.pt,r.a.en))}</b><span class="muted small">${r.c?esc(r.c.name):T('Consola já não à venda — até acabar o stock','Console no longer sold — while stocks last')}</span><span class="pp">${eur(r.a.p)} ${(()=>{const k=r.a.cores&&r.a.cores.length?(coresOk(r.a).find(k=>k.pt===cor)||{}):r.a;return pouco(k.stock,k.aviso)})()}</span>${r.a.cores&&r.a.cores.length?`<select data-acol>${coresOk(r.a).map(k=>`<option value="${esc(k.pt)}">${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}<button type="button" class="btn gold sm" data-aadd>${T('Adicionar ao pedido','Add to order')}</button></div>`}).join('')}</div>`).join('')}
+  <p class="note" id="accmsg"></p></section></div>`}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-acol]');if(!s)return;const card=s.closest('[data-ak]');const r=accFind(card.dataset.ak);const im=card.querySelector('[data-aimg]');if(im)im.src=acImg(r.a,s.value)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aadd]');if(!b)return;const card=b.closest('[data-ak]');const s=card.querySelector('[data-acol]');ORDER.cart=ORDER.cart||[];const ex=ORDER.cart.find(x=>x.ak===card.dataset.ak&&(x.cor||'')===(s?s.value:''));if(ex)ex.qt=(ex.qt||1)+1;else ORDER.cart.push({ak:card.dataset.ak,cor:s?s.value:'',qt:1});save();b.textContent='✓ '+T('Adicionado','Added');const m=$('#accmsg');if(m)m.innerHTML=`${ORDER.cart.length} ${T('artigo(s) no pedido','item(s) in the order')} · <a href="#pedido">${T('Ir para o pedido','Go to the order')} →</a>`;setTimeout(()=>{b.textContent=T('Adicionar ao pedido','Add to order')},1600)});
+function comparePage(){const L=CMP.map(byId).filter(Boolean);
+  if(L.length<2)return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><h2>${T('Comparar consolas','Compare consoles')}</h2><p class="muted">${T('Escolhe 2 ou 3 consolas na montra com o botão “+ Comparar”.','Pick 2 or 3 consoles in the shop window with the “+ Compare” button.')}</p><a class="btn gold" href="#consolas">${T('Ir para a montra','Go to the shop window')}</a></section></div>`;
+  const best=(f,hi=true)=>{const v=L.map(f);const m=hi?Math.max(...v):Math.min(...v);return c=>f(c)===m&&v.filter(x=>x===m).length<v.length};
+  const bP=best(readyP,false),bE=best(c=>c.pol),bN=best(c=>c.nivel);
+  const rows=[
+   [T('Preço pronta a jogar','Ready-to-play price'),c=>`<b class="${bP(c)?'win':''}">${T('desde','from')} ${eur(readyP(c))}</b><small class="muted">${c.tipo==='linux'?T('64GB com jogos','64GB with games'):T('consola + opção A (128GB, 3900 jogos)','console + option A (128GB, 3900 games)')}</small>`],
+   [T('Sistema','System'),c=>c.tipo==='linux'?'Linux · '+c.os.map(osName).join(' / '):'Android'],
+   [T('Formato','Form factor'),c=>T(...FMT[c.formato])],
+   [T('Ecrã','Screen'),c=>`<span class="${bE(c)?'win':''}">${esc(spec(c,'Ecrã'))}</span>`],
+   [T('Resolução','Resolution'),c=>esc(spec(c,'Resolução'))],
+   [T('Emula até','Emulates up to'),c=>`<span class="${bN(c)?'win':''}">${esc(T(...NIV[c.nivel]))}</span>`],
+   [T('Processador','Chipset'),c=>esc(spec(c,'Processador'))],
+   ['RAM',c=>esc(spec(c,'RAM'))],
+   [T('Bateria','Battery'),c=>esc(spec(c,'Bateria'))],
+   [T('Peso','Weight'),c=>esc(spec(c,'Peso'))],
+   [T('Jogos','Games'),c=>c.tipo==='linux'?esc(jogosTxt(c)):T('3900 a 7200 jogos (opções A–D) ou à tua escolha','3900 to 7200 games (options A–D) or your own picks')],
+   [T('Incluído','Included'),c=>c.tipo==='linux'?T('Bolsa + película','Pouch + screen protector'):T('Película','Screen protector')],
+  ];
+  return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><div class="eyebrow">${T('Comparador','Comparison')}</div><h2>${T('Lado a lado','Side by side')}</h2>
+  <div class="cmpt" style="--n:${L.length}"><div class="cr ch"><div></div>${L.map(c=>`<div class="cc2"><button type="button" class="x" data-cmprm="${c.id}" aria-label="${T('Tirar','Remove')}">✕</button><a href="#c/${c.id}">${photo(c)}<b>${esc(c.name)}</b></a></div>`).join('')}</div>
+  ${rows.map(([k,f])=>`<div class="cr"><div class="ck">${k}</div>${L.map(c=>`<div>${f(c)}</div>`).join('')}</div>`).join('')}
+  <div class="cr"><div></div>${L.map(c=>`<div><a class="btn gold sm" href="#c/${c.id}">${T('Ver e pedir','View & order')}</a></div>`).join('')}</div></div>
+  <p class="note">${T('Em dourado: o melhor de cada linha. * desempenho parcial, depende do jogo.','In gold: the best in each row. * partial performance, depends on the game.')}</p></section></div>`}
+/* ---------- assistente "Qual é a consola certa para mim?" ---------- */
+const QZ=()=>[
+ {k:'jogos',q:T('Que jogos queres jogar?','What do you want to play?'),o:[['1',T('Clássicos: NES, SNES, Mega Drive, Game Boy, GBA, arcadas','Classics: NES, SNES, Mega Drive, Game Boy, GBA, arcade')],['2',T('Até PlayStation 1 e Nintendo 64','Up to PlayStation 1 and Nintendo 64')],['3',T('Também PSP, Nintendo DS e Dreamcast','Also PSP, Nintendo DS and Dreamcast')],['5',T('Também PS2, GameCube, Wii, 3DS (e algum Switch)','Also PS2, GameCube, Wii, 3DS (and some Switch)')]]},
+ {k:'orc',q:T('Quanto queres gastar, já com jogos?','What is your budget, games included?'),o:[['100',T('Até 100 €','Up to €100')],['200',T('Até 200 €','Up to €200')],['350',T('Até 350 €','Up to €350')],['9999',T('Mais de 350 €','Over €350')]]},
+ {k:'fmt',q:T('Que formato preferes?','Which form factor do you prefer?'),o:[['vertical',T('Vertical, tipo Game Boy','Vertical, Game Boy style')],['horizontal',T('Horizontal, tipo PSP / Switch','Horizontal, PSP / Switch style')],['concha',T('Concha que fecha (tipo GBA SP / DS)','Clamshell that folds (GBA SP / DS style)')],['duplo',T('Dois ecrãs (para DS e 3DS)','Two screens (for DS and 3DS)')],['any',T('Tanto faz','Don’t mind')]]},
+ {k:'tam',q:T('Tamanho do ecrã?','Screen size?'),o:[['s',T('Pequeno, cabe no bolso (até 4")','Small, pocketable (up to 4")')],['m',T('Médio (4" a 5")','Medium (4" to 5")')],['l',T('Grande (mais de 5")','Large (over 5")')],['any',T('Tanto faz','Don’t mind')]]},
+ {k:'sis',q:T('Simples ou mais completa?','Simple or more complete?'),o:[['linux',T('Simples: liga e joga, preço fechado com jogos (Linux)','Simple: switch on and play, fixed price with games (Linux)')],['android',T('Mais completa: mais potente, apps e streaming (Android)','More complete: more powerful, apps and streaming (Android)')],['any',T('Não sei / tanto faz','Not sure / don’t mind')]]},
+];
+const QA={};
+function quizPage(){const Q=QZ();const i=Q.findIndex(x=>!QA[x.k]);
+  if(i<0)return quizResult();
+  const q=Q[i];return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band quiz"><div class="eyebrow">${T('Ajuda a escolher','Help me choose')} · ${i+1}/${Q.length}</div><div class="qbar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q.q}</h2>
+  <div class="qopts">${q.o.map(([v,t])=>`<button type="button" class="qo" data-qk="${q.k}" data-qv="${v}">${t}</button>`).join('')}</div>
+  ${i?`<button type="button" class="btn sm" data-qback>← ${T('Anterior','Back')}</button>`:''}</section></div>`}
+function quizScore(){const need=+QA.jogos,orc=+QA.orc;const all=[...C.linux,...C.android].filter(c=>!c.brevemente);
+  const res=all.map(c=>{let s=0;const why=[];const p=readyP(c);
+    if(c.nivel<need)return null;
+    if(p>orc*1.08)return null;
+    if(c.nivel>=need){why.push(T('Corre bem os jogos que queres','Runs the games you want well'))}
+    if(c.nivel-need>=3)s-=1.5; // muito acima do necessário: paga-se potência que não se usa
+    if(QA.fmt!=='any'){if(c.formato===QA.fmt){s+=3;why.push(T('Formato que preferes','Your preferred form factor'))}else if(QA.fmt==='horizontal'&&c.formato==='deslizante')s+=1.5;else s-=2}
+    const t=c.pol<=4?'s':c.pol<=5.0?'m':'l';if(QA.tam!=='any'){if(t===QA.tam){s+=2;why.push(T('Tamanho de ecrã certo','The right screen size'))}else s-=1}
+    if(QA.sis!=='any'){if(c.tipo===QA.sis){s+=2.5;why.push(c.tipo==='linux'?T('Simples, já com milhares de jogos','Simple, with thousands of games'):T('Android, mais completa','Android, more complete'))}else s-=1.5}
+    s+=Math.min(2,(orc-p)/Math.max(orc,1)*2)*0.6; // margem no orçamento
+    if(c.etiqueta==='mais'){s+=0.8;why.push(T('Das mais escolhidas pelos clientes','One of our best sellers'))}
+    s+=Math.min(c.nivel,7)*0.15;
+    return {c,s,why,p}}).filter(Boolean).sort((a,b)=>b.s-a.s);
+  return res}
+function quizResult(){let R=quizScore();let relax=false;if(!R.length){relax=true;const o=QA.orc;QA.orc='9999';R=quizScore();QA.orc=o}
+  const top=R.slice(0,3);let alt='';
+  if(QA.fmt!=='any'&&top.length&&!top.some(r=>r.c.formato===QA.fmt)){const o=QA.orc;QA.orc='9999';const F=quizScore().find(r=>r.c.formato===QA.fmt);QA.orc=o;if(F)alt=`<p class="note">${T('No teu orçamento não há consolas com esse formato. A mais próxima é a','No console with that form factor fits your budget. The closest is the')} <a href="#c/${F.c.id}">${esc(F.c.name)}</a> (${T('desde','from')} ${eur(F.p)}).</p>`}
+  return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band quiz"><div class="eyebrow">${T('A nossa recomendação','Our recommendation')}</div><h2>${top.length?T('Estas são as consolas certas para ti','These are the right consoles for you'):T('Não encontrámos uma consola','We couldn’t find a console')}</h2>
+  ${relax?`<p class="note">${T('Nenhuma consola cumpre tudo dentro desse orçamento — para esses jogos é preciso investir um pouco mais. Estas são as mais próximas:','No console ticks every box within that budget — those games need a bit more investment. These are the closest:')}</p>`:''}
+  ${alt}<div class="qres">${top.map((r,i)=>`<a class="qr ${i===0?'first':''}" href="#c/${r.c.id}">${i===0?`<span class="pill tag-mais">${T('Melhor escolha','Best match')}</span>`:''}<div class="ph">${photo(r.c)}</div><h3>${esc(r.c.name)}</h3><div class="price">${T('desde','from')} ${eur(r.p)} <small>${r.c.tipo==='linux'?T('com jogos','with games'):T('com jogos + configuração','with games + setup')}</small></div><ul>${[...new Set(r.why)].slice(0,3).map(w=>`<li>${w}</li>`).join('')}</ul><span class="btn gold sm">${T('Ver consola','View console')}</span></a>`).join('')}</div>
+  <div class="acts"><button type="button" class="btn" data-qreset>↺ ${T('Recomeçar','Start again')}</button>${top.length>1?`<button type="button" class="btn" data-qcmp="${top.map(r=>r.c.id).join(',')}">⇄ ${T('Comparar estas','Compare these')}</button>`:''}<a class="btn" href="https://wa.me/${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Preciso de ajuda para escolher uma consola.')}" target="_blank" rel="noopener">${T('Falar connosco','Talk to us')}</a></div></section></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qk],[data-qback],[data-qreset],[data-qcmp]');if(!b)return;
+  if(b.dataset.qk)QA[b.dataset.qk]=b.dataset.qv;else if(b.hasAttribute('data-qback')){const Q=QZ();const i=Q.findIndex(x=>!QA[x.k]);if(i>0)delete QA[Q[i-1].k]}else if(b.hasAttribute('data-qreset'))Object.keys(QA).forEach(k=>delete QA[k]);else{CMP=b.dataset.qcmp.split(',');cmpSave();location.hash='#comparar';return}
+  $('#app').innerHTML=quizPage();scrollTo(0,0)});
+function linuxGrid(){return `<p class="muted" style="margin-top:14px">${T('Preço com microSD Kioxia novo e jogos instalados. Bolsa e película incluídas.','Price with a new Kioxia microSD and games installed. Pouch and screen protector included.')}</p><div class="grid">${sorted(C.linux).map(c=>`
+  <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:badge(c,C.linux)}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
+    <div class="brandl">${esc(c.brand)}${c.ecra?' · '+c.ecra:''}</div><h3>${esc(c.name)}</h3>
+    <div class="chips">${c.os.length?c.os.map(o=>`<span class="pill">${esc(osName(o))}</span>`).join(''):`<span class="pill">Linux</span>`}</div>
+    <div class="price">${c.brevemente?`<small>${T('Preço a confirmar','Price to be confirmed')}</small>`:`${eur(c.precos['64'])} <small>64GB</small> · ${eur(c.precos['128'])} <small>128GB</small>`}</div>
+    <div class="muted small">${jogosTxt(c)}</div></a>`).join('')}</div>`}
+function androidGrid(){return `<p class="muted" style="margin-top:14px">${T('Preço da consola sozinha. Podes juntar uma opção de configuração e jogos (tabela em baixo).','Console-only price. You can add a setup and games option (table below).')}</p><div class="grid">${sorted(C.android).map(c=>`
+  <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:badge(c,C.android)}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
+    <div class="brandl">${esc(c.brand)}</div><h3>${esc(c.name)}</h3>
+    <div class="chips"><span class="pill and">Android</span>${c.variantes.length>1?c.variantes.map(v=>`<span class="pill">${esc(v.n)}</span>`).join(''):''}</div>
+    <div class="price">${c.variantes.length>1?`<small>${T('desde','from')}</small> `:''}${eur(minA(c))} <small>${T('só consola','console only')}</small></div>
+    <div class="muted small">${T('Com jogos + configuração desde','With games + setup from')} ${eur(minA(c)+70)}</div></a>`).join('')}</div>
+  <h3 style="margin-top:40px">${T('Opções de configuração Android','Android setup options')}</h3>
+  <p class="muted small" style="margin-top:6px">${T('Somam ao preço da consola. Inclui emuladores + front-end (ES-DE ou Cocoon). MicroSD Samsung Evo Plus.','Added to the console price. Includes emulators + front-end (ES-DE or Cocoon). Samsung Evo Plus microSD.')}</p>
+  <div class="optgrid">${C.opcoes.map(o=>`<div class="opt"><div class="l"><span class="k">${o.id}</span><b>${esc(optN(o))}</b><span class="pp">+${eur(o.p)}</span></div><span class="muted small">${esc(optT(o))}</span></div>`).join('')}</div>${shipHTML()}`}
+const shipHTML=()=>{const a=C.portes.cont.pesado,b=C.portes.ilhas.pesado;return `<p class="muted small" style="margin-top:18px">${T('Portes Android — Continente:','Android shipping — mainland:')} ${a.map(p=>T(p.pt,p.en).toLowerCase()+' '+eur(p.p)).join(' · ')}. ${T('Açores e Madeira:','Azores and Madeira:')} ${b.map(p=>T(p.pt,p.en).toLowerCase()+' '+eur(p.p)).join(' · ')}.</p>`};
+const EMB=()=>C.embalagem!=null?C.embalagem:50;
+const tierOf=(w,f)=>f||w>(C.limite_leve||500)?'pesado':'leve';
+const portesW=(w,d='cont',f)=>(C.portes[d]||C.portes.cont)[tierOf(w,f)]||[];
+const portesOf=(c,d='cont',sel)=>portesW((c.peso?c.peso.embalado:300)+acsG(c,sel)+EMB(),d,c.tipo==='android');
+const acsG=(c,sel)=>(c.acessorios||[]).filter(a=>(sel||[]).includes(a.id)).reduce((t,a)=>t+(a.g||0),0);
+const itemOf=()=>({consola:ORDER.consola,cor:ORDER.cor,cap:ORDER.cap,os:ORDER.os,v:ORDER.v,o:ORDER.o,ac:[...(ORDER.ac||[])],acc:{...(ORDER.acc||{})},extras:(ORDER.extras||[]).filter(x=>x&&x.n),jogosA:(ORDER.jogosA||[]).filter(r=>r&&r.n)});
+const accFind=k=>{if(!k)return null;const[cid,aid]=k.split('|');if(cid==='avulso'){const a=(C.avulsos||[]).find(x=>x.id===aid);return a?{a,c:null}:null}const c=byId(cid);const a=c&&(c.acessorios||[]).find(x=>x.id===aid);return a?{a,c}:null};
+const accName=(r,lang)=>r.c?(lang==='en'?r.a.en:r.a.pt)+' · '+r.c.name:(lang==='en'?r.a.en:r.a.pt);
+const itemPrice=it=>{if(it.ak){const r=accFind(it.ak);return r?r.a.p*(it.qt||1):0}const c=byId(it.consola);if(!c)return 0;const a=acsSum(c,it.ac);return c.tipo==='linux'?(c.precos[it.cap||'128']||0)+a:c.variantes[+(it.v||0)].p+getOpt(it.o||'0').p+a};
+const itemW=it=>{if(it.ak){const r=accFind(it.ak);return r?(r.a.g||50)*(it.qt||1):0}const c=byId(it.consola);return c?(c.peso?c.peso.embalado:300)+acsG(c,it.ac):0};
+const itemSum=it=>{if(it.ak){const r=accFind(it.ak);return r?(it.cor?corT(it.cor)+' · ':'')+T('acessório avulso','accessory only'):''}const c=byId(it.consola);if(!c)return '';const p=[];if(c.tipo==='linux')p.push((it.cap||'128')+'GB',osName(it.os||c.os[0]));else{const v=c.variantes[+(it.v||0)];if(v.n)p.push(v.n);const o=getOpt(it.o||'0');p.push(o.id==='0'?T('só a consola','console only'):T('opção','option')+' '+o.id)}if(it.cor)p.push(corT(it.cor));const as=(c.acessorios||[]).filter(a=>(it.ac||[]).includes(a.id));if(as.length)p.push('+ '+as.map(a=>T(a.pt,a.en)).join(', '));return p.join(' · ')};
+const itemLines=(it,n)=>{if(it.ak){const r=accFind(it.ak);return [(n?n+'. ':'')+'*'+accName(r)+'*'+(it.cor?' — '+it.cor:''),'Preço: '+eur(itemPrice(it))]}const c=byId(it.consola);const L=[(n?n+'. ':'')+'*'+c.name+'*'];
+  if(c.tipo==='linux')L.push('Cartão: '+(it.cap||'128')+'GB · Sistema: '+osName(it.os||c.os[0]));else{const v=c.variantes[+(it.v||0)];if(v.n)L.push('Versão: '+v.n);const o=getOpt(it.o||'0');L.push('Opção: '+(o.id==='0'?'Só a consola':o.id+' — '+o.nome))}
+  L.push('Cor: '+(it.cor||'—'));const as=(c.acessorios||[]).filter(a=>(it.ac||[]).includes(a.id));if(as.length)L.push('Acessórios: '+acsTxt(c,it.ac,it.acc));if(c.tipo==='linux')L.push('Incluído: bolsa de armazenamento + película');L.push('Preço: '+eur(itemPrice(it)));
+  if(c.tipo==='linux'&&(it.extras||[]).length){L.push('Jogos extra:');it.extras.forEach((x,i)=>L.push(`  ${i+1}. ${x.n}${x.p?' ('+x.p+')':''}`))}
+  if(c.tipo==='android'){const o=getOpt(it.o||'0');const js=it.jogosA||[];if(o.escolha&&js.length){L.push(`Jogos à escolha (${js.length}/${o.escolha}, máx. ${o.maxgb} GB):`);js.forEach((x,i)=>L.push(`  ${i+1}. ${x.n}${x.p?' — '+x.p:''}`))}}
+  return L};
+const coresOf=(c,st)=>c.tipo==='android'&&st&&c.variantes[st.v||0]&&c.variantes[st.v||0].cores?c.variantes[st.v||0].cores:c.cores;
+const coresOk=a=>(a.cores||[]).filter(k=>k.stock!==0);
+const acsOk=c=>(c.acessorios||[]).filter(a=>a.stock!==0&&(!a.cores||!a.cores.length||coresOk(a).length));
+const pouco=(n,f)=>f&&n!=null&&n>0&&n<=2?`<em class="lowst">${T(n===1?'última unidade':'últimas '+n,n===1?'last one':'last '+n)}</em>`:'';
+const acCor=(a,cs)=>{const L=coresOk(a);return L.length?(((cs||{})[a.id]&&L.some(k=>k.pt===(cs||{})[a.id]))?(cs||{})[a.id]:L[0].pt):''};
+const acImg=(a,cor)=>{if(a.cores&&a.cores.length){const x=a.cores.find(k=>k.pt===cor)||a.cores[0];return x.img}return a.img};
+const acsHTML=(c,sel,cs)=>acsOk(c).length?`<div class="field"><div class="lab">${T('Acessórios opcionais','Optional accessories')}</div><div class="acs">${acsOk(c).map(a=>{const on=sel&&sel.includes(a.id);const cor=acCor(a,cs);const im=acImg(a,cor);return `<label class="ac ${on?'on':''}"><input type="checkbox" data-ac="${a.id}" ${on?'checked':''}>${im?`<img src="${im}" alt="" loading="lazy" data-aci="${a.id}" onerror="this.style.visibility='hidden'">`:`<i class="acx">🛡️</i>`}<span><b>${esc(T(a.pt,a.en))}</b><small>+${eur(a.p)}${(()=>{const k=a.cores&&a.cores.length?(coresOk(a).find(k=>k.pt===cor)||{}):a;return pouco(k.stock,k.aviso)})()}</small>${a.cores&&a.cores.length?`<select data-acor="${a.id}" aria-label="${T('Cor','Colour')}">${coresOk(a).map(k=>`<option value="${esc(k.pt)}" ${k.pt===cor?'selected':''}>${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}</span></label>`}).join('')}</div></div>`:'';
+const acsSum=(c,sel)=>(c.acessorios||[]).filter(a=>(sel||[]).includes(a.id)).reduce((t,a)=>t+a.p,0);
+const acsTxt=(c,sel,cs)=>(c.acessorios||[]).filter(a=>(sel||[]).includes(a.id)).map(a=>a.pt+(a.cores&&a.cores.length?' — '+acCor(a,cs):'')+' ('+eur(a.p)+')').join(', ');
+const shipSel=(c,st)=>st&&st.ship?portesOf(c,st.ship.d,st.ac).find(x=>x.id===st.ship.m)||null:null;
+const shipLine=(c,st)=>{const sp=shipSel(c,st);return sp?`<span class="shipln">✓ ${T('Total com portes','Total incl. shipping')} · ${esc(T(sp.pt,sp.en))} ${eur(sp.p)} · ${st.ship.d==='cont'?T('Continente','Mainland'):T('Açores e Madeira','Azores & Madeira')}</span>`:`<span class="shipln dim">+ ${T('portes — escolhe o envio em baixo para veres o total','shipping — choose it below to see the total')}</span>`};
+const portesBox=(c,st,base)=>{const sel=st?st.ac:[];const P=portesOf(c,'cont',sel),I=portesOf(c,'ilhas',sel);const pw=(c.peso?c.peso.embalado:300)+acsG(c,sel)+EMB();const sp=shipSel(c,st);const row=(d,L)=>L.map(p=>st?`<button type="button" data-ship="${d}|${p.id}" class="${sp&&st.ship.d===d&&st.ship.m===p.id?'on':''}"><span>${esc(T(p.pt,p.en))}</span><b>${eur(p.p)}</b></button>`:`<div><span>${esc(T(p.pt,p.en))}</span><b>${eur(p.p)}</b></div>`).join('');return `<div class="ship2"><div class="sh"><b>${T('Portes','Shipping')}</b><span class="muted small">${T('CTT · peso da encomenda','CTT · parcel weight')} ≈ ${pw} g${acsG(c,sel)?' '+T('(com acessórios)','(with accessories)'):''}</span></div><div class="shl">Portugal Continental</div><div class="shr">${row('cont',P)}</div><div class="shl">${T('Açores e Madeira','Azores and Madeira')}</div><div class="shr">${row('ilhas',I)}</div>${st?`<div class="shtot">${sp?`<span>${T('Total com portes','Total incl. shipping')}</span><b>${eur(base+sp.p)}</b>`:`<span class="muted">${T('Toca numa forma de envio para veres o total com portes.','Tap a shipping method to see the total incl. shipping.')}</span>`}</div>`:''}
+  <p class="note">${tierOf(pw,c.tipo==='android')==='pesado'?T('Este modelo pesa mais de 500 g embalado: só segue por correio expresso ou à cobrança (não há correio registado simples).','This model weighs over 500 g packed: it ships only by express mail or cash on delivery (no plain registered mail).'):T('Modelo até 500 g embalado: pode seguir por correio registado, expresso ou à cobrança.','Model under 500 g packed: it can ship by registered mail, express or cash on delivery.')} ${T('Para as ilhas não há correio expresso.','No express mail to the islands.')}</p>
+  <div class="pay"><b>${T('Pagamento','Payment')}</b><span>MB WAY</span><span>${T('Transferência bancária','Bank transfer')}</span><span>${T('À cobrança','Cash on delivery')}</span></div>
+  <p class="note">${T('À cobrança: os portes são pagos antecipadamente (MB WAY ou transferência) e o restante paga-se ao receber a encomenda.','Cash on delivery: shipping is paid in advance (MB WAY or bank transfer) and the rest is paid when you receive the order.')}</p></div>`};
+const specsBox=c=>c.specs&&c.specs.length?`<section class="specs"><div class="eyebrow">${T('Ficha técnica','Spec sheet')}</div><h2>${T('Especificações','Specifications')}</h2><div class="spg">${c.specs.map(([a,b,v])=>`<div class="sp"><span>${esc(T(a,b))}</span><b>${esc(Array.isArray(v)?T(v[0],v[1]):v)}</b></div>`).join('')}</div><p class="note">${T('Dados do fabricante (via Retro Catalog). * desempenho parcial, depende do jogo.','Manufacturer data (via Retro Catalog). * partial performance, depends on the game.')}${c.tipo==='android'&&c.variantes.length>1?' '+T('A versão base é a indicada; RAM e memória variam com a versão escolhida.','Figures shown for the base version; RAM and storage vary by version.'):''}</p></section>`:'';
+
+/* ---------- consola ---------- */
+const CS={};
+function consolePage(c){
+  const st=CS[c.id]||(CS[c.id]=c.tipo==='linux'?{cap:'128',os:c.os[0],cor:c.cores[0]}:{v:0,o:'A',cor:c.cores[0]});
+  const cfgH=c.brevemente&&c.tipo==='linux'?soonCfg(c,st):c.tipo==='linux'?linuxCfg(c,st):androidCfg(c,st);
+  return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a>
+  <section class="chead">
+    <div class="ph">${photo(c,st.cor,'cph')}</div>
+    <div>
+      <div class="eyebrow">${esc(c.brand)} · ${c.tipo==='linux'?'Linux':'Android'}</div>
+      <h1 style="margin-top:6px">${esc(c.name)}</h1>
+      ${c.brevemente?`<p class="pill soon" style="margin-top:10px">${T('Brevemente disponível','Coming soon')}</p>`:''}
+      <div id="cfg">${cfgH}</div>
+    </div>
+  </section>
+  ${c.reel?`<section class="reel"><div class="eyebrow">${T('Vídeo','Video')}</div><h2>${T('Vê a consola em ação','See it in action')}</h2><div class="reelw"><iframe src="https://www.instagram.com/reel/${c.reel}/embed/" loading="lazy" allowtransparency="true" allowfullscreen title="Instagram"></iframe></div><a class="btn sm" href="https://www.instagram.com/reel/${c.reel}/" target="_blank" rel="noopener">${T('Abrir no Instagram','Open on Instagram')} ↗</a></section>`:''}
+  ${specsBox(c)}
+  <section class="shelf" id="shelf"></section></div>`;
+}
+function soonCfg(c,st){return `${colorsHTML(c,st)}<div class="bigprice"><b>${T('Preço a confirmar','Price to be confirmed')}</b><span class="muted">${T('Sistema e lista de jogos em preparação. Fala connosco para reservar.','System and game list in preparation. Talk to us to reserve one.')}</span></div>${portesBox(c)}<div class="acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Tenho interesse na '+c.name+'.')}">${T('Perguntar por WhatsApp','Ask on WhatsApp')}</a></div>`}
+const colorsHTML=(c,st)=>`<div class="field"><div class="lab">${T('Cores disponíveis','Available colours')} <span class="muted small">${T('— toca para ver','— tap to preview')}</span></div><div class="colors">${(coresOf(c,st).length?coresOf(c,st):['—']).map(x=>`<button data-cor="${esc(x)}" class="${st.cor===x?'on':''}" style="--sw:${swatch(x)}"><i></i>${esc(corT(x))}</button>`).join('')}</div></div>`;
+function linuxCfg(c,st){
+  const lid=c.lists[st.os][st.cap],l=C.lists[lid];const extra=st.cap==='64'?5:10;const same=c.id==='rg-ds-plus'&&st.cap==='128';
+  return `<div class="field"><div class="lab">${T('Cartão microSD','microSD card')}</div><div class="seg">${['64','128'].map(k=>`<button data-cap="${k}" class="${st.cap===k?'on':''}">${k}GB<small>${eur(c.precos[k])}</small></button>`).join('')}</div></div>
+  <div class="field"><div class="lab">${T('Sistema','System')} ${c.os.length>1?`<span class="muted small">${T('— cada sistema tem a sua lista de jogos','— each system has its own game list')}</span>`:''}</div><div class="seg">${c.os.map(o=>{const ll=C.lists[c.lists[o][st.cap]];return `<button data-os="${o}" class="${st.os===o?'on':''}">${esc(osName(o))}<small>${nf(ll.n)} ${T('jogos','games')}</small></button>`}).join('')}</div>
+  <p class="note">${esc(osNota(st.os))}.</p></div>
+  ${colorsHTML(c,st)}
+  <div class="bigprice"><b>${eur(c.precos[st.cap]+acsSum(c,st.ac)+(shipSel(c,st)?shipSel(c,st).p:0))}</b><span class="muted">${st.cap}GB · ${esc(osName(st.os))} · ${nf(l.n)} ${T('jogos','games')} + ${T('até','up to')} ${extra} extra</span>${shipLine(c,st)}</div>
+  <ul class="inc">${(LANG==='en'?C.inc_linux_en:C.inc_linux).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  ${acsHTML(c,st.ac,st.acc)}
+  ${portesBox(c,st,c.precos[st.cap]+acsSum(c,st.ac))}
+  ${storeBox(l,same?T('Lista de 128GB em preparação — mostramos a de 64GB.','128GB list in preparation — showing the 64GB list.'):'')}
+  <div class="acts"><a class="btn gold" href="#pedido" data-order="${c.id}">${T('Pedir esta consola','Order this console')}</a><a class="btn" href="#shelf">${T('Ver os','See the')} ${nf(l.n)} ${T('jogos','games')} ↓</a></div>`;
+}
+const NONE={id:'0',nome:'Só a consola',en:'Console only',p:0,txt:'Sem configuração, sem cartão e sem jogos.',txten:'No setup, no card and no games.',escolha:0,base:0,lista:null};
+const getOpt=id=>id==='0'?NONE:C.opcoes.find(x=>x.id===id)||NONE;
+function androidCfg(c,st){
+  const v=c.variantes[st.v],o=getOpt(st.o);const l=o.lista?C.lists[o.lista]:null;
+  return `<div class="field"><div class="lab">${T('Sistema','System')}</div><div class="seg"><button class="on">Android<small>${T('memória interna','internal storage')}</small></button></div><p class="note">${esc(osNota('android'))}.</p></div>
+  ${c.variantes.length>1?`<div class="field"><div class="lab">${T('Versão','Version')}</div><div class="seg">${c.variantes.map((x,i)=>`<button data-v="${i}" class="${st.v===i?'on':''}">${esc(x.n)}<small>${eur(x.p)}</small></button>`).join('')}</div></div>`:''}
+  ${colorsHTML(c,st)}
+  <div class="field"><div class="lab">${T('Opção de configuração','Setup option')}</div><div class="optgrid" style="margin-top:0">${[NONE,...C.opcoes].map(x=>`<label class="opt ${st.o===x.id?'sel':''}" data-o="${x.id}"><div class="l"><span class="k">${x.id==='0'?'–':x.id}</span><b>${esc(optN(x))}</b><span class="pp">${x.p?'+'+eur(x.p):''}</span></div><span class="muted small">${esc(optT(x))}</span></label>`).join('')}</div></div>
+  <div class="bigprice"><b>${eur(v.p+o.p+acsSum(c,st.ac)+(shipSel(c,st)?shipSel(c,st).p:0))}</b><span class="muted">${esc(c.name)}${v.n?' '+esc(v.n):''} ${eur(v.p)}${o.p?' + '+T('opção','option')+' '+o.id+' '+eur(o.p):''}${acsSum(c,st.ac)?' + '+T('acessórios','accessories')+' '+eur(acsSum(c,st.ac)):''}</span>${shipLine(c,st)}</div>
+  <ul class="inc">${(o.id==='0'?[T('Consola nova, na caixa','New console, boxed')]:(LANG==='en'?C.inc_android_en:C.inc_android)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  ${acsHTML(c,st.ac,st.acc)}
+  ${portesBox(c,st,v.p+o.p+acsSum(c,st.ac))}
+  ${l&&o.base?storeBox(l,'',o.cap):''}
+  ${o.escolha?`<div id="pickA"></div>`:''}
+  <div class="acts"><a class="btn gold" href="#pedido" data-order="${c.id}">${T('Pedir esta consola','Order this console')}</a>${l&&o.base?`<a class="btn" href="#shelf">${T('Ver jogos base incluídos','See included base games')} ↓</a>`:''}</div>`;
+}
+function storeBox(l,msg,cap){
+  const capG=cap?C.cap_samsung[cap]:l.capreal;const sis=l.sistema,ex=l.extras,jg=l.jogos,free=capG-sis-ex-jg;const pc=x=>Math.max(0,x/capG*100).toFixed(2)+'%';
+  return `<div class="storebox"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${T('Espaço no cartão de','Space on the')} ${cap||l.cap}GB${LANG==='en'?' card':''}</b><span class="muted small">${T('capacidade real','real capacity')} ${gbn(capG)} (${l.os==='android'||cap?'Samsung Evo Plus':'Kioxia'})</span><span class="muted small">${nf(l.n)} ${T('jogos','games')}</span></div>
+  <div class="store">${sis?`<i style="width:${pc(sis)};background:#8d8478"></i>`:''}<i style="width:${pc(ex)};background:var(--sony)"></i><i style="width:${pc(jg)};background:var(--gold)"></i></div>
+  <div class="legend">${sis?`<span style="--c:#8d8478">${T('Sistema','System')} <b>${gbn(sis)}</b></span>`:''}<span style="--c:var(--sony)">${T('BIOS, capas e extras','BIOS, art & extras')} <b>${gbn(ex)}</b></span><span style="--c:var(--gold)">${T('Jogos','Games')} <b>${gbn(jg)}</b></span><span style="--c:#2a272c">${T('Livre','Free')} <b>${free>0.05?'≈ '+gbn(free):T('cheio','full')}</b></span></div>
+  <p class="note">${msg?esc(msg)+' ':''}${T('Um cartão “64GB” tem na prática cerca de 57,6 GB úteis (Kioxia) e um “128GB” cerca de 115–119 GB — é o valor que aparece no Windows ou na consola. Todos os tamanhos aqui usam essa medida.','A “64GB” card actually holds about 57.6 GB usable (Kioxia) and a “128GB” about 115–119 GB — the figure Windows or the console shows. All sizes here use that measure.')}</p></div>`;
+}
+
+/* ---------- seletor de jogos (Android) ---------- */
+function pickerHTML(o,where){
+  const rows=ORDER.jogosA||[];const shown=Math.min(o.escolha,Math.max(5,Math.ceil((rows.filter(r=>r.n).length+3)/5)*5));
+  const opts=C.android_plats.map(p=>`<option>${esc(p)}</option>`).join('');
+  return `<div class="picker" data-where="${where}"><h3>${T('Os teus jogos à escolha','Your chosen games')} <span class="muted small" style="font-family:Inter;font-weight:500">${T('opção','option')} ${o.id}</span></h3>
+  <div class="lim"><span>${T('até','up to')} ${o.escolha} ${T('jogos','games')}</span><span>${T('máx.','max')} ${o.maxgb} GB ${T('no total','in total')}</span>${o.base?`<span>+ ${nf(o.base)} ${T('jogos base','base games')}</span>`:`<span>${T('não inclui jogos base','base games not included')}</span>`}</div>
+  <p class="muted small">${T('Qualquer jogo que queiras (não precisa de estar nas nossas listas). Começa a escrever: aparecem sugestões com o nome completo e correto de todos os jogos conhecidos da plataforma'+(o.base?', e avisamos se o jogo já vem nos jogos base':'')+'. Se a lista passar o espaço máximo, contactamos-te para ajustar.','Any game you want (it doesn’t need to be on our lists). Start typing: you get suggestions with the full, correct name of every known game for the platform'+(o.base?', and we tell you if it’s already among the base games':'')+'. If your list goes over the maximum size, we’ll contact you to adjust.')}</p>
+  <div class="prows">${Array.from({length:shown},(_,i)=>`<div class="prow"><span>${i+1}</span><input data-pn="${i}" value="${esc(rows[i]?.n||'')}" placeholder="${T('Nome completo do jogo','Full game name')}" aria-label="${T('Jogo','Game')} ${i+1}"><select data-pp="${i}" aria-label="${T('Plataforma','Platform')} ${i+1}"><option value="">${T('Plataforma…','Platform…')}</option>${opts}</select></div>`).join('')}</div>
+  <div class="bar">${shown<o.escolha?`<button type="button" class="btn" data-more>+ ${T('Mais linhas','More rows')}</button>`:''}<button type="button" class="btn" data-dlx="${o.id}">⬇ ${T('Ficheiro Excel para preencher','Excel file to fill in')}</button><label class="btn" style="cursor:pointer">⬆ ${T('Importar ficheiro','Import file')}<input type="file" data-imp accept=".xlsx,.csv,.txt" hidden></label><span class="cnt" data-cnt></span></div>
+  <p class="note" data-msg></p></div>`;
+}
+function bindPicker(root,o,onchange){
+  const pk=$('.picker',root);if(!pk)return;const host=pk.parentElement;
+  const rows=ORDER.jogosA||[];$$('[data-pp]',pk).forEach(s=>s.value=rows[+s.dataset.pp]?.p||'');
+  const count=()=>{const k=(ORDER.jogosA||[]).filter(r=>r&&r.n).length;const c=$('[data-cnt]',pk);c.textContent=`${k} / ${o.escolha}`;c.style.color=k>o.escolha?'var(--red)':''};
+  const collect=()=>{const a=[];$$('[data-pn]',pk).forEach(i=>{a[+i.dataset.pn]={n:i.value.trim(),p:$(`[data-pp="${i.dataset.pn}"]`,pk).value}});const old=ORDER.jogosA||[];for(let i=a.length;i<old.length;i++)a[i]=old[i];ORDER.jogosA=a.slice(0,o.escolha);ORDER.jogosOpt=o.id;save();count();onchange&&onchange()};
+  pk.addEventListener('input',collect);pk.addEventListener('change',e=>{if(e.target.matches('[data-imp]'))return;collect()});
+  const re=()=>{const box=pk.parentElement;box.innerHTML=pickerHTML(o,pk.dataset.where);bindPicker(box,o,onchange)};
+  $('[data-dlx]',pk).onclick=()=>dlXlsx(o.id);const more=$('[data-more]',pk);if(more)more.onclick=()=>{collect();const cur=$$('[data-pn]',pk).length;const a=ORDER.jogosA||[];while(a.length<Math.min(o.escolha,cur+10))a.push({n:'',p:''});ORDER.jogosA=a;save();re();};
+  $('[data-imp]',pk).onchange=async e=>{const f=e.target.files[0];if(!f)return;const msg=$('[data-msg]',pk);try{let rows=[];
+      if(/\.xlsx$/i.test(f.name)){const a=await readXlsx(await f.arrayBuffer());
+        for(const r of a){if(typeof r[0]==='number'&&r[1])rows.push({n:String(r[1]).trim(),p:String(r[2]||'').trim()});else if(typeof r[0]!=='number'&&r[0]&&!/nome|nº|star tech|máximo|escreve|se a lista/i.test(String(r[0]))&&a[0]!==r)rows.push({n:String(r[0]).trim(),p:String(r[1]||'').trim()})}}
+      else{rows=(await f.text()).split(/\r?\n/).map(l=>l.split(/[;\t,]/)).filter(x=>x[0]&&x[0].trim()).map(x=>({n:x[0].trim(),p:(x[1]||'').trim()}))}
+      const total=rows.length;rows=rows.slice(0,o.escolha);ORDER.jogosA=rows;ORDER.jogosOpt=o.id;save();re();
+      $('[data-msg]',host).textContent=total>o.escolha?T(`O ficheiro tinha ${total} jogos; ficaram os primeiros ${o.escolha} (limite da opção ${o.id}).`,`The file had ${total} games; kept the first ${o.escolha} (option ${o.id} limit).`):T(`${total} jogos importados.`,`${total} games imported.`);
+    }catch(err){msg.textContent=T('Não foi possível ler o ficheiro. Usa o ficheiro Excel da Star Tech ou um .txt com um jogo por linha (nome; plataforma).','Could not read the file. Use the Star Tech Excel file or a .txt with one game per line (name; platform).')}};
+  count();
+  const opt=o;gameAssist(pk,'.prow','[data-pn]','[data-pp]',()=>opt.base?opt.lista:null);
+}
+
+async function readXlsx(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 'zip';
+ let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true);const F={};const td=new TextDecoder();
+ for(let i=0;i<n;i++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);F[td.decode(u.subarray(p+46,p+46+nl))]={m,cs,off};p+=46+nl+xl+cl}
+ const get=async name=>{const f=F[name];if(!f)return null;const o=f.off,nl=dv.getUint16(o+26,true),xl=dv.getUint16(o+28,true);const d=u.subarray(o+30+nl+xl,o+30+nl+xl+f.cs);if(f.m===0)return td.decode(d);const s=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()};
+ const X=t=>new DOMParser().parseFromString(t,'application/xml');const ss=[];const sst=await get('xl/sharedStrings.xml');if(sst)X(sst).querySelectorAll('si').forEach(si=>ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join('')));
+ const sh=await get('xl/worksheets/sheet1.xml');if(!sh)throw 'sheet';const rows=[];X(sh).querySelectorAll('row').forEach(r=>{const a=[];r.querySelectorAll('c').forEach(c=>{const ref=c.getAttribute('r')||'';const col=ref.replace(/\d/g,'').split('').reduce((s,ch)=>s*26+ch.charCodeAt(0)-64,0)-1;const t=c.getAttribute('t');const v=c.querySelector('v');let val=t==='s'?ss[+v?.textContent]:t==='inlineStr'?c.querySelector('is')?.textContent:v?.textContent;if(val!=null&&t!=='s'&&t!=='inlineStr'&&t!=='str'&&!isNaN(val))val=+val;a[col]=val});rows.push(a)});return rows}
+
+async function dlXlsx(id){const d=await fetch('data/xlsx.json').then(r=>r.json());const b=Uint8Array.from(atob(d[id]),c=>c.charCodeAt(0));const fn='StarTech-jogos-opcao-'+id+'.xlsx';const blob=new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ if(window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:blob});return}}catch(e){return}}
+ const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},500)}
+/* ---------- estante ---------- */
+const SH={};
+async function shelf(c){
+  const box=$('#shelf');if(!box)return;let lid,title;
+  if(c.tipo==='linux'&&c.brevemente){box.innerHTML='';return}
+  if(c.tipo==='linux'){const st=CS[c.id];lid=c.lists[st.os][st.cap];title=`${T('Jogos incluídos','Included games')} · ${st.cap}GB ${osName(st.os)}`}
+  else{const o=getOpt(CS[c.id].o);if(!o.lista||!o.base){box.innerHTML='';return}lid=o.lista;title=T(`Jogos base incluídos na opção ${o.id}`,`Base games included in option ${o.id}`)}
+  const meta=C.lists[lid];box.innerHTML=`<p class="muted">${T('A carregar…','Loading…')}</p>`;
+  const L=await getList(lid);const s=SH[lid]||(SH[lid]={p:'*',q:'',sort:'n',lim:60});
+  const draw=()=>{let rows=[];meta.plats.forEach((p,i)=>{if(s.p==='*'||s.p===p.id)L.games[i].forEach(g=>rows.push([g,p]))});
+    if(s.q){const q=norm(s.q);rows=rows.filter(([g])=>norm(g[0]).includes(q))}
+    rows.sort(s.sort==='s'?(a,b)=>b[0][1]-a[0][1]:s.sort==='y'?(a,b)=>(b[0][2]||0)-(a[0][2]||0):(a,b)=>a[0][0].localeCompare(b[0][0],'pt'));
+    $('#gl').innerHTML=rows.slice(0,s.lim).map(([g,p],k)=>`<button class="game" data-k="${k}" style="--g:${GC[p.group]}"><div class="cv">${g[7]?cov(g[7]):`<span class="ph2">${esc(g[0])}</span>`}<span class="ab2">${esc(ab(p))}</span></div><div class="tx"><b>${esc(g[0])}</b><small>${[g[2],gb(g[1])].filter(Boolean).join(' · ')}</small></div></button>`).join('')||`<p class="muted">${T('Nenhum jogo encontrado.','No games found.')}</p>`;
+    $('#cnt').textContent=nf(rows.length)+T(' jogos',' games');$('#more').classList.toggle('hidden',rows.length<=s.lim);
+    $('#gl').onclick=e=>{const b=e.target.closest('.game');if(b)gameDlg(rows[+b.dataset.k])}};
+  box.innerHTML=`<div class="eyebrow">${T('Estante','Shelf')}</div><h2>${esc(title)}</h2><p class="muted" style="margin-top:6px">${nf(meta.n)} ${T('jogos em','games on')} ${meta.plats.length} ${T('plataformas','platforms')} · ${gbn(meta.jogos)}</p>
+  <div class="plats"><button class="pl ${s.p==='*'?'on':''}" data-p="*" style="--g:var(--gold)"><span class="ab">${T('TODAS','ALL')}</span><span><b>${T('Todas','All')}</b><small>${nf(meta.n)}</small></span></button>${meta.plats.map(p=>`<button class="pl ${s.p===p.id?'on':''}" data-p="${p.id}" style="--g:${GC[p.group]}" title="${esc(p.name)}">${p.logo?`<span class="lg"><img src="pl/${p.logo}.webp" alt="${esc(p.name)}" loading="lazy"></span>`:`<span class="ab">${esc(ab(p))}</span>`}<span><b>${esc(p.name)}</b><small>${p.n} · ${gb(p.b)}</small></span></button>`).join('')}</div>
+  <div class="tools"><input type="search" id="q" placeholder="${T('Procurar jogo…','Search games…')}" value="${esc(s.q)}"><select id="sort"><option value="n">${T('Nome A–Z','Name A–Z')}</option><option value="s">${T('Maiores primeiro','Largest first')}</option><option value="y">${T('Mais recentes','Newest')}</option></select><span class="muted small" id="cnt"></span></div>
+  <div class="games" id="gl"></div><div class="more"><button class="btn" id="more">${T('Ver mais jogos','Show more games')}</button></div>`;
+  $('#sort').value=s.sort;
+  $$('.pl',box).forEach(b=>b.onclick=()=>{s.p=b.dataset.p;s.lim=60;$$('.pl',box).forEach(x=>x.classList.toggle('on',x===b));draw()});
+  let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{s.q=e.target.value;s.lim=60;draw()},180)};
+  $('#sort').onchange=e=>{s.sort=e.target.value;draw()};$('#more').onclick=()=>{s.lim+=120;draw()};draw();
+}
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+/* ---------- mega lista de nomes + verificação no cartão ---------- */
+const NDB={idx:null,g:{}};const nk=s=>norm(String(s||'')).replace(/[\(\[][^\)\]]*[\)\]]/g,' ').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+async function ndbPlat(p){if(!NDB.idx)NDB.idx=await fetch('data/n/index.json').then(r=>r.json()).catch(()=>({}));const g=NDB.idx[p];if(!g)return [];if(!NDB.g[g])NDB.g[g]=fetch('data/n/'+g+'.json').then(r=>r.json()).catch(()=>({}));const d=await NDB.g[g];return d[p]||[]}
+async function ndbSearch(p,q,lim=40,cs=null){q=nk(q);if(q.length<2)return [];const all=Object.keys(NDB.idx||await fetch('data/n/index.json').then(r=>r.json()).then(x=>NDB.idx=x));const plats=Array.isArray(p)?all.filter(x=>p.includes(x)):p?[p]:all;const words=q.split(' ');const seen=new Set();const R=[[],[],[]];
+  const rank=k=>k.startsWith(q)?0:(' '+k).includes(' '+q)?1:words.every(w=>k.includes(w))?2:-1;
+  if(cs)for(const [k,v] of cs){if(v.jp||(p&&!Array.isArray(p)&&!v.includes(p)))continue;const r=rank(k);if(r>=0&&!seen.has(k)){seen.add(k);R[r].push([r,v.n||k,(p&&!Array.isArray(p))?p:v[0],1])}}
+  for(const pl of plats){const L=await ndbPlat(pl);for(const n of L){const k=nk(n);if(seen.has(k))continue;const r=rank(k);if(r>=0){seen.add(k);R[r].push([r,n,pl,cs&&cs.get(k)?1:0])}}if(R[0].length+R[1].length+R[2].length>4000)break}
+  R.forEach(a=>a.sort((x,y)=>x[1].length-y[1].length));
+  // mistura: começa por, depois "contém" — para "Mario" aparecem também "Super Mario…", "Dr. Mario"…
+  const out=[];const a=R[0],b=R[1].concat(R[2]);let i=0,k=0;while(out.length<lim&&(i<a.length||k<b.length)){if(i<a.length&&(out.length%2===0||k>=b.length))out.push(a[i++]);else if(k<b.length)out.push(b[k++])}
+  return out}
+async function ndbExact(p,n){const k=nk(n);if(!k)return null;const L=await ndbPlat(p);return L.find(x=>nk(x)===k)||null}
+const CARD={};async function cardSet(lid){if(!lid)return null;if(CARD[lid])return CARD[lid];const L=await getList(lid);const meta=C.lists[lid];const m=new Map();meta.plats.forEach((p,i)=>L.games[i].forEach(g=>{const k=nk(g[0]);if(!m.has(k)){const a=[];a.n=g[0];a.jp=/\((Japan|China|Korea|Taiwan|Asia)\)/.test(g[0])||/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(g[0]);m.set(k,a)}m.get(k).push(p.name)}));return CARD[lid]=m}
+function gameAssist(root,rowSel,inSel,plSel,lidFn){
+  root._lidFn=lidFn;lidFn=()=>root._lidFn();if(root._ga){setTimeout(()=>$$(rowSel,root).forEach(r=>{if($(inSel,r).value)root._st(r)}),0);return}root._ga=1;
+  let dl=document.getElementById('dl_games');if(!dl){dl=document.createElement('datalist');dl.id='dl_games';document.body.appendChild(dl)}
+  const rows=()=>$$(rowSel,root);
+  const status=async row=>{const i=$(inSel,row),s=$(plSel,row);let b=$('.gst',row);if(!b){b=document.createElement('span');b.className='gst';row.appendChild(b)}const n=i.value.trim();if(!n){b.textContent='';b.className='gst';return}
+    const lid=lidFn();const cs=await cardSet(lid);const k=nk(n);const on=cs&&cs.get(k);
+    if(on&&(!s.value||on.includes(s.value))){b.textContent=T('✓ já está no cartão','✓ already on the card')+(on.length&&!s.value?' ('+on[0]+')':'');b.className='gst in';return}
+    if(s.value&&s.value.startsWith('Outra')){b.textContent='';b.className='gst';return}
+    const ex=s.value?await ndbExact(s.value,n):null;
+    if(ex){b.textContent=T('✓ nome reconhecido','✓ name recognised');b.className='gst ok'}else if(s.value){b.textContent=T('⚠ não encontrado nesta plataforma — confirma o nome','⚠ not found on this platform — check the name');b.className='gst warn'}else{b.textContent=T('escolhe a plataforma','choose the platform');b.className='gst'}};
+  root.addEventListener('focusin',e=>{if(e.target.matches(inSel))e.target.setAttribute('list','dl_games')});
+  let t;root.addEventListener('input',e=>{const i=e.target;if(!i.matches(inSel))return;const row=i.closest(rowSel);clearTimeout(t);t=setTimeout(async()=>{const s=$(plSel,row);const cs=await cardSet(lidFn()).catch(()=>null);const allow=[...s.options].map(o=>o.value||o.text).filter(x=>x&&!x.startsWith('Outra')&&!/^Plataforma|^Platform/.test(x));const r=await ndbSearch(s.value&&!s.value.startsWith('Outra')?s.value:(allow.length?allow:''),i.value,40,cs);dl.innerHTML=r.map(([,n,pl,on])=>`<option value="${esc(n)}">${on?T('✓ já está no cartão','✓ already on the card')+(s.value?'':' · '+esc(pl)):(s.value?'':esc(pl))}</option>`).join('');
+      if(!s.value){const hit=r.find(x=>nk(x[1])===nk(i.value));if(hit&&[...s.options].some(o=>o.value===hit[2]||o.text===hit[2])){s.value=hit[2];s.dispatchEvent(new Event('change',{bubbles:true}))}}
+      status(row)},160)});
+  root.addEventListener('change',e=>{const row=e.target.closest(rowSel);if(row&&(e.target.matches(plSel)||e.target.matches(inSel)))status(row)});
+  root._st=status;rows().forEach(r=>{if($(inSel,r).value)status(r)});
+}
+const isPT=t=>{const a=(t.match(/\b(que|não|uma|jogo|com|para|seu|sua|você)\b/gi)||[]).length,b=(t.match(/\b(the|and|you|game|with|your|this|from)\b/gi)||[]).length;return a>b};
+async function gameDlg([g,p]){
+  const d=$('#dlg');
+  d.innerHTML=`<div style="position:relative"><button class="dclose" aria-label="${T('Fechar','Close')}">✕</button><div class="dg" style="--g:${GC[p.group]}">
+  <div class="cv">${g[7]?cov(g[7]):`<span style="font:700 20px Chakra Petch;color:${GC[p.group]};padding:10px;text-align:center">${esc(ab(p))}</span>`}</div>
+  <div>${p.logo?`<img class="lgo" src="pl/${p.logo}.webp" alt="${esc(p.name)}">`:`<span class="pill">${esc(p.name)}</span>`}<h3 style="margin-top:8px;font-size:24px">${esc(g[0])}</h3>
+  <dl>${[[T('Plataforma','Platform'),p.name],[T('Ano','Year'),g[2]],[T('Género','Genre'),g[3]],[T('Jogadores','Players'),g[4]],[T('Produtora','Developer'),g[5]],[T('Tamanho','Size'),gb(g[1])],[T('Nota','Rating'),g[6]?'★'.repeat(Math.round(g[6]))+` ${g[6]}/5`:'']].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+  <div class="desc muted" id="dd">${g[8]?T('A carregar descrição…','Loading description…'):''}</div></div></div></div>`;
+  d.showModal();$('.dclose',d).onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()};
+  if(g[8]){const t=await getDesc(g[8]);const el=$('#dd');if(el){el.textContent=t||'';const pt=isPT(t);if(t&&LANG==='pt'&&!pt)el.insertAdjacentHTML('afterbegin','<em class="small" style="display:block;margin-bottom:6px;color:var(--gold3)">Sinopse disponível em inglês.</em>');if(t&&LANG==='en'&&pt)el.insertAdjacentHTML('afterbegin','<em class="small" style="display:block;margin-bottom:6px;color:var(--gold3)">Synopsis available in Portuguese only.</em>')}}
+}
+
+/* ---------- pedido ---------- */
+function orderPage(){
+  const groups=[['Linux',C.linux.filter(c=>!c.brevemente)],['Android',C.android.filter(c=>!c.brevemente)]];
+  const bc=byId(ORDER.consola);
+  return `<div class="wrap"><a class="back" href="${bc?'#c/'+bc.id:'#consolas'}" id="obk">← ${bc?T('Voltar a','Back to')+' '+esc(bc.name):T('Voltar às consolas','Back to consoles')}</a><section class="band" style="padding-top:18px">
+  <div class="eyebrow">${T('Balcão','Counter')}</div><h2>${T('Fazer pedido','Place an order')}</h2>
+  <p class="muted" style="margin-top:8px;max-width:46em">${T('Preenche tudo e envia por WhatsApp ou e-mail. Respondemos a confirmar disponibilidade, portes e pagamento — nada é cobrado automaticamente.','Fill everything in and send it by WhatsApp or e-mail. We reply to confirm availability, shipping and payment — nothing is charged automatically.')}</p>
+  <form class="form" id="of" novalidate>
+   <div id="f_cart"></div><div class="box"><h3><i>1</i><span id="f_ctit">${T('Consola','Console')}</span></h3><div class="fgrid">
+     <div class="in full"><label for="f_c">${T('Modelo','Model')}</label><select id="f_c"><option value="">${T('Escolhe a consola…','Choose the console…')}</option>${groups.map(([g,l])=>`<optgroup label="${g}">${l.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select><div class="err">${T('Escolhe a consola.','Choose the console.')}</div></div>
+     <div id="f_dyn" class="full fgrid"></div><div id="f_ph" class="full"></div>
+   </div></div>
+   <div class="box"><h3><i>2</i>${T('Jogos','Games')} <span class="muted small" style="font-family:Inter;font-weight:500">(${T('opcional','optional')})</span></h3><div id="f_games"><p class="muted">${T('Escolhe primeiro a consola.','Choose the console first.')}</p></div></div>
+   <div class="addmore"><a class="btn sm" href="#acessorios">🎒 ${T('Acessórios e bolsas avulsas','Accessories & spare cases')}</a><button type="button" class="btn" id="addMore">＋ ${T('Adicionar outra consola ao pedido','Add another console to the order')}</button><span class="muted small">${T('Guarda esta consola no pedido e escolhe mais uma. Os portes são calculados pelo peso total.','Saves this console to the order so you can pick another one. Shipping is based on total weight.')}</span></div>
+   <div class="box"><h3><i>3</i>${T('Os teus dados','Your details')}</h3><div class="fgrid">
+     <div class="in"><label for="f_nome">${T('Nome completo','Full name')}</label><input id="f_nome" autocomplete="name"><div class="err">${T('Escreve o teu nome.','Enter your name.')}</div></div>
+     <div class="in"><label for="f_tel">${T('Telemóvel / WhatsApp','Mobile / WhatsApp')}</label><input id="f_tel" type="tel" autocomplete="tel" placeholder="912 345 678"><div class="err">${T('Número com pelo menos 9 dígitos.','At least 9 digits.')}</div></div>
+     <div class="in full"><label for="f_mail">E-mail</label><input id="f_mail" type="email" autocomplete="email"><div class="err">${T('E-mail inválido.','Invalid e-mail.')}</div></div>
+     <div class="in full"><label for="f_mor">${T('Morada','Address')}</label><input id="f_mor" autocomplete="street-address" placeholder="${T('Rua, número, andar','Street, number, floor')}"><div class="err">${T('Escreve a morada.','Enter your address.')}</div></div>
+     <div class="in"><label for="f_cp">${T('Código postal','Postcode')}</label><input id="f_cp" inputmode="numeric" autocomplete="postal-code" placeholder="8000-000" maxlength="8"><div class="err">${T('Formato 0000-000.','Format 0000-000.')}</div></div>
+     <div class="in"><label for="f_cid">${T('Localidade','Town / city')}</label><input id="f_cid" autocomplete="address-level2"><div class="err">${T('Escreve a localidade.','Enter your town.')}</div></div>
+     <div class="in"><label for="f_dest">${T('Destino','Destination')}</label><select id="f_dest"><option value="cont">Portugal Continental</option><option value="acores">${T('Açores','Azores')}</option><option value="madeira">Madeira</option></select></div>
+     <div class="in full"><label>${T('Envio','Shipping')}</label><input type="hidden" id="f_env"><div class="rg" id="g_env"></div><div class="err">${T('Escolhe a forma de envio.','Choose shipping.')}</div></div>
+     <p class="note full" id="f_shipn"></p>
+     <div class="in full"><label>${T('Pagamento','Payment')}</label><input type="hidden" id="f_pag"><div class="rg" id="g_pag"></div><div class="err">${T('Escolhe a forma de pagamento.','Choose how to pay.')}</div></div>
+     <p class="note full" id="f_pagn"></p>
+     <div class="in full"><label for="f_obs">${T('Observações','Notes')} <em>(${T('opcional','optional')})</em></label><textarea id="f_obs" style="min-height:80px"></textarea></div>
+   </div></div>
+   <div class="sum"><div><div class="muted small" id="totl">${T('Total (sem portes)','Total (excl. shipping)')}</div><div class="t" id="tot">—</div><div class="sinc" id="f_sinc"></div></div>
+     <div class="acts"><button type="button" class="btn wa" id="sWa">${T('Enviar por WhatsApp','Send via WhatsApp')}</button><button type="button" class="btn" id="sMail">${T('Enviar por e-mail','Send by e-mail')}</button><button type="button" class="btn" id="sCopy">${T('Copiar','Copy')}</button></div></div>
+   <div class="okmsg" id="okm"></div>
+  </form></section></div>`;
+}
+function orderInit(){
+  const f=$('#of');const F=id=>$('#'+id);const set=(id,v)=>{const e=F(id);if(e&&v!=null)e.value=v};
+  ['nome','tel','mail','mor','cp','cid','dest','obs'].forEach(k=>set('f_'+k,ORDER[k]));set('f_c',ORDER.consola||'');
+  const ISL=()=>F('f_dest').value!=='cont';
+  const PAG=[{id:'mbway',pt:'MB WAY',en:'MB WAY'},{id:'transf',pt:'Transferência bancária',en:'Bank transfer'},{id:'cobranca',pt:'À cobrança (paga ao receber)',en:'Cash on delivery (pay on receipt)'}];
+  const radios=(box,name,items,cur,lab)=>{box.innerHTML=items.map(p=>`<label class="rb ${p.id===cur?'on':''}"><input type="radio" name="${name}" value="${p.id}" ${p.id===cur?'checked':''}><span>${esc(T(p.pt,p.en))}</span>${lab?`<b>${lab(p)}</b>`:''}</label>`).join('')};
+  const shipOpts=()=>{const E=F('f_env');let cur=E.value||ORDER.env||'';const G=F('g_env');if(!items().length){G.innerHTML=`<p class="muted small">${T('Escolhe primeiro a consola.','Choose the console first.')}</p>`;E.value='';pagOpts();shipUpd();return}
+    const P=portesW(totW(),ISL()?'ilhas':'cont',hasA());if(!P.some(p=>p.id===cur))cur='';E.value=cur;
+    radios(G,'r_env',P,cur,p=>eur(p.p));pagOpts();shipUpd()};
+  const pagOpts=()=>{const E=F('f_pag');const cob=F('f_env').value==='cobranca';let cur=cob?'cobranca':(E.value||ORDER.pag||'');if(!cob&&cur==='cobranca')cur='';E.value=cur;
+    radios(F('g_pag'),'r_pag',PAG,cur);
+    const sc=shipCost(),p=price();F('f_pagn').innerHTML=cob?T(`<b>Envio à cobrança:</b> os portes${sc!=null?' ('+eur(sc)+')':''} são pagos antecipadamente (MB WAY ou transferência); o restante${p?' ('+eur(p)+')':''} paga-se ao receber a encomenda.`,`<b>Cash on delivery:</b> shipping${sc!=null?' ('+eur(sc)+')':''} is paid in advance (MB WAY or bank transfer); the rest${p?' ('+eur(p)+')':''} is paid when you receive the order.`):T('Enviamos os dados de pagamento (MB WAY ou IBAN) quando confirmarmos o pedido.','We send the payment details (MB WAY or IBAN) when we confirm the order.')};
+  const shipCost=()=>{if(!items().length)return null;const p=portesW(totW(),ISL()?'ilhas':'cont',hasA()).find(x=>x.id===F('f_env').value);return p?p.p:null};
+  const shipUpd=()=>{const c=items().length;const n=F('f_shipn');if(typeof pagOpts==='function'&&F('f_pagn'))setTimeout(()=>{const cob=F('f_env').value==='cobranca';const sc=shipCost(),p=price();if(cob)F('f_pagn').innerHTML=T(`<b>Envio à cobrança:</b> os portes${sc!=null?' ('+eur(sc)+')':''} são pagos antecipadamente (MB WAY ou transferência); o restante${p?' ('+eur(p)+')':''} paga-se ao receber a encomenda.`,`<b>Cash on delivery:</b> shipping${sc!=null?' ('+eur(sc)+')':''} is paid in advance (MB WAY or bank transfer); the rest${p?' ('+eur(p)+')':''} is paid when you receive the order.`)},0);if(n)n.textContent=!c?'':ISL()?T('Açores e Madeira: correio registado ou à cobrança (não há expresso).','Azores and Madeira: registered mail or cash on delivery (no express).'):tierOf(totW(),hasA())==='pesado'?(hasA()?T('As consolas Android seguem sempre no escalão de mais de 500 g: correio expresso ou à cobrança.','Android consoles always ship in the over-500 g band: express mail or cash on delivery.'):T(`A encomenda pesa ≈ ${totW()} g com embalagem (mais de 500 g): só pode seguir por correio expresso ou à cobrança.`,`The order weighs ≈ ${totW()} g with packaging (over 500 g): it can only ship by express mail or cash on delivery.`)):T(`Peso da encomenda ≈ ${totW()} g · portes para Portugal Continental.`,`Order weight ≈ ${totW()} g · shipping for mainland Portugal.`);total()};
+  const curOpt=()=>getOpt((f.querySelector('input[name=f_o]:checked')||{}).value||'0');
+  const phUpd=()=>{const c=byId(F('f_c').value);const P=F('f_ph');if(!c){P.innerHTML='';return}const cor=F('f_cor')?.value;P.innerHTML=`<div class="ordph">${photo(c,cor)}<span class="muted small">${esc(c.name)}${cor?' · '+esc(corT(cor)):''}</span></div>`};
+  const dyn=()=>{const c=byId(F('f_c').value);const D=F('f_dyn');if(!c){D.innerHTML='';F('f_games').innerHTML=`<p class="muted">${ORDER.cart&&ORDER.cart.length?T('Escolhe outra consola, ou deixa em branco e envia o pedido.','Choose another console, or leave blank and send the order.'):T('Escolhe primeiro a consola.','Choose the console first.')}</p>`;phUpd();shipOpts();total();return}
+    const vi=c.tipo==='android'?+(ORDER.consola===c.id&&ORDER.v!=null?ORDER.v:(CS[c.id]?.v||0)):0;const cs=coresOf(c,{v:vi});
+    const cor=`<div class="in"><label for="f_cor">${T('Cor','Colour')}</label><select id="f_cor"><option value="">${T('Escolhe…','Choose…')}</option>${(cs.length?cs:['—']).map(x=>`<option value="${esc(x)}">${esc(corT(x))}</option>`).join('')}</select><div class="err">${T('Escolhe a cor.','Choose a colour.')}</div></div>`;
+    const acsel=ORDER.consola===c.id?(ORDER.ac||[]):(CS[c.id]?.ac||[]);const accor=ORDER.consola===c.id?(ORDER.acc||{}):(CS[c.id]?.acc||{});const acs=c.acessorios&&c.acessorios.length?`<div class="in full">${acsHTML(c,acsel,accor)}</div>`:'';
+    const incl=c.tipo==='linux'?`<div class="in full"><div class="incl2"><span class="tag">${T('Incluído','Included')}</span><span class="it">🎒 ${T('Bolsa de armazenamento','Storage pouch')}</span><span class="it">📱 ${T('Película de ecrã','Screen protector')}</span>${c.id.startsWith('r36')?`<span class="it">🕹️ Capsticks</span>`:''}<small>${T('Já vem com a consola, sem custo extra.','Comes with the console at no extra cost.')}</small></div></div>`:'';
+    if(c.tipo==='linux'){D.innerHTML=`${incl}<div class="in"><label for="f_cap">${T('Cartão','Card')}</label><select id="f_cap">${['64','128'].map(k=>`<option value="${k}">${k}GB — ${eur(c.precos[k])}</option>`).join('')}</select></div><div class="in"><label for="f_os">${T('Sistema','System')}</label><select id="f_os">${c.os.map(o=>`<option value="${o}">${esc(osName(o))}</option>`).join('')}</select></div>${cor}${acs}`;
+      set('f_cap',ORDER.consola===c.id&&ORDER.cap?ORDER.cap:(CS[c.id]?.cap||'128'));set('f_os',ORDER.consola===c.id&&ORDER.os?ORDER.os:(CS[c.id]?.os||c.os[0]));if(!c.os.includes(F('f_os').value))F('f_os').value=c.os[0];if(!F('f_cap').value)F('f_cap').value='128'}
+    else{D.innerHTML=`${c.variantes.length>1?`<div class="in"><label for="f_v">${T('Versão','Version')}</label><select id="f_v">${c.variantes.map((v,i)=>`<option value="${i}">${esc(v.n)} — ${eur(v.p)}</option>`).join('')}</select></div>`:''}${cor}
+      <div class="in full"><label>${T('Opção','Option')}</label><div class="optgrid" style="margin-top:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))">${[NONE,...C.opcoes].map(o=>`<label class="opt"><input type="radio" name="f_o" value="${o.id}"><div class="l"><span class="k">${o.id==='0'?'–':o.id}</span><b>${esc(optN(o))}</b><span class="pp">${o.p?'+'+eur(o.p):''}</span></div><span class="muted small">${esc(optT(o))}</span></label>`).join('')}</div></div>${acs}`;
+      set('f_v',ORDER.consola===c.id?ORDER.v:(CS[c.id]?.v||0));const ov=ORDER.consola===c.id&&ORDER.o!=null?ORDER.o:(CS[c.id]?.o||'A');const r=f.querySelector(`input[name=f_o][value="${ov}"]`);if(r)r.checked=true}
+    set('f_cor',ORDER.consola===c.id&&ORDER.cor?ORDER.cor:(CS[c.id]?.cor||''));games();phUpd();collect();shipOpts()};
+  const games=()=>{const c=byId(F('f_c').value);const G=F('f_games');if(!c)return;
+    if(c.tipo==='linux'){const n=F('f_cap').value==='64'?5:10;const ex=ORDER.extras||[];const ll=C.lists[c.lists[F('f_os').value][F('f_cap').value]];const plats=[...new Set(ll.plats.map(p=>p.name))].sort((a,b)=>a.localeCompare(b,'pt'));
+      G.innerHTML=`<p class="muted small">${T('Até','Up to')} <b>${n}</b> ${T('jogos que <b>não</b> estejam na lista desta consola. Deixa em branco os que não quiseres.','games that are <b>not</b> on this console’s list. Leave blank the ones you don’t need.')}<br>${T('Só aparecem as plataformas que esta consola consegue emular (as mesmas do cartão).','Only platforms this console can emulate are shown (the same as on the card).')}</p>${Array.from({length:n},(_,i)=>`<div class="xrow"><span>${i+1}</span><input data-x="${i}" placeholder="${T('Nome do jogo','Game name')}" value="${esc(ex[i]?.n||'')}"><select data-xp="${i}"><option value="">${T('Plataforma…','Platform…')}</option>${plats.map(p=>`<option ${ex[i]?.p===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>`).join('')}<p class="note">${T('Ao escrever aparecem sugestões com o nome completo e correto; mostramos também se o jogo já está no cartão.','As you type you get suggestions with the full, correct name; we also show if the game is already on the card.')}</p>`;gameAssist(G,'.xrow','[data-x]','[data-xp]',()=>{const o=F('f_os'),k=F('f_cap');return o&&k&&c.lists[o.value]?c.lists[o.value][k.value]:null})}
+    else{const o=curOpt();if(!o.escolha){G.innerHTML=`<p class="muted">${o.base?T(`A opção ${o.id} já traz ${nf(o.base)} jogos base escolhidos por nós.`,`Option ${o.id} already includes ${nf(o.base)} base games chosen by us.`):T('Esta opção não inclui jogos.','This option includes no games.')}</p>`;return}
+      if(ORDER.jogosA&&ORDER.jogosA.filter(r=>r&&r.n).length>o.escolha)ORDER.jogosA=ORDER.jogosA.slice(0,o.escolha);
+      G.innerHTML=`<div>${pickerHTML(o,'pedido')}</div>`;bindPicker(G.firstElementChild,o,()=>{})}};
+  const acSel=()=>$$('[data-ac]',f).filter(i=>i.checked).map(i=>i.dataset.ac);
+  ORDER.cart=ORDER.cart||[];
+  const items=()=>[...ORDER.cart,...(ORDER.consola?[itemOf()]:[])];
+  const totW=()=>{const L=items();return L.length?L.reduce((t,it)=>t+itemW(it),0)+EMB():0};
+  const hasA=()=>items().some(it=>!it.ak&&byId(it.consola)?.tipo==='android');
+  const price=()=>items().reduce((t,it)=>t+itemPrice(it),0);
+  const total=()=>{const p=price();const s=typeof shipCost==='function'?shipCost():null;F('totl').textContent=s!=null?T('Total com portes','Total incl. shipping'):T('Total (sem portes)','Total (excl. shipping)');F('tot').textContent=p?eur(p+(s||0)):'—';const its=items();const nl=its.filter(it=>!it.ak&&byId(it.consola)?.tipo==='linux').length;F('f_sinc').innerHTML=(its.length>1?`<b>${its.length} ${T('artigos','items')}</b> · ≈ ${totW()} g · `:'')+(nl?'✓ '+T('Inclui bolsa de armazenamento + película','Includes storage pouch + screen protector')+(its.length>1?` (${nl} Linux)`:''):'')};
+  const renderCart=()=>{const B=F('f_cart');const L=ORDER.cart;F('f_ctit').textContent=L.length?T('Consola','Console')+' '+(L.length+1)+' '+T('(opcional)','(optional)'):T('Consola','Console');
+    B.innerHTML=L.length?`<div class="box cartbox"><h3><i>🛒</i>${T('Já no pedido','Already in the order')}</h3>${L.map((it,i)=>{const r=it.ak?accFind(it.ak):null;const c=r?null:byId(it.consola);const im=r?((r.a.cores&&(r.a.cores.find(k=>k.pt===it.cor)||{}).img)||r.a.img):'';return `<div class="citem">${r?(im?`<img src="${im}" alt="">`:'<i class="acx">🎒</i>'):photo(c,it.cor)}<div><b>${i+1}. ${esc(r?accName(r,LANG):c.name)}</b><span class="muted small">${esc(itemSum(it))}</span></div><b class="cp">${eur(itemPrice(it))}</b><span class="cact">${r?'':`<button type="button" class="btn sm" data-ced="${i}">${T('Editar','Edit')}</button>`}<button type="button" class="btn sm" data-crm="${i}">✕</button></span></div>`}).join('')}<p class="note">${T('Podes continuar a adicionar consolas ou enviar o pedido. A consola de baixo é opcional se já tens consolas no pedido.','You can keep adding consoles or send the order. The console below is optional when the order already has consoles.')}</p></div>`:''};
+  const clearCur=()=>{['consola','cor','cap','os','v','o'].forEach(k=>delete ORDER[k]);ORDER.ac=[];ORDER.acc={};ORDER.extras=[];ORDER.jogosA=[];F('f_c').value=''};
+  const validCur=()=>{let ok=true;for(const id of ['f_c','f_cor']){const e=F(id);if(!e)continue;const good=!!e.value;e.closest('.in').classList.toggle('bad',!good);if(!good){if(ok)e.focus();ok=false}}const c=byId(F('f_c').value);if(c?.tipo==='android'&&!f.querySelector('input[name=f_o]:checked')){ok=false;alert(T('Escolhe uma opção (ou “Só a consola”).','Choose an option (or “Console only”).'))}if(c?.tipo==='android'){const o=curOpt();const k=(ORDER.jogosA||[]).filter(r=>r&&r.n).length;if(o.escolha&&k>o.escolha){ok=false;alert(T(`Esta opção permite até ${o.escolha} jogos — tens ${k}.`,`This option allows up to ${o.escolha} games — you have ${k}.`))}}return ok};
+  F('addMore').onclick=()=>{if(!validCur())return;collect();ORDER.cart.push(itemOf());clearCur();save();renderCart();dyn();F('f_cart').scrollIntoView({behavior:'smooth',block:'start'})};
+  F('f_cart').addEventListener('click',e=>{const ed=e.target.closest('[data-ced]'),rm=e.target.closest('[data-crm]');if(!ed&&!rm)return;
+    if(rm){ORDER.cart.splice(+rm.dataset.crm,1);save();renderCart();shipOpts();total();return}
+    const i=+ed.dataset.ced;if(ORDER.cart[i].ak)return;collect();if(ORDER.consola&&F('f_cor').value)ORDER.cart.push(itemOf());const it=ORDER.cart.splice(i,1)[0];Object.assign(ORDER,{consola:it.consola,cor:it.cor,cap:it.cap,os:it.os,v:it.v,o:it.o,ac:it.ac,acc:it.acc,extras:it.extras,jogosA:it.jogosA});save();F('f_c').value=it.consola;renderCart();dyn();F('f_c').scrollIntoView({behavior:'smooth',block:'center'})});
+  const collect=()=>{const c=byId(F('f_c').value);ORDER.consola=c?.id||'';['nome','tel','mail','mor','cp','cid','dest','env','pag','obs','cor','cap','os','v'].forEach(k=>{const e=F('f_'+k);if(e)ORDER[k]=e.value});
+    const r=f.querySelector('input[name=f_o]:checked');if(r)ORDER.o=r.value;if(c){ORDER.ac=acSel();ORDER.acc=Object.fromEntries($$('[data-acor]',f).map(x=>[x.dataset.acor,x.value]))}
+    if(c?.tipo==='linux')ORDER.extras=$$('[data-x]',f).map(i=>({n:i.value.trim(),p:$(`[data-xp="${i.dataset.x}"]`,f).value}));save();total()};
+  f.addEventListener('input',e=>{if(!e.target.closest('.picker'))collect()});
+  f.addEventListener('change',e=>{if(e.target.closest('.picker'))return;
+    if(e.target.matches('[data-acor]')){const id=e.target.dataset.acor;const cb=f.querySelector(`[data-ac="${id}"]`);if(cb){cb.checked=true;cb.closest('.ac').classList.add('on')}const c=byId(F('f_c').value);const a=c&&(c.acessorios||[]).find(x=>x.id===id);const im=f.querySelector(`[data-aci="${id}"]`);if(a&&im){im.src=acImg(a,e.target.value);im.style.visibility=''}collect();return}
+    if(e.target.name==='r_env'){F('f_env').value=e.target.value;$$('#g_env .rb').forEach(l=>l.classList.toggle('on',l.contains(e.target)));F('f_env').closest('.in').classList.remove('bad');collect();pagOpts();shipUpd();return}
+    if(e.target.name==='r_pag'){const v=e.target.value;F('f_pag').value=v;F('f_pag').closest('.in').classList.remove('bad');if(v==='cobranca'&&F('f_env').value!=='cobranca'){F('f_env').value='cobranca';collect();shipOpts();return}if(v!=='cobranca'&&F('f_env').value==='cobranca'){F('f_env').value='';collect();shipOpts();F('f_pag').value=v;pagOpts();return}$$('#g_pag .rb').forEach(l=>l.classList.toggle('on',l.contains(e.target)));collect();pagOpts();return}if(e.target.id==='f_c'){collect();dyn();const bk=F('obk'),nc=byId(F('f_c').value);if(bk){bk.href=nc?'#c/'+nc.id:'#consolas';bk.textContent='← '+(nc?T('Voltar a','Back to')+' '+nc.name:T('Voltar às consolas','Back to consoles'))}return}collect();if(e.target.id==='f_cap'||e.target.id==='f_os'||e.target.name==='f_o')games();if(e.target.id==='f_v'){const c=byId(F('f_c').value);const cs=coresOf(c,{v:+F('f_v').value});const cur=F('f_cor').value;F('f_cor').innerHTML=`<option value="">${T('Escolhe…','Choose…')}</option>`+cs.map(x=>`<option value="${esc(x)}">${esc(corT(x))}</option>`).join('');F('f_cor').value=cs.includes(cur)?cur:'';collect();phUpd()}if(e.target.matches('[data-ac]')){e.target.closest('.ac').classList.toggle('on',e.target.checked);shipOpts()}if(e.target.id==='f_cor')phUpd();if(e.target.id==='f_dest')shipOpts();if(e.target.id==='f_env')shipUpd()});
+  F('f_cp').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,7);if(v.length>4)v=v.slice(0,4)+'-'+v.slice(4);e.target.value=v});
+  renderCart();dyn();
+  const rules={f_c:v=>!!v,f_cor:v=>!!v,f_nome:v=>v.trim().length>=3,f_tel:v=>v.replace(/\D/g,'').length>=9,f_mail:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),f_mor:v=>v.trim().length>=5,f_cp:v=>/^\d{4}-\d{3}$/.test(v),f_cid:v=>v.trim().length>=2,f_env:v=>!!v,f_pag:v=>!!v};
+  const validate=()=>{let ok=true,first=null;const skip=!F('f_c').value&&ORDER.cart.length;for(const[id,fn]of Object.entries(rules)){if(skip&&(id==='f_c'||id==='f_cor'))continue;const e=F(id);if(!e)continue;const good=fn(e.value);e.closest('.in').classList.toggle('bad',!good);if(!good){ok=false;first=first||e}}
+    const c=byId(F('f_c').value);if(c?.tipo==='android'&&!f.querySelector('input[name=f_o]:checked')){ok=false;alert(T('Escolhe uma opção (ou “Só a consola”).','Choose an option (or “Console only”).'))}
+    if(c?.tipo==='android'){const o=curOpt();const k=(ORDER.jogosA||[]).filter(r=>r&&r.n).length;if(o.escolha&&k>o.escolha){ok=false;alert(T(`Esta opção permite até ${o.escolha} jogos — tens ${k}.`,`This option allows up to ${o.escolha} games — you have ${k}.`))}}
+    if(first)first.focus();return ok};
+  f.addEventListener('focusout',e=>{const fn=rules[e.target.id];if(fn&&e.target.value)e.target.closest('.in').classList.toggle('bad',!fn(e.target.value))});
+  const text=()=>{collect();const its=items();const L=['*Pedido Star Tech*',''];
+    its.forEach((it,k)=>{L.push(...itemLines(it,its.length>1?k+1:0),'')});
+    const sc=shipCost();const ep=portesW(totW(),ISL()?'ilhas':'cont',hasA()).find(x=>x.id===ORDER.env);const envN=ep?ep.pt+' ('+eur(ep.p)+')':(ORDER.env||'');const pagN=(PAG.find(x=>x.id===ORDER.pag)||{}).pt||'';
+    if(its.length>1)L.push('Subtotal ('+its.length+' artigos): '+eur(price()));
+    L.push('Envio: '+envN+' · '+((F('f_dest').selectedOptions[0]||{}).text||'')+' · peso ≈ '+totW()+' g',sc!=null?'*Total com portes: '+eur(price()+sc)+'*':'Portes: a confirmar','Pagamento: '+pagN+(ORDER.env==='cobranca'?' (portes pagos antecipadamente)':''),'');
+    L.push('Nome: '+ORDER.nome,'Telemóvel: '+ORDER.tel,'E-mail: '+ORDER.mail,'Morada: '+ORDER.mor,'Código postal: '+ORDER.cp+' '+ORDER.cid);if(ORDER.obs)L.push('Observações: '+ORDER.obs);return L.join('\n')};
+  const done=m=>{const k=F('okm');k.style.display='block';k.textContent=m};
+  F('sWa').onclick=()=>{if(!validate())return;window.open('https://wa.me/'+C.loja.whatsapp+'?text='+encodeURIComponent(text()),'_blank');done(T('Abrimos o WhatsApp com o teu pedido — só falta carregar em enviar.','We opened WhatsApp with your order — just press send.'))};
+  F('sMail').onclick=()=>{if(!validate())return;location.href='mailto:'+C.loja.email+'?subject='+encodeURIComponent('Pedido Star Tech — '+items().map(it=>it.ak?accName(accFind(it.ak)):byId(it.consola).name).join(', '))+'&body='+encodeURIComponent(text().replace(/\*/g,''));done(T('Abrimos o teu e-mail com o pedido — só falta enviar.','We opened your e-mail app with the order — just send it.'))};
+  F('sCopy').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText(text().replace(/\*/g,''));done(T('Pedido copiado.','Order copied.'))}catch(e){done(text())}};
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h=(location.hash||'#inicio').slice(1);const app=$('#app');
+  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(h.startsWith('c/')||h==='consolas'?'inicio':h)));
+  cmpBar();
+  if(h.startsWith('c/')){const c=byId(h.slice(2));if(!c){location.hash='#inicio';return}document.title=c.name+' · Star Tech';app.innerHTML=consolePage(c);bindConsole(c);shelf(c);scrollTo(0,0);return}
+  if(h==='pedido'){document.title=T('Pedido','Order')+' · Star Tech';app.innerHTML=orderPage();orderInit();scrollTo(0,0);cmpBar();return}
+  if(h==='comparar'){document.title=T('Comparar','Compare')+' · Star Tech';app.innerHTML=comparePage();scrollTo(0,0);cmpBar();return}
+  if(h==='acessorios'){document.title=T('Acessórios','Accessories')+' · Star Tech';app.innerHTML=accPage();scrollTo(0,0);cmpBar();return}
+  if(h==='ajuda'){document.title=T('Escolher consola','Choose a console')+' · Star Tech';app.innerHTML=quizPage();scrollTo(0,0);cmpBar();return}
+  if(h==='shelf')return;
+  document.title=T('Star Tech · Consolas retro prontas a jogar','Star Tech · Ready-to-play retro handhelds');
+  if(!$('#tabBody')){app.innerHTML=home();bindHome()}
+  const t=document.getElementById(h);if(t&&h!=='inicio')t.scrollIntoView();else scrollTo(0,0);
+}
+function bindHome(){$$('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));$('#tabBody').innerHTML=S.tab==='linux'?linuxGrid():androidGrid()});const ss=$('#sortSel');if(ss)ss.onchange=()=>{S.sort=ss.value;$('#tabBody').innerHTML=S.tab==='linux'?linuxGrid():androidGrid()}}
+function bindConsole(c){
+  const cfg=$('#cfg');const st=CS[c.id];
+  const pick=()=>{if(c.tipo!=='android')return;const o=getOpt(st.o);const box=$('#pickA');if(box&&o.escolha){box.innerHTML=pickerHTML(o,'consola');bindPicker(box,o,()=>{ORDER.consola=c.id;ORDER.o=st.o;ORDER.v=st.v;save()})}};
+  cfg.addEventListener('change',e=>{const y=e.target.closest('[data-acor]');if(y){st.acc=st.acc||{};st.acc[y.dataset.acor]=y.value;st.ac=st.ac||[];if(!st.ac.includes(y.dataset.acor))st.ac.push(y.dataset.acor);cfg.innerHTML=c.tipo==='linux'?linuxCfg(c,st):androidCfg(c,st);pick();return}const x=e.target.closest('[data-ac]');if(!x)return;st.ac=$$('[data-ac]',cfg).filter(i=>i.checked).map(i=>i.dataset.ac);cfg.innerHTML=c.tipo==='linux'?linuxCfg(c,st):androidCfg(c,st);pick()});
+  cfg.onclick=e=>{if(e.target.closest('.acs'))return;const b=e.target.closest('[data-cap],[data-os],[data-v],[data-o],[data-order],[data-cor],[data-ship],a[href="#shelf"]');if(!b||b.closest('.picker'))return;
+    if(b.matches('a[href="#shelf"]')){e.preventDefault();$('#shelf').scrollIntoView({behavior:'smooth'});return}
+    if(b.dataset.ship){const[d,m]=b.dataset.ship.split('|');st.ship={d,m};cfg.innerHTML=c.tipo==='linux'?linuxCfg(c,st):androidCfg(c,st);pick();return}
+    if(b.dataset.order){ORDER.cart=ORDER.cart||[];if(ORDER.consola&&ORDER.cor&&ORDER.consola!==c.id)ORDER.cart.push(itemOf());if(ORDER.consola!==c.id){ORDER.extras=[];if(c.tipo==='android')ORDER.jogosA=ORDER.jogosA||[]}ORDER.consola=c.id;ORDER.cor=st.cor;ORDER.ac=st.ac||[];ORDER.acc=st.acc||{};if(st.ship){ORDER.env=st.ship.m;ORDER.dest=st.ship.d==='cont'?'cont':(ORDER.dest==='madeira'?'madeira':'acores');if(st.ship.m==='cobranca')ORDER.pag='cobranca';else if(ORDER.pag==='cobranca')ORDER.pag=''}if(c.tipo==='linux'){ORDER.cap=st.cap;ORDER.os=st.os}else{ORDER.v=st.v;ORDER.o=st.o}save();return}
+    if(b.dataset.cor!=null){st.cor=b.dataset.cor;$$('[data-cor]',cfg).forEach(x=>x.classList.toggle('on',x===b));const im=$('#cph');const src=fotoSrc(c,st.cor);if(im&&src&&im.getAttribute('src')!==src){im.style.opacity=0;setTimeout(()=>{im.src=src;im.onload=()=>im.style.opacity=1},160)}return}
+    if(b.dataset.cap)st.cap=b.dataset.cap;if(b.dataset.os)st.os=b.dataset.os;if(b.dataset.v){st.v=+b.dataset.v;const cs=coresOf(c,st);if(!cs.includes(st.cor)){st.cor=cs[0];const im=$('#cph');const src=fotoSrc(c,st.cor);if(im&&src)im.src=src}}if(b.dataset.o)st.o=b.dataset.o;
+    cfg.innerHTML=c.tipo==='linux'?linuxCfg(c,st):androidCfg(c,st);pick();shelf(c)};
+  pick();
+}
+function setLang(l){LANG=l;try{localStorage.setItem('st_lang',l)}catch(e){}document.documentElement.lang=l==='en'?'en':'pt-PT';$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  const nav={nav1:['Consolas','Consoles'],nav2:['Como funciona','How it works'],nav3:['Pedido','Order'],nav4:['Escolher','Help me choose']};$$('[data-t]').forEach(a=>a.textContent=T(...nav[a.dataset.t]));
+  $('#ftNote').textContent=T('Listas atualizadas a ','Lists updated on ')+new Date(C.atualizado).toLocaleDateString(l==='en'?'en-GB':'pt-PT',{day:'numeric',month:'long',year:'numeric'})+T('. Tamanhos e espaço livre são aproximados.','. Sizes and free space are approximate.');
+  $('#app').innerHTML='';route()}
+fetch('data/catalogo.json').then(r=>r.json()).then(d=>{C=d;
+  $('#waTop').href='https://wa.me/'+C.loja.whatsapp;
+  $('#ftContact').innerHTML=`<a href="https://wa.me/${C.loja.whatsapp}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${C.loja.email}">${C.loja.email}</a> · <a href="${C.loja.instagram}" target="_blank" rel="noopener">Instagram</a>`;
+  $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+  addEventListener('hashchange',route);setLang(LANG)});
+</script>
+</body>
+</html>
