@@ -425,6 +425,7 @@ label.opt input[type=radio]{position:absolute;width:1px;height:1px;opacity:0;mar
 @media(max-width:820px){.hs .slot{top:30%}.hs .lab{font-size:11.5px;top:5%}.hs .hn{font-size:12px}.hs .hn b{font-size:13px}.hs .hsl{gap:6px}}
 .reelc .rph{width:150px;height:120px;display:grid;place-items:center}.reelc .rph img{max-width:100%;max-height:120px;width:auto}
 .reelc .rplay{left:95px}
+.hs .slot{top:18%}@media(max-width:820px){.hs .slot{top:20%}}
 </style>
 </head>
 <body>
@@ -487,7 +488,7 @@ function home(){
       <div class="acts"><a class="btn gold" href="#consolas">${T('Ver consolas e preços','See consoles & prices')}</a><a class="btn" href="#ajuda">✨ ${T('Ajuda-me a escolher','Help me choose')}</a></div>
       <div class="figs"><div><b>${L.length+A.length}</b><span>${T('modelos','models')}</span></div><div><b>${T('Desde','From')} ${eur(Math.min(...L.filter(c=>!c.brevemente).map(c=>c.precos['64'])))}</b><span>${T('Consolas Retro','Retro handhelds')}</span></div><div><b>Kioxia · Samsung Evo Plus</b><span>${T('Cartões MicroSD','MicroSD cards')}</span></div></div>
     </div>
-    <div class="stage hs" id="heroStage"><div class="side l"><span class="lab"><b>Linux</b>${T('liga e joga','switch on and play')} · ${T('desde','from')} ${eur(Math.min(...L.filter(c=>!c.brevemente).map(c=>c.precos['64'])))}</span><div class="slot" data-hs="linux"></div></div><div class="side r"><span class="lab"><b>Android</b>${T('mais potente','more powerful')} · ${T('desde','from')} ${eur(Math.min(...A.filter(c=>!c.brevemente).map(c=>Math.min(...c.variantes.map(v=>v.p)))))}</span><div class="slot" data-hs="android"></div></div><div class="div"></div></div></div>
+    <div class="stage hs" id="heroStage"><div class="side l"><span class="lab"><b>Linux</b></span><div class="slot" data-hs="linux"></div></div><div class="side r"><span class="lab"><b>Android</b></span><div class="slot" data-hs="android"></div></div><div class="div"></div></div></div>
   </section>
   <section class="band" id="consolas">
     <div class="eyebrow">${T('Montra','Shop window')}</div><h2>${T('Escolhe a tua consola','Choose your console')}</h2>
@@ -509,7 +510,8 @@ function home(){
 }
 // montra animada da página inicial: um lado de cada vez troca para outra consola ao acaso
 const HS={t:null,last:{}};
-function hsCard(c){return `<a class="hsl" href="#c/${c.id}"><img src="img/hero/${c.id}.webp" alt="${esc(c.name)}" data-fb="${fotoSrc(c,(c.cores||[])[0])||Object.values(c.fotos_cor||{}).map(f=>'img/c/'+f)[0]||''}"><span class="hn"><b>${esc(c.name)}</b>${T('desde','from')} ${eur(c.tipo==='linux'?c.precos['64']:Math.min(...c.variantes.map(v=>v.p)))}</span></a>`}
+function hsCard(c){const fc=c.fotos_cor||{};let cs=(c.cores||[]).filter(x=>fc[x]);const ok=cs.filter(x=>corOk(c,x));if(ok.length)cs=ok;const f=cs.length?fc[cs[Math.floor(Math.random()*cs.length)]]:Object.values(fc)[0];
+  return `<a class="hsl" href="#c/${c.id}"><img src="img/hero/${f}" alt="${esc(c.name)}" data-fb="img/c/${f}"><span class="hn"><b>${esc(c.name)}</b>${T('desde','from')} ${eur(c.tipo==='linux'?c.precos['64']:Math.min(...c.variantes.map(v=>v.p)))}</span></a>`}
 function hsNext(side){const slot=document.querySelector(`[data-hs="${side}"]`);if(!slot)return false;if(slot.querySelector('.hsl.in'))return true;const extra=[...slot.querySelectorAll('.hsl:not(.out)')];extra.slice(0,-1).forEach(e=>e.remove());const L=C[side].filter(c=>!c.brevemente&&c.id!==HS.last[side]);const c=L[Math.floor(Math.random()*L.length)];HS.last[side]=c.id;
   slot.insertAdjacentHTML('beforeend',hsCard(c));const nw=slot.lastElementChild;nw.classList.add('in');
   const im=nw.querySelector('img');let done=false;const go=()=>{if(done)return;done=true;void nw.offsetWidth;nw.classList.remove('in');
