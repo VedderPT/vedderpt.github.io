@@ -508,10 +508,11 @@ function home(){
 }
 // montra animada da página inicial: um lado de cada vez troca para outra consola ao acaso
 const HS={t:null,last:{}};
-function hsCard(c){return `<a class="hsl" href="#c/${c.id}"><img src="img/hero/${c.id}.webp" alt="${esc(c.name)}" onerror="this.onerror=null;this.src='${fotoSrc(c,(c.cores||[])[0])||''}'"><span class="hn"><b>${esc(c.name)}</b>${T('desde','from')} ${eur(c.tipo==='linux'?c.precos['64']:Math.min(...c.variantes.map(v=>v.p)))}</span></a>`}
+function hsCard(c){return `<a class="hsl" href="#c/${c.id}"><img src="img/hero/${c.id}.webp" alt="${esc(c.name)}" data-fb="${fotoSrc(c,(c.cores||[])[0])||Object.values(c.fotos_cor||{}).map(f=>'img/c/'+f)[0]||''}"><span class="hn"><b>${esc(c.name)}</b>${T('desde','from')} ${eur(c.tipo==='linux'?c.precos['64']:Math.min(...c.variantes.map(v=>v.p)))}</span></a>`}
 function hsNext(side){const slot=document.querySelector(`[data-hs="${side}"]`);if(!slot)return false;const L=C[side].filter(c=>!c.brevemente&&c.id!==HS.last[side]);const c=L[Math.floor(Math.random()*L.length)];HS.last[side]=c.id;
   const old=slot.querySelector('.hsl:not(.out)');slot.insertAdjacentHTML('beforeend',hsCard(c));const nw=slot.lastElementChild;nw.classList.add('in');
-  const im=nw.querySelector('img');const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('in');if(old){old.classList.add('out');setTimeout(()=>old.remove(),900)}}));if(im.complete)go();else{im.onload=go;im.onerror=go}
+  const im=nw.querySelector('img');let done=false;const go=()=>{if(done)return;done=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('in');if(old){old.classList.add('out');setTimeout(()=>old.remove(),900)}}))};
+  im.onload=go;im.onerror=()=>{const f=im.dataset.fb;if(f&&!im.src.endsWith(f)){im.src=f}else go()};if(im.complete&&im.naturalWidth)go();setTimeout(go,1500)
   return true}
 function heroStart(){clearInterval(HS.t);if(!hsNext('linux'))return;hsNext('android');let side='linux';
   HS.t=setInterval(()=>{if(document.hidden)return;if(!hsNext(side)){clearInterval(HS.t);return}side=side==='linux'?'android':'linux'},2800)}
