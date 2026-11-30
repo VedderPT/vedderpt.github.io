@@ -368,6 +368,35 @@ label.opt input[type=radio]{position:absolute;width:1px;height:1px;opacity:0;mar
 .gsug b{display:block;font-weight:600;font-size:14px;line-height:1.25}.gsug small{color:var(--mute);font-size:12px}
 .gsug small.in{color:#9fe0b0}
 .gsug button>span:last-child{text-align:left;flex:1;min-width:0}.gsug button{justify-content:flex-start}
+/* quiz v2 */
+.qo b{display:block;font-weight:600}.qo small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.qr .qlab{position:absolute;top:12px;left:12px;background:var(--gold,#C9A24F);color:#16120a;font-weight:700;border:0}
+.qem{font-size:13.5px;color:var(--gold2,#E6C57A);margin:0;line-height:1.4}
+.qmore{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:10px}
+.qmore a{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;background:var(--card)}
+.qmore a .ph,.qmore a img{width:54px;height:44px;object-fit:contain;flex:none}.qmore b{display:block;font-size:14px}.qmore small{color:var(--mute)}
+/* feedbacks v2 */
+.fbq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:18px 0 22px}
+.fbq figure{margin:0;padding:20px 20px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(201,162,79,.12),rgba(255,255,255,.02));border:1px solid rgba(201,162,79,.25);position:relative}
+.fbq figure:before{content:"“";position:absolute;top:-6px;left:14px;font:700 64px/1 Georgia,serif;color:rgba(201,162,79,.35)}
+.fbq blockquote{margin:14px 0 10px;font-size:16px;line-height:1.5}
+.fbq figcaption{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2,#E6C57A)}
+.fbm{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.fbt{display:flex;gap:16px;width:max-content;animation:fbscroll 70s linear infinite;padding:6px 0}
+.fbm:hover .fbt{animation-play-state:paused}
+@keyframes fbscroll{to{transform:translateX(calc(-50% - 8px))}}
+.fbm .fbi{flex:0 0 150px;border:6px solid #1c1a1f;border-radius:22px;box-shadow:0 10px 24px #0007;background:#fff;padding:0;overflow:hidden;cursor:zoom-in;transition:transform .2s}
+.fbm .fbi:hover{transform:translateY(-4px)}
+.fbm .fbi img{display:block;width:100%;height:250px;object-fit:cover;object-position:top}
+@media (prefers-reduced-motion:reduce){.fbt{animation:none}.fbm{overflow-x:auto}}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;cursor:pointer}
+.lbn.l{left:16px}.lbn.r{right:16px}.lbc{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#ddd;font-size:13px}
+.xdet{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg2)}
+.xdet>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xdet>summary::-webkit-details-marker{display:none}
+.xdet>summary:before{content:"＋";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(201,162,79,.18);color:var(--gold2,#E6C57A);font-weight:700}
+.xdet[open]>summary:before{content:"−"}.xdet[open]>summary{margin-bottom:8px}
+.qr .chips{display:flex;flex-wrap:wrap;gap:6px}.qr .chips .pill{position:static}.qr .qlab{z-index:2}
 </style>
 </head>
 <body>
@@ -435,15 +464,17 @@ function home(){
   <section class="why">
     <div><b>${T('Listas limpas','Clean game lists')}</b><p>${T('As nossas listas têm menos jogos do que os cartões “originais” chineses porque não estão cheias de jogos duplicados nem de versões chinesas e japonesas repetidas. Cada jogo aparece uma vez, na melhor versão.','Our lists have fewer games than the “original” Chinese cards because they are not padded with duplicates or repeated Chinese and Japanese versions. Each game appears once, in its best version.')}</p></div>
     <div><b>${T('MicroSD de qualidade','Quality microSD')}</b><p>${T('Não usamos os cartões originais de fraca qualidade que vêm com as consolas: Kioxia nos modelos Linux e Samsung Evo Plus nos modelos Android.','We don’t use the low-quality cards that ship with the consoles: Kioxia on Linux models and Samsung Evo Plus on Android models.')}</p></div>
-    <div><b>${T('Tudo à vista','Everything upfront')}</b><p>${T('Vês todos os jogos com capa, o tamanho de cada um, o espaço ocupado pelo sistema e o espaço que fica livre antes de pedires.','See every game with its box art and size, how much space the system takes and how much stays free, before you order.')}</p></div>
+    <div><b>${T('Sabes o que levas','No surprises')}</b><p>${T('Antes de comprar, consultas a lista completa de jogos de cada consola, com capas e descrições. O que vês no site é exatamente o que recebes no cartão.','Before you buy, browse the full game list for each console, with box art and descriptions. What you see on the site is exactly what you get on the card.')}</p></div>
   </section>
-  <section class="band fbk" id="feedback"><div class="eyebrow">${T('Clientes','Customers')}</div><h2>${T('O que dizem de nós','What customers say')}</h2><p class="muted">${T('Mensagens reais de clientes (nomes e dados pessoais escondidos). Mais no destaque “Feedback” do nosso Instagram.','Real messages from customers (names and personal data hidden). More in the “Feedback” highlight on our Instagram.')}</p>
-    <div class="fbs"><button type="button" class="fbi" data-fb="fb/fb09.webp"><img src="fb/fb09.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb17.webp"><img src="fb/fb17.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb20.webp"><img src="fb/fb20.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb21.webp"><img src="fb/fb21.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb22.webp"><img src="fb/fb22.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb23.webp"><img src="fb/fb23.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb24.webp"><img src="fb/fb24.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb25.webp"><img src="fb/fb25.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb26.webp"><img src="fb/fb26.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb27.webp"><img src="fb/fb27.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb28.webp"><img src="fb/fb28.webp" alt="Feedback de cliente" loading="lazy"></button><button type="button" class="fbi" data-fb="fb/fb29.webp"><img src="fb/fb29.webp" alt="Feedback de cliente" loading="lazy"></button></div></section>
+  <section class="band fbk" id="feedback"><div class="eyebrow">${T('Clientes','Customers')}</div><h2>${T('Quem já comprou','From our customers')}</h2>
+    <div class="fbq">${FBQ.map(q=>`<figure><blockquote>${T(q[0],q[1])}</blockquote><figcaption>${q[2]}</figcaption></figure>`).join('')}</div>
+    <div class="fbm" aria-label="${T('Mensagens de clientes','Customer messages')}"><div class="fbt">${[...FBS,...FBS].map((f,i)=>`<button type="button" class="fbi" data-fbi="${i%FBS.length}" ${i>=FBS.length?'aria-hidden="true" tabindex="-1"':''}><img src="fb/${f}.webp" alt="${T('Mensagem de cliente','Customer message')}" loading="lazy"></button>`).join('')}</div></div>
+    <p class="muted small" style="text-align:center;margin-top:10px">${T('Mensagens reais, com nomes e dados pessoais escondidos. Toca para ver em grande · mais no destaque “Feedback” do Instagram.','Real messages with names and personal data hidden. Tap to enlarge · more in the “Feedback” highlight on Instagram.')}</p></section>
   ${howHTML()}
   <section class="band" id="consolas">
     <div class="eyebrow">${T('Montra','Shop window')}</div><h2>${T('Escolhe a tua consola','Choose your console')}</h2>
     <div class="tabs" role="tablist"><button role="tab" data-tab="linux" class="${S.tab==='linux'?'on':''}">Linux</button><button role="tab" data-tab="android" class="${S.tab==='android'?'on':''}">Android</button></div>
-    <div class="tools"><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#ajuda">✨ ${T('Não sabes qual escolher? Responde a 5 perguntas','Not sure? Answer 5 questions')}</a><a class="btn sm" href="#acessorios">🎒 ${T('Acessórios','Accessories')}</a></span><label class="sortl">${T('Ordenar','Sort')} <select id="sortSel">${[['rec',T('Recomendadas','Recommended')],['pa',T('Preço: mais baixo','Price: low to high')],['pd',T('Preço: mais alto','Price: high to low')],['ec',T('Ecrã maior','Biggest screen')],['po',T('Mais potente','Most powerful')]].map(([k,t])=>`<option value="${k}" ${S.sort===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="tools"><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#ajuda">✨ ${T('Ajuda-me a escolher: 4 perguntas','Help me choose: 4 questions')}</a><a class="btn sm" href="#acessorios">🎒 ${T('Acessórios','Accessories')}</a></span><label class="sortl">${T('Ordenar','Sort')} <select id="sortSel">${[['pa',T('Preço: mais baixo','Price: low to high')],['pd',T('Preço: mais alto','Price: high to low')],['ec',T('Ecrã: maior','Screen: largest')],['em',T('Ecrã: mais pequeno','Screen: smallest')]].map(([k,t])=>`<option value="${k}" ${(S.sort||'pa')===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div id="tabBody">${S.tab==='linux'?linuxGrid():androidGrid()}</div>
   </section></div>`;
 }
@@ -468,7 +499,8 @@ function howHTML(){return `<section class="band" id="como" style="padding-top:30
 function jogosTxt(c){if(c.brevemente)return T('Lista de jogos em preparação','Game list in preparation');const ns=c.os.flatMap(o=>['64','128'].map(k=>C.lists[c.lists[o][k]]?.n||0));return T('Até ','Up to ')+nf(Math.max(...ns))+T(' jogos',' games')}
 const readyP=c=>c.tipo==='linux'?c.precos['64']:minA(c)+70;
 const baseP=c=>c.tipo==='linux'?c.precos['64']:minA(c);
-function sorted(L){const k=S.sort||'rec';const a=[...L];if(k==='pa')a.sort((x,y)=>baseP(x)-baseP(y));if(k==='pd')a.sort((x,y)=>baseP(y)-baseP(x));if(k==='ec')a.sort((x,y)=>y.pol-x.pol);if(k==='po')a.sort((x,y)=>y.nivel-x.nivel||baseP(x)-baseP(y));return a}
+function sorted(L){const k=S.sort||'pa';const a=[...L];if(k==='pa')a.sort((x,y)=>baseP(x)-baseP(y)||x.pol-y.pol);if(k==='pd')a.sort((x,y)=>baseP(y)-baseP(x));if(k==='ec')a.sort((x,y)=>y.pol-x.pol||baseP(x)-baseP(y));if(k==='em')a.sort((x,y)=>x.pol-y.pol||baseP(x)-baseP(y));return a}
+const polT=c=>String(c.pol).replace('.',',')+'"';
 const ETQ={mais:['Mais vendida','Best seller'],nova:['Novidade','New'],preco:['Melhor preço','Best price']};
 function badge(c,L){let e=c.etiqueta;const live=L.filter(x=>!x.brevemente);if(!e&&baseP(c)===Math.min(...live.map(baseP)))e='preco';return e&&ETQ[e]?`<span class="pill tag-${e}">${T(...ETQ[e])}</span>`:''}
 let CMP=(()=>{try{return JSON.parse(localStorage.getItem('st_cmp')||'[]')}catch(e){return []}})();
@@ -485,18 +517,24 @@ function accPage(){
   const rows=[];[...C.linux,...C.android].forEach(c=>acsOk(c).forEach(a=>{if(c.tipo==='linux'&&a.id==='bolsa')return;rows.push({k:c.id+'|'+a.id,a,c})}));(C.avulsos||[]).filter(a=>accOn(a,'avulso|'+a.id)).forEach(a=>rows.push({k:'avulso|'+a.id,a,c:null}));
   const groups=[[T('Bolsas avulsas','Spare storage cases'),rows.filter(r=>!r.c)],[T('Bolsas de armazenamento','Storage cases'),rows.filter(r=>r.c&&r.a.id==='bolsa')],[T('Capas, grips e outros','Covers, grips and more'),rows.filter(r=>r.c&&r.a.id!=='bolsa')]];
   return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><div class="eyebrow">${T('Loja','Shop')}</div><h2>${T('Acessórios','Accessories')}</h2><p class="muted">${T('Podes comprar só o acessório, ou juntá-lo a uma consola no mesmo pedido. Os portes são calculados pelo peso total.','Buy the accessory on its own, or add it to a console in the same order. Shipping is based on total weight.')}</p>
-  ${groups.filter(g=>g[1].length).map(([t,L])=>`<h3 style="margin-top:26px">${t}</h3><div class="accg">${L.map(r=>{const cor=acCor(r.a,{},r.k);const im=r.a.cores&&r.a.cores.length?acImg(r.a,cor):r.a.img;return `<div class="acard" data-ak="${r.k}">${im?`<img src="${im}" alt="" data-aimg loading="lazy">`:`<i class="acx">🎒</i>`}<b>${esc(T(r.a.pt,r.a.en))}</b><span class="muted small">${r.c?esc(r.c.name):T('Consola já não à venda — até acabar o stock','Console no longer sold — while stocks last')}</span><span class="pp">${eur(r.a.p)} ${(()=>{const k=r.a.cores&&r.a.cores.length?(coresOk(r.a).find(k=>k.pt===cor)||{}):r.a;return pouco(k.stock,k.aviso)})()}</span>${r.a.cores&&r.a.cores.length?`<select data-acol>${coresOk(r.a,r.k).map(k=>`<option value="${esc(k.pt)}">${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}<button type="button" class="btn gold sm" data-aadd>${T('Adicionar ao pedido','Add to order')}</button></div>`}).join('')}</div>`).join('')}
+  ${groups.filter(g=>g[1].length).map(([t,L])=>`<h3 style="margin-top:26px">${t}</h3><div class="accg">${L.map(r=>{const cor=acCor(r.a,{},r.k);const im=r.a.cores&&r.a.cores.length?acImg(r.a,cor):r.a.img;return `<div class="acard" data-ak="${r.k}">${im?`<img src="${im}" alt="" data-aimg loading="lazy">`:`<i class="acx">🎒</i>`}<b>${esc(T(r.a.pt,r.a.en))}</b>${r.c?`<span class="muted small">${esc(r.c.name)}</span>`:''}<span class="pp">${eur(r.a.p)} ${(()=>{const k=r.a.cores&&r.a.cores.length?(coresOk(r.a).find(k=>k.pt===cor)||{}):r.a;return pouco(k.stock,k.aviso)})()}</span>${r.a.cores&&r.a.cores.length?`<select data-acol>${coresOk(r.a,r.k).map(k=>`<option value="${esc(k.pt)}">${esc(T(k.pt,k.en))}</option>`).join('')}</select>`:''}<button type="button" class="btn gold sm" data-aadd>${T('Adicionar ao pedido','Add to order')}</button></div>`}).join('')}</div>`).join('')}
   <p class="note" id="accmsg"></p></section></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(b){const o=document.createElement('div');o.className='lbx';o.innerHTML=`<img src="${b.dataset.fb}" alt="">`;o.onclick=()=>o.remove();document.body.appendChild(o);return}});
+const FBS=['fb31', 'fb30', 'fb32', 'fb09', 'fb17', 'fb20', 'fb21', 'fb22', 'fb23', 'fb24', 'fb25', 'fb26', 'fb27', 'fb28', 'fb29'];
+const FBQ=[['“Recebi a consola e veio tudo impecável. Muito obrigado pela rapidez e pela qualidade do serviço.”','“The console arrived in perfect condition. Thank you for the speed and quality of service.”','Instagram'],
+ ['“Recebi agora a encomenda. Está tudo perfeito, excelente serviço!”','“Just got the order. Everything is perfect, excellent service!”','Instagram'],
+ ['“Está impecável. Muito obrigado pela sua seriedade e disponibilidade.”','“It is flawless. Thank you for your honesty and availability.”','WhatsApp']];
+function fbOpen(i){let o=document.querySelector('.lbx');if(!o){o=document.createElement('div');o.className='lbx';document.body.appendChild(o);o.addEventListener('click',e=>{const n=e.target.closest('[data-fbn]');if(n){e.stopPropagation();fbOpen((+o.dataset.i+ +n.dataset.fbn+FBS.length)%FBS.length);return}o.remove()})}
+  o.dataset.i=i;o.innerHTML=`<button type="button" class="lbn l" data-fbn="-1" aria-label="Anterior">‹</button><img src="fb/${FBS[i]}.webp" alt=""><button type="button" class="lbn r" data-fbn="1" aria-label="Seguinte">›</button><span class="lbc">${i+1} / ${FBS.length}</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fbi]');if(b)fbOpen(+b.dataset.fbi)});
+document.addEventListener('keydown',e=>{const o=document.querySelector('.lbx');if(!o)return;if(e.key==='Escape')o.remove();if(e.key==='ArrowRight')fbOpen((+o.dataset.i+1)%FBS.length);if(e.key==='ArrowLeft')fbOpen((+o.dataset.i-1+FBS.length)%FBS.length)});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-acol]');if(!s)return;const card=s.closest('[data-ak]');const r=accFind(card.dataset.ak);const im=card.querySelector('[data-aimg]');if(im)im.src=acImg(r.a,s.value)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aadd]');if(!b)return;const card=b.closest('[data-ak]');const s=card.querySelector('[data-acol]');ORDER.cart=ORDER.cart||[];const ex=ORDER.cart.find(x=>x.ak===card.dataset.ak&&(x.cor||'')===(s?s.value:''));if(ex)ex.qt=(ex.qt||1)+1;else ORDER.cart.push({ak:card.dataset.ak,cor:s?s.value:'',qt:1});save();b.textContent='✓ '+T('Adicionado','Added');const m=$('#accmsg');if(m)m.innerHTML=`${ORDER.cart.length} ${T('artigo(s) no pedido','item(s) in the order')} · <a href="#pedido">${T('Ir para o pedido','Go to the order')} →</a>`;setTimeout(()=>{b.textContent=T('Adicionar ao pedido','Add to order')},1600)});
 // ===== Guia rápido (ideia 10) =====
 const GU={
  cuid:[
-  ['🔌','Carrega antes da primeira utilização (2–3 horas). Usa um carregador normal de 5 V / 2 A; nas consolas Linux evita carregadores rápidos.','Charge before first use (2–3 hours). Use a regular 5 V / 2 A charger; avoid fast chargers on Linux consoles.'],
-  ['🚪','Sai sempre dos jogos pelo menu (atalho “sair”) e só depois desliga a consola pelo menu do sistema. O progresso só fica gravado quando sais bem.','Always quit games from the menu (the “exit” shortcut) and only then shut down from the system menu. Progress is only saved when you exit properly.'],
-  ['⛔','Não desligues com o botão a meio de um jogo e nunca tires o cartão com a consola ligada: pode estragar o cartão e perder jogos e gravações.','Do not hold the power button mid-game and never remove the card while the console is on: it can corrupt the card and lose games and saves.'],
-  ['🔄','Não faças reset de fábrica nem atualizações do sistema ou dos emuladores sem falar connosco: a configuração feita por nós perde-se.','Do not factory reset or update the system or emulators without talking to us first: our setup would be lost.'],
+  ['⛔','Nunca desligues a consola com o botão reset nem a meio de um jogo, e nunca tires o cartão com a consola ligada: pode estragar o cartão e perder jogos e gravações.','Never turn the console off with the reset button or mid-game, and never remove the card while it is on: it can corrupt the card and lose games and saves.'],
+  ['🔌','Usa um carregador normal de 5 V / 2 A; nas consolas Linux evita carregadores rápidos.','Use a regular 5 V / 2 A charger; avoid fast chargers on Linux consoles.'],
+  ['🚪','Sai sempre dos jogos pelo menu (atalho “sair”) e só depois desliga a consola pelo menu do sistema.','Always quit games from the menu (the “exit” shortcut) and only then shut down from the system menu.'],
   ['💾','Faz uma cópia do cartão no PC logo no início (vê abaixo como). Se o cartão avariar, recuperas tudo em minutos.','Make a copy of the card on your PC right away (see below). If the card fails you get everything back in minutes.'],
   ['⚠️','Consolas Linux: se o Windows pedir para “formatar” o cartão quando o ligas ao PC, carrega em Cancelar. É normal: há partições que o Windows não lê.','Linux consoles: if Windows asks to “format” the card when you plug it in, press Cancel. That is normal: some partitions are not readable by Windows.'],
  ],
@@ -559,14 +597,14 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='trk')return;e.pre
 function comparePage(){const L=CMP.map(byId).filter(Boolean);
   if(L.length<2)return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band"><h2>${T('Comparar consolas','Compare consoles')}</h2><p class="muted">${T('Escolhe 2 ou 3 consolas na montra com o botão “+ Comparar”.','Pick 2 or 3 consoles in the shop window with the “+ Compare” button.')}</p><a class="btn gold" href="#consolas">${T('Ir para a montra','Go to the shop window')}</a></section></div>`;
   const best=(f,hi=true)=>{const v=L.map(f);const m=hi?Math.max(...v):Math.min(...v);return c=>f(c)===m&&v.filter(x=>x===m).length<v.length};
-  const bP=best(readyP,false),bE=best(c=>c.pol),bN=best(c=>c.nivel);
+  const bP=best(readyP,false),bE=best(c=>c.pol),bN=best(c=>c.pot||c.nivel);
   const rows=[
    [T('Preço pronta a jogar','Ready-to-play price'),c=>`<b class="${bP(c)?'win':''}">${T('desde','from')} ${eur(readyP(c))}</b><small class="muted">${c.tipo==='linux'?T('64GB com jogos','64GB with games'):T('consola + opção A (128GB, 3900 jogos)','console + option A (128GB, 3900 games)')}</small>`],
    [T('Sistema','System'),c=>c.tipo==='linux'?'Linux · '+c.os.map(osName).join(' / '):'Android'],
    [T('Formato','Form factor'),c=>T(...FMT[c.formato])],
    [T('Ecrã','Screen'),c=>`<span class="${bE(c)?'win':''}">${esc(spec(c,'Ecrã'))}</span>`],
    [T('Resolução','Resolution'),c=>esc(spec(c,'Resolução'))],
-   [T('Emula até','Emulates up to'),c=>`<span class="${bN(c)?'win':''}">${esc(T(...NIV[c.nivel]))}</span>`],
+   [T('Emula bem','Runs well'),c=>`<span class="${bN(c)?'win':''}">${esc(T(...(c.emula||['',''])))}</span>`],
    [T('Processador','Chipset'),c=>esc(spec(c,'Processador'))],
    ['RAM',c=>esc(spec(c,'RAM'))],
    [T('Bateria','Battery'),c=>esc(spec(c,'Bateria'))],
@@ -579,41 +617,58 @@ function comparePage(){const L=CMP.map(byId).filter(Boolean);
   ${rows.map(([k,f])=>`<div class="cr"><div class="ck">${k}</div>${L.map(c=>`<div>${f(c)}</div>`).join('')}</div>`).join('')}
   <div class="cr"><div></div>${L.map(c=>`<div><a class="btn gold sm" href="#c/${c.id}">${T('Ver e pedir','View & order')}</a></div>`).join('')}</div></div>
   <p class="note">${T('Em dourado: o melhor de cada linha. * desempenho parcial, depende do jogo.','In gold: the best in each row. * partial performance, depends on the game.')}</p></section></div>`}
-/* ---------- assistente "Qual é a consola certa para mim?" ---------- */
-const QZ=()=>[
- {k:'jogos',q:T('Que jogos queres jogar?','What do you want to play?'),o:[['1',T('Clássicos: NES, SNES, Mega Drive, Game Boy, GBA, arcadas','Classics: NES, SNES, Mega Drive, Game Boy, GBA, arcade')],['2',T('Até PlayStation 1 e Nintendo 64','Up to PlayStation 1 and Nintendo 64')],['3',T('Também PSP, Nintendo DS e Dreamcast','Also PSP, Nintendo DS and Dreamcast')],['5',T('Também PS2, GameCube, Wii, 3DS (e algum Switch)','Also PS2, GameCube, Wii, 3DS (and some Switch)')]]},
- {k:'orc',q:T('Quanto queres gastar, já com jogos?','What is your budget, games included?'),o:[['100',T('Até 100 €','Up to €100')],['200',T('Até 200 €','Up to €200')],['350',T('Até 350 €','Up to €350')],['9999',T('Mais de 350 €','Over €350')]]},
- {k:'fmt',q:T('Que formato preferes?','Which form factor do you prefer?'),o:[['vertical',T('Vertical, tipo Game Boy','Vertical, Game Boy style')],['horizontal',T('Horizontal, tipo PSP / Switch','Horizontal, PSP / Switch style')],['concha',T('Concha que fecha (tipo GBA SP / DS)','Clamshell that folds (GBA SP / DS style)')],['duplo',T('Dois ecrãs (para DS e 3DS)','Two screens (for DS and 3DS)')],['any',T('Tanto faz','Don’t mind')]]},
- {k:'tam',q:T('Tamanho do ecrã?','Screen size?'),o:[['s',T('Pequeno, cabe no bolso (até 4")','Small, pocketable (up to 4")')],['m',T('Médio (4" a 5")','Medium (4" to 5")')],['l',T('Grande (mais de 5")','Large (over 5")')],['any',T('Tanto faz','Don’t mind')]]},
- {k:'sis',q:T('Simples ou mais completa?','Simple or more complete?'),o:[['linux',T('Simples: liga e joga, preço fechado com jogos (Linux)','Simple: switch on and play, fixed price with games (Linux)')],['android',T('Mais completa: mais potente, apps e streaming (Android)','More complete: more powerful, apps and streaming (Android)')],['any',T('Não sei / tanto faz','Not sure / don’t mind')]]},
-];
+/* ---------- assistente "Ajuda-me a escolher" (5 níveis + Pokémon) ---------- */
+const TIERS=[
+ ['1',T('Clássicos até PlayStation 1','Classics up to PlayStation 1'),T('NES, SNES, Mega Drive, Game Boy, GBA, arcadas e PS1','NES, SNES, Mega Drive, Game Boy, GBA, arcade and PS1')],
+ ['2',T('+ bastante N64, Nintendo DS, Dreamcast e PSP','+ plenty of N64, Nintendo DS, Dreamcast and PSP'),T('Tudo o anterior e estas a correr bem','All of the above plus these running well')],
+ ['3',T('+ PS2, Wii, GameCube, 3DS e Saturn','+ PS2, Wii, GameCube, 3DS and Saturn'),T('Uma quantidade razoável destes jogos','A decent share of these games')],
+ ['4',T('Tudo com boa qualidade + algum Switch, Vita ou Wii U','Everything in good quality + some Switch, Vita or Wii U'),T('PS2, GameCube e 3DS bem, e alguns jogos mais recentes','PS2, GameCube and 3DS well, plus some newer games')],
+ ['5',T('Tudo + bastante Switch','Everything + plenty of Switch'),T('As mais potentes que temos','The most powerful we have')]];
+const PK=[
+ ['1',T('Game Boy, Color e Advance','Game Boy, Color and Advance'),T('Red/Blue, Gold/Silver, Ruby/Sapphire, Emerald, FireRed…','Red/Blue, Gold/Silver, Ruby/Sapphire, Emerald, FireRed…')],
+ ['1d',T('+ Nintendo DS','+ Nintendo DS'),T('Diamond/Pearl, Platinum, HeartGold/SoulSilver, Black/White…','Diamond/Pearl, Platinum, HeartGold/SoulSilver, Black/White…')],
+ ['3',T('+ Nintendo 3DS','+ Nintendo 3DS'),T('X/Y, Omega Ruby/Alpha Sapphire, Sun/Moon, Ultra…','X/Y, Omega Ruby/Alpha Sapphire, Sun/Moon, Ultra…')],
+ ['5',T('+ Nintendo Switch','+ Nintendo Switch'),T("Let's Go, Sword/Shield, Legends Arceus, Scarlet/Violet…","Let's Go, Sword/Shield, Legends Arceus, Scarlet/Violet…")]];
+const QZ=()=>{const Q=[{k:'obj',q:T('O que procuras?','What are you looking for?'),o:[['geral',T('Jogar retro em geral','Retro gaming in general'),T('Escolhes até que consolas queres jogar','Pick up to which consoles you want to play')],['poke',T('Jogar Pokémon','Play Pokémon'),T('Dizes que jogos de Pokémon queres e nós tratamos do resto','Tell us which Pokémon games and we do the rest')]]}];
+  Q.push(QA.obj==='poke'?{k:'pk',q:T('Que jogos de Pokémon queres jogar?','Which Pokémon games do you want to play?'),o:PK}:{k:'niv',q:T('Até que consolas queres jogar?','Up to which consoles do you want to play?'),o:TIERS});
+  Q.push({k:'fmt',q:T('Que formato preferes?','Which form factor do you prefer?'),o:[['vertical',T('Vertical, tipo Game Boy','Vertical, Game Boy style'),''],['horizontal',T('Horizontal, tipo PSP / Switch','Horizontal, PSP / Switch style'),''],['concha',T('Concha que fecha','Clamshell that folds'),T('Tipo GBA SP','GBA SP style')],['duplo',T('Dois ecrãs','Two screens'),T('Ideal para Nintendo DS e 3DS','Ideal for Nintendo DS and 3DS')],['any',T('Tanto faz','Don’t mind'),'']]});
+  Q.push({k:'tam',q:T('Tamanho do ecrã?','Screen size?'),o:[['s',T('Pequeno, cabe no bolso','Small, pocketable'),T('até 4"','up to 4"')],['m',T('Médio','Medium'),T('4" a 5"','4" to 5"')],['l',T('Grande','Large'),T('mais de 5"','over 5"')],['any',T('Tanto faz','Don’t mind'),'']]});
+  return Q};
 const QA={};
 function quizPage(){const Q=QZ();const i=Q.findIndex(x=>!QA[x.k]);
   if(i<0)return quizResult();
   const q=Q[i];return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band quiz"><div class="eyebrow">${T('Ajuda a escolher','Help me choose')} · ${i+1}/${Q.length}</div><div class="qbar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q.q}</h2>
-  <div class="qopts">${q.o.map(([v,t])=>`<button type="button" class="qo" data-qk="${q.k}" data-qv="${v}">${t}</button>`).join('')}</div>
+  <div class="qopts">${q.o.map(([v,t,d])=>`<button type="button" class="qo" data-qk="${q.k}" data-qv="${v}"><b>${t}</b>${d?`<small>${d}</small>`:''}</button>`).join('')}</div>
   ${i?`<button type="button" class="btn sm" data-qback>← ${T('Anterior','Back')}</button>`:''}</section></div>`}
-function quizScore(){const need=+QA.jogos,orc=+QA.orc;const all=[...C.linux,...C.android].filter(c=>!c.brevemente);
-  const res=all.map(c=>{let s=0;const why=[];const p=readyP(c);
-    if(c.nivel<need)return null;
-    if(p>orc*1.08)return null;
-    if(c.nivel>=need){why.push(T('Corre bem os jogos que queres','Runs the games you want well'))}
-    if(c.nivel-need>=3)s-=1.5; // muito acima do necessário: paga-se potência que não se usa
-    if(QA.fmt!=='any'){if(c.formato===QA.fmt){s+=3;why.push(T('Formato que preferes','Your preferred form factor'))}else if(QA.fmt==='horizontal'&&c.formato==='deslizante')s+=1.5;else s-=2}
-    const t=c.pol<=4?'s':c.pol<=5.0?'m':'l';if(QA.tam!=='any'){if(t===QA.tam){s+=2;why.push(T('Tamanho de ecrã certo','The right screen size'))}else s-=1}
-    if(QA.sis!=='any'){if(c.tipo===QA.sis){s+=2.5;why.push(c.tipo==='linux'?T('Simples, já com milhares de jogos','Simple, with thousands of games'):T('Android, mais completa','Android, more complete'))}else s-=1.5}
-    s+=Math.min(2,(orc-p)/Math.max(orc,1)*2)*0.6; // margem no orçamento
-    if(c.etiqueta==='mais'){s+=0.8;why.push(T('Das mais escolhidas pelos clientes','One of our best sellers'))}
-    s+=Math.min(c.nivel,7)*0.15;
-    return {c,s,why,p}}).filter(Boolean).sort((a,b)=>b.s-a.s);
-  return res}
-function quizResult(){let R=quizScore();let relax=false;if(!R.length){relax=true;const o=QA.orc;QA.orc='9999';R=quizScore();QA.orc=o}
-  const top=R.slice(0,3);let alt='';
-  if(QA.fmt!=='any'&&top.length&&!top.some(r=>r.c.formato===QA.fmt)){const o=QA.orc;QA.orc='9999';const F=quizScore().find(r=>r.c.formato===QA.fmt);QA.orc=o;if(F)alt=`<p class="note">${T('No teu orçamento não há consolas com esse formato. A mais próxima é a','No console with that form factor fits your budget. The closest is the')} <a href="#c/${F.c.id}">${esc(F.c.name)}</a> (${T('desde','from')} ${eur(F.p)}).</p>`}
-  return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band quiz"><div class="eyebrow">${T('A nossa recomendação','Our recommendation')}</div><h2>${top.length?T('Estas são as consolas certas para ti','These are the right consoles for you'):T('Não encontrámos uma consola','We couldn’t find a console')}</h2>
-  ${relax?`<p class="note">${T('Nenhuma consola cumpre tudo dentro desse orçamento — para esses jogos é preciso investir um pouco mais. Estas são as mais próximas:','No console ticks every box within that budget — those games need a bit more investment. These are the closest:')}</p>`:''}
-  ${alt}<div class="qres">${top.map((r,i)=>`<a class="qr ${i===0?'first':''}" href="#c/${r.c.id}">${i===0?`<span class="pill tag-mais">${T('Melhor escolha','Best match')}</span>`:''}<div class="ph">${photo(r.c)}</div><h3>${esc(r.c.name)}</h3><div class="price">${T('desde','from')} ${eur(r.p)} <small>${r.c.tipo==='linux'?T('com jogos','with games'):T('com jogos + configuração','with games + setup')}</small></div><ul>${[...new Set(r.why)].slice(0,3).map(w=>`<li>${w}</li>`).join('')}</ul><span class="btn gold sm">${T('Ver consola','View console')}</span></a>`).join('')}</div>
-  <div class="acts"><button type="button" class="btn" data-qreset>↺ ${T('Recomeçar','Start again')}</button>${top.length>1?`<button type="button" class="btn" data-qcmp="${top.map(r=>r.c.id).join(',')}">⇄ ${T('Comparar estas','Compare these')}</button>`:''}<a class="btn" href="https://wa.me/${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Preciso de ajuda para escolher uma consola.')}" target="_blank" rel="noopener">${T('Falar connosco','Talk to us')}</a></div></section></div>`}
+const tamOf=c=>c.pol<=4?'s':c.pol<=5.0?'m':'l';
+function quizPick(){const need=QA.obj==='poke'?({'1':1,'1d':1,'3':3,'5':5}[QA.pk]||1):+QA.niv;const notes=[];
+  const ALL=[...C.linux,...C.android].filter(c=>!c.brevemente&&c.nivel>=need&&!(QA.pk==='1d'&&c.id==='miyoo-mini-plus'));
+  let L=ALL.filter(c=>c.nivel<=need+2);
+  const fOk=c=>QA.fmt==='any'||c.formato===QA.fmt||(QA.fmt==='horizontal'&&c.formato==='deslizante')||(QA.fmt==='concha'&&c.id==='rg-ds-plus');
+  if(L.filter(fOk).length<3)L=ALL;
+  let F=L.filter(fOk);if(!F.length&&L.length){notes.push(T('Não temos consolas com esse formato para estes jogos, por isso mostramos as que servem noutros formatos.','We have no console in that form factor for these games, so here are the ones that fit in other formats.'));F=L}
+  if(QA.tam!=='any'){const G=F.filter(c=>tamOf(c)===QA.tam);if(G.length)F=G;else if(F.length)notes.push(T('Não há nenhuma com esse tamanho de ecrã, por isso mostramos os tamanhos mais próximos.','None has that screen size, so here are the closest sizes.'))}
+  F.sort((a,b)=>readyP(a)-readyP(b)||a.pol-b.pol);
+  if(QA.pk==='5')notes.push(T('Os Pokémon de Switch mais recentes (Legends Arceus, Scarlet/Violet) correm com algumas limitações mesmo nas consolas mais potentes.','The newest Switch Pokémon games (Legends Arceus, Scarlet/Violet) run with some limitations even on the most powerful consoles.'));
+  if((QA.pk==='1d'||QA.pk==='3')&&QA.fmt!=='duplo')notes.push(T('Dica: para DS e 3DS, as consolas de dois ecrãs dão a experiência mais parecida com a original.','Tip: for DS and 3DS, two-screen consoles feel the most like the original.'));
+  if(!F.length)return {picks:[],rest:[],notes};
+  const budget=F[0];const top=[...F].sort((a,b)=>(b.pot||b.nivel)-(a.pot||a.nivel)||readyP(b)-readyP(a))[0];
+  let mid=F.filter(c=>c!==budget&&c!==top);const near=mid.filter(c=>c.nivel<=need+1);if(near.length)mid=near;const val=c=>((c.pot||c.nivel)+(c.etiqueta==='mais'?0.3:0))/readyP(c);
+  const qp=mid.length?[...mid].sort((a,b)=>val(b)-val(a))[0]:null;
+  let picks=[[budget,'Budget']];if(qp)picks.push([qp,T('Qualidade/preço','Best value')]);if(top!==budget)picks.push([top,'Top']);
+  picks.sort((a,b)=>readyP(a[0])-readyP(b[0]));
+  const used=new Set(picks.map(p=>p[0]));return {picks,rest:F.filter(c=>!used.has(c)),notes}}
+const FMTN={vertical:['Vertical','Vertical'],horizontal:['Horizontal','Horizontal'],concha:['Concha','Clamshell'],duplo:['Dois ecrãs','Two screens'],deslizante:['Deslizante','Slider']};
+function quizResult(){const {picks,rest,notes}=quizPick();
+  const card=([c,lab])=>{const why=[];if(QA.fmt!=='any'&&(c.formato===QA.fmt))why.push(T('Formato que preferes','Your preferred form factor'));if(QA.tam!=='any'&&tamOf(c)===QA.tam)why.push(T('Tamanho de ecrã certo','The right screen size'));if(c.etiqueta==='mais')why.push(T('Das mais vendidas','One of our best sellers'));if(c.etiqueta==='nova')why.push(T('Novidade','New arrival'));
+    return `<a class="qr" href="#c/${c.id}"><span class="pill qlab">${lab}</span><div class="ph">${photo(c)}</div><h3>${esc(c.name)}</h3><div class="price">${T('desde','from')} ${eur(readyP(c))} <small>${c.tipo==='linux'?T('com jogos','with games'):T('com jogos e configuração','with games and setup')}</small></div>
+    <p class="qem">${esc(T(...(c.emula||['',''])))}</p><div class="chips"><span class="pill">${polT(c)}</span><span class="pill">${T(...(FMTN[c.formato]||['','']))}</span><span class="pill ${c.tipo==='android'?'and':''}">${c.tipo==='linux'?'Linux':'Android'}</span></div>${why.length?`<ul>${why.slice(0,3).map(w=>`<li>${w}</li>`).join('')}</ul>`:''}<span class="btn gold sm">${T('Ver consola','View console')}</span></a>`};
+  return `<div class="wrap"><a class="back" href="#consolas">← ${T('Todas as consolas','All consoles')}</a><section class="band quiz"><div class="eyebrow">${T('Sugestões para ti','Suggestions for you')}</div><h2>${picks.length?T('Estas consolas servem para o que queres','These consoles fit what you want'):T('Não encontrámos uma consola','We couldn’t find a console')}</h2>
+  <p class="muted">${T('Ordenadas por preço: uma opção mais em conta, uma com a melhor relação qualidade/preço e a de topo. A escolha certa depende do que mais valorizas.','Sorted by price: a budget option, the best value and the top one. The right pick depends on what you value most.')}</p>
+  ${notes.map(n=>`<p class="note">${n}</p>`).join('')}
+  <div class="qres">${picks.map(card).join('')}</div>
+  ${rest.length?`<h3 style="margin-top:26px">${T('Outras que também servem','Others that also fit')}</h3><div class="qmore">${rest.map(c=>`<a href="#c/${c.id}">${photo(c)}<span><b>${esc(c.name)}</b><small>${T('desde','from')} ${eur(readyP(c))} · ${polT(c)}</small></span></a>`).join('')}</div>`:''}
+  <div class="acts"><button type="button" class="btn" data-qreset>↺ ${T('Recomeçar','Start again')}</button>${picks.length>1?`<button type="button" class="btn" data-qcmp="${picks.map(p=>p[0].id).join(',')}">⇄ ${T('Comparar estas','Compare these')}</button>`:''}<a class="btn" href="https://wa.me/${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Preciso de ajuda para escolher uma consola.')}" target="_blank" rel="noopener">${T('Falar connosco','Talk to us')}</a></div></section></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qk],[data-qback],[data-qreset],[data-qcmp]');if(!b)return;
   if(b.dataset.qk)QA[b.dataset.qk]=b.dataset.qv;else if(b.hasAttribute('data-qback')){const Q=QZ();const i=Q.findIndex(x=>!QA[x.k]);if(i>0)delete QA[Q[i-1].k]}else if(b.hasAttribute('data-qreset'))Object.keys(QA).forEach(k=>delete QA[k]);else{CMP=b.dataset.qcmp.split(',');cmpSave();location.hash='#comparar';return}
   $('#app').innerHTML=quizPage();scrollTo(0,0)});
@@ -625,7 +680,7 @@ function linuxGrid(){return `<p class="muted" style="margin-top:14px">${T('Preç
     <div class="muted small">${jogosTxt(c)}</div></a>`).join('')}</div>`}
 function androidGrid(){return `<p class="muted" style="margin-top:14px">${T('Preço da consola sozinha. Podes juntar uma opção de configuração e jogos (tabela em baixo).','Console-only price. You can add a setup and games option (table below).')}</p><div class="grid">${sorted(C.android).map(c=>`
   <a class="cc" href="#c/${c.id}">${c.brevemente?`<span class="pill soon">${T('Brevemente','Coming soon')}</span>`:(semStock(c)?`<span class="pill tag-esg">${stkC(c).eta?T('Brevemente','Coming soon'):T('Esgotado','Sold out')}</span>`:badge(c,C.android))}${cmpBtn(c)}<div class="ph">${photo(c)}</div>
-    <div class="brandl">${esc(c.brand)}</div><h3>${esc(c.name)}</h3>
+    <div class="brandl">${esc(c.brand)} · ${polT(c)}</div><h3>${esc(c.name)}</h3>
     <div class="chips"><span class="pill and">Android</span>${c.variantes.length>1?c.variantes.map(v=>`<span class="pill">${esc(v.n)}</span>`).join(''):''}</div>
     <div class="price">${c.variantes.length>1?`<small>${T('desde','from')}</small> `:''}${eur(minA(c))} <small>${T('só consola','console only')}</small></div>
     <div class="muted small">${T('Com jogos + configuração desde','With games + setup from')} ${eur(minA(c)+70)}</div></a>`).join('')}</div>
@@ -934,7 +989,7 @@ function orderInit(){
     set('f_cor',ORDER.consola===c.id&&ORDER.cor?ORDER.cor:(CS[c.id]?.cor||''));games();phUpd();collect();shipOpts()};
   const games=()=>{const c=byId(F('f_c').value);const G=F('f_games');if(!c)return;
     if(c.tipo==='linux'){const n=F('f_cap').value==='64'?5:10;const ex=ORDER.extras||[];const ll=C.lists[c.lists[F('f_os').value][F('f_cap').value]];const plats=[...new Set(ll.plats.map(p=>p.name))].sort((a,b)=>a.localeCompare(b,'pt'));
-      G.innerHTML=`<p class="muted small">${T('Até','Up to')} <b>${n}</b> ${T('jogos que <b>não</b> estejam na lista desta consola. Deixa em branco os que não quiseres.','games that are <b>not</b> on this console’s list. Leave blank the ones you don’t need.')}<br>${T('Só aparecem as plataformas que esta consola consegue emular (as mesmas do cartão).','Only platforms this console can emulate are shown (the same as on the card).')}</p>${Array.from({length:n},(_,i)=>`<div class="xrow"><span>${i+1}</span><input data-x="${i}" placeholder="${T('Nome do jogo','Game name')}" value="${esc(ex[i]?.n||'')}"><select data-xp="${i}"><option value="">${T('Plataforma…','Platform…')}</option>${plats.map(p=>`<option ${ex[i]?.p===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>`).join('')}<p class="note">${T('Ao escrever aparecem sugestões com o nome completo e correto; mostramos também se o jogo já está no cartão.','As you type you get suggestions with the full, correct name; we also show if the game is already on the card.')}</p>`;gameAssist(G,'.xrow','[data-x]','[data-xp]',()=>{const o=F('f_os'),k=F('f_cap');return o&&k&&c.lists[o.value]?c.lists[o.value][k.value]:null})}
+      const filled=ex.some(x=>x&&x.n);G.innerHTML=`<details class="xdet" ${filled?'open':''}><summary><b>${T('Quero pedir jogos extra','I want to ask for extra games')}</b> <span class="muted small">${T('opcional · até','optional · up to')} ${n}</span></summary><p class="muted small">${T('Até','Up to')} <b>${n}</b> ${T('jogos que <b>não</b> estejam na lista desta consola. Deixa em branco os que não quiseres.','games that are <b>not</b> on this console’s list. Leave blank the ones you don’t need.')}<br>${T('Só aparecem as plataformas que esta consola consegue emular (as mesmas do cartão).','Only platforms this console can emulate are shown (the same as on the card).')}</p>${Array.from({length:n},(_,i)=>`<div class="xrow"><span>${i+1}</span><input data-x="${i}" placeholder="${T('Nome do jogo','Game name')}" value="${esc(ex[i]?.n||'')}"><select data-xp="${i}"><option value="">${T('Plataforma…','Platform…')}</option>${plats.map(p=>`<option ${ex[i]?.p===p?'selected':''}>${esc(p)}</option>`).join('')}</select></div>`).join('')}<p class="note">${T('Ao escrever aparecem sugestões com o nome completo e correto; mostramos também se o jogo já está no cartão.','As you type you get suggestions with the full, correct name; we also show if the game is already on the card.')}</p></details>`;gameAssist(G,'.xrow','[data-x]','[data-xp]',()=>{const o=F('f_os'),k=F('f_cap');return o&&k&&c.lists[o.value]?c.lists[o.value][k.value]:null})}
     else{const o=curOpt();if(!o.escolha){G.innerHTML=`<p class="muted">${o.base?T(`A opção ${o.id} já traz ${nf(o.base)} jogos base escolhidos por nós.`,`Option ${o.id} already includes ${nf(o.base)} base games chosen by us.`):T('Esta opção não inclui jogos.','This option includes no games.')}</p>`;return}
       if(ORDER.jogosA&&ORDER.jogosA.filter(r=>r&&r.n).length>o.escolha)ORDER.jogosA=ORDER.jogosA.slice(0,o.escolha);
       G.innerHTML=`<div>${pickerHTML(o,'pedido')}</div>`;bindPicker(G.firstElementChild,o,()=>{})}};
